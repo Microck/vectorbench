@@ -198,7 +198,10 @@ imported/<engine-id>/engine.json           {"name": "Tool", "settings": "default
 imported/<engine-id>/public/<image-id>.svg
 ```
 
-`npm run bench` then scores them like any other engine and marks them as imported. An image
+`npm run bench` then scores them like any other engine and marks them as imported. Their rows,
+tables and charts are published like any other engine's, but the viewer does not draw their
+output as tiles, since a tile is a picture of the tool's SVG. `--tile-imported` draws them for a
+local viewer that will not be published. An image
 with no file is scored as a failure, so trace the whole set. `imported/` is ignored by git;
 commit a folder only when the tool's terms allow publishing its output and scores.
 

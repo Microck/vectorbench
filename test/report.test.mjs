@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { writeReport } from '../lib/report.mjs';
+import { showsTiles, writeReport } from '../lib/report.mjs';
 
 const engine = (id, set) => ({ id, name: id, set, settings: 'defaults', version: '1', imported: false });
 const row = (engine, de00) => ({ image: 'lineart-a', category: 'lineart', engine, status: 'ok', de00, de00White: de00, de00Black: de00, ssim: 0.9, ssimWhite: 0.9, ssimBlack: 0.9,
@@ -35,4 +35,14 @@ test('results.csv quotes text that holds a comma, so the columns stay in place',
   const [header, line] = report([engine('potrace', 'bw')], 'set,copy "2"').csv.trim().split('\n');
   assert.ok(line.startsWith('"set,copy ""2""",lineart-a,lineart,potrace,ok,1,'), line);
   assert.equal(line.replace(/"(?:[^"]|"")*"/, 'x').split(',').length, header.split(',').length);
+});
+
+test('imported results from hosted tools are scored but left out of the viewer tiles by default', () => {
+  const hosted = { ...engine('vectorizer_com', 'color'), imported: '/imported/vectorizer_com/public' };
+  assert.equal(showsTiles(engine('openvector', 'color')), true);
+  assert.equal(showsTiles(hosted), false);
+  assert.equal(showsTiles(hosted, true), true, '--tile-imported opts back in');
+  const { md, csv } = report([engine('openvector', 'color'), hosted]);
+  assert.ok(csv.includes(',vectorizer_com,'), 'the hosted tool still has a scored row');
+  assert.ok(md.includes('vectorizer_com (imported)'), 'and is still named in the tables');
 });

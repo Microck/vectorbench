@@ -7,6 +7,7 @@
 //   node bench.mjs --only 'logo-|photo-'    only images whose id matches
 //   node bench.mjs --engines vtracer,potrace
 //   node bench.mjs --fresh                  trace again instead of reusing <out>/svg/
+//   node bench.mjs --tile-imported          also draw imported (hosted) results in the viewer tiles
 //
 // Traced SVGs are kept in <out>/svg/<engine>/<image>.svg and reused while the image, the engine
 // version and its settings stay the same, so a stopped run resumes.
@@ -26,11 +27,11 @@ import jpeg from 'jpeg-js';
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
 import { compare, countAnchors, prepare } from './lib/metrics.mjs';
-import { writeReport } from './lib/report.mjs';
+import { showsTiles, writeReport } from './lib/report.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-const { values: opts } = parseArgs({ options: { set: { type: 'string', default: join(here, 'sets/public') }, out: { type: 'string' }, only: { type: 'string' }, engines: { type: 'string' }, baseline: { type: 'string', default: 'openvector' }, fresh: { type: 'boolean', default: false } } });
+const { values: opts } = parseArgs({ options: { set: { type: 'string', default: join(here, 'sets/public') }, out: { type: 'string' }, only: { type: 'string' }, engines: { type: 'string' }, baseline: { type: 'string', default: 'openvector' }, fresh: { type: 'boolean', default: false }, 'tile-imported': { type: 'boolean', default: false } } });
 const setDir = resolve(opts.set), setName = basename(setDir), outDir = resolve(opts.out ?? join(here, 'results', setName));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -118,12 +119,13 @@ rmSync(scratch, { recursive: true, force: true });
 /**
  * Runs in the page. Draws an encoded image or an SVG string on a width x height canvas and
  * returns its RGBA as base64, or null for an SVG that does not load. The decoded picture is
- * kept in the page (null when there is none) for sheet() to draw the viewer tiles from.
+ * kept in the page (null when there is none) for sheet() to draw the viewer tiles from, unless
+ * keep is false.
  */
-async function rasterize({ base64, mime, svg, width, height }) {
+async function rasterize({ base64, mime, svg, width, height, keep = true }) {
   let source;
   const kept = (globalThis.kept ??= []);
-  kept.push(null);
+  if (keep) kept.push(null);
   if (svg !== undefined) {
     // SVGs with a size but no viewBox (AutoTrace, ImageTracer.js) get one, so they scale
     if (!/viewBox\s*=/.test(svg)) {
@@ -140,7 +142,7 @@ async function rasterize({ base64, mime, svg, width, height }) {
     source = await createImageBitmap(new Blob([bytes], { type: mime }), { colorSpaceConversion: 'none' });
     if (source.width !== width || source.height !== height) throw new Error('decoded size ' + source.width + 'x' + source.height + ' is not the manifest size');
   } else return null; // no SVG to draw: an empty tile
-  kept[kept.length - 1] = source;
+  if (keep) kept[kept.length - 1] = source;
   const ctx = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(source, 0, 0, width, height);
@@ -202,6 +204,7 @@ for (const m of manifest) {
   const total = new Float32Array(m.width * m.height);
   for (const engine of engines) {
     if (!runsOn(engine, m)) continue;
+    const tiled = showsTiles(engine, opts['tile-imported']);
     const trace = traces[engine.id + '/' + m.id] ?? {};
     const svg = !trace.error && existsSync(svgPath(engine, m)) ? readFileSync(svgPath(engine, m), 'utf8') : null;
     // An SVG that is missing, does not parse or embeds a bitmap is scored as an empty image:
@@ -209,9 +212,11 @@ for (const m of manifest) {
     let status = 'ok', rendered = null;
     if (svg === null) status = trace.error ? 'failed' : 'missing';
     else if (/<(?:\w+:)?image\b/i.test(svg)) status = 'embeds a bitmap';
-    else if (!(rendered = await pixels({ svg }, m.width, m.height))) status = 'invalid SVG';
-    if (svg === null || status === 'embeds a bitmap') await pixels({}, m.width, m.height); // keeps the sheet's columns aligned
-    columns[m.id].push(engine.id);
+    else if (!(rendered = await pixels({ svg, keep: tiled }, m.width, m.height))) status = 'invalid SVG';
+    if (tiled) {
+      if (svg === null || status === 'embeds a bitmap') await pixels({}, m.width, m.height); // keeps the sheet's columns aligned
+      columns[m.id].push(engine.id);
+    }
     const score = compare(ref, prepare(rendered ?? new Uint8Array(m.width * m.height * 4), m.width, m.height));
     if (engine.set === 'color') for (let i = 0; i < total.length; i++) total[i] += score.error[i];
     delete score.error;
