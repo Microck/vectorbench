@@ -1,6 +1,6 @@
 {
-  "name": "openvector-benchmark",
-  "version": "1.0.0",
+  "name": "vectorbench",
+  "version": "0.1.0",
   "private": true,
   "description": "Reproducible open benchmark for image-to-SVG vectorizers.",
   "type": "module",

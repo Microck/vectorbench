@@ -27,11 +27,12 @@ hidden-set ones.
 
 ## Run it
 
-Needs Node 24, and Potrace and AutoTrace on the `PATH` for those two engines. An engine that is
-not installed is skipped and named in the report.
+Needs Node 24, and OpenVector, Potrace and AutoTrace on the `PATH` for those three engines
+(`npm install -g openvector`, or set `OPENVECTOR_BIN` to a build of
+[OpenVector](https://github.com/Microck/openvector)). An engine that is not installed is
+skipped and named in the report.
 
 ```bash
-cargo build --release --manifest-path ../rust/Cargo.toml -p openvector-cli
 npm ci
 npx playwright install chromium
 npm run bench
@@ -265,10 +266,10 @@ This started from the [Vectorizely benchmark](https://vectorizely.com/vectorizer
 
 ## Credits and licenses
 
-Benchmark code: MIT, like the rest of this repository. The leak definition, the anchor count,
+Benchmark code: MIT (see [LICENSE](LICENSE)). The leak definition, the anchor count,
 the viewBox fix for SVGs without one, the crop picker and the AutoTrace and Potrace invocations
 follow the [Vectorizely benchmark](https://vectorizely.com/vectorizer-benchmark/) (MIT,
 copyright 2026 Vectorizely); the code was rewritten for this harness. Images: see
 [`sets/public/manifest.json`](sets/public/manifest.json) for the source, author and license of
-each. Twemoji images are CC BY 4.0, copyright Twitter, Inc and other contributors. Fluent Emoji
-are MIT, copyright Microsoft Corporation.
+each, and [`sets/public/NOTICE.md`](sets/public/NOTICE.md) for the license texts the MIT, ISC
+and CC BY images require.

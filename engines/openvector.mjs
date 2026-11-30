@@ -1,13 +1,16 @@
-// OpenVector's command-line tool at its defaults. Build it first:
-//   cargo build --release --manifest-path ../rust/Cargo.toml -p openvector-cli
+// OpenVector's command-line tool at its defaults. Install it (`npm install -g openvector`) or
+// build it from https://github.com/Microck/openvector, then put `openvector` on the PATH.
 // OPENVECTOR_BIN points at another binary; OPENVECTOR_COMMIT labels the build in the results.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { delimiter, join } from 'node:path';
 
-const bin = process.env.OPENVECTOR_BIN || fileURLToPath(new URL('../../rust/target/release/openvector', import.meta.url));
+// The first `openvector` on the PATH, unless OPENVECTOR_BIN names one. The harness skips the
+// engine when neither exists.
+const bin = process.env.OPENVECTOR_BIN
+  || (process.env.PATH || '').split(delimiter).map((dir) => join(dir, 'openvector')).find((path) => existsSync(path))
+  || 'openvector';
 
 export default {
   id: 'openvector',
