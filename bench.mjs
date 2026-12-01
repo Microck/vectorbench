@@ -163,9 +163,11 @@ const TILE = 180;
 // Per SVG. A trace of several million paths can hold Chromium for many minutes or run it out of
 // memory; a file it cannot draw in this time is scored as an empty SVG, like one it cannot parse.
 const RENDER_TIMEOUT_MS = 120_000;
-// An SVG over this size is not drawn either. The harness reads every SVG as one string, to
-// count its anchors and to serve it, and a JavaScript string ends at about 512 MB.
-const MAX_SVG_BYTES = 256 * 2 ** 20;
+// An SVG over this size is not drawn either. Chromium's memory grows with the file: on a 227 MB
+// trace of a scanned engraving it passed 6 GB and was still parsing after 45 minutes. A fixed
+// size gives the same verdict on every machine, where running out of memory would not. The
+// largest SVG it has drawn here was 92 MB.
+const MAX_SVG_BYTES = 100e6;
 mkdirSync(join(outDir, 'tiles'), { recursive: true });
 // Chromium fetches each SVG from, and posts the pixels it drew to, a server in this process.
 // Neither fits through the DevTools protocol: a message of about 100 MB makes the browser drop
@@ -240,7 +242,7 @@ async function score(m) {
     // empty image: dropping the row instead would reward an engine for failing on hard inputs.
     let status = 'ok', rendered = null, drawn = false;
     if (size === null) status = trace.timedOut ? 'timed out' : trace.error ? 'failed' : 'missing';
-    else if (svg === null) status = 'SVG over ' + MAX_SVG_BYTES / 2 ** 20 + ' MB';
+    else if (svg === null) status = 'SVG over ' + MAX_SVG_BYTES / 1e6 + ' MB';
     else if (/<(?:\w+:)?image\b/i.test(svg)) status = 'embeds a bitmap';
     else if (unrenderable.has(key)) status = unrenderable.get(key);
     else { drawn = true; serving = scalable(svg); if (!(rendered = await pixels({ url: '/svg?' + key, keep: tiled }, m.width, m.height, key))) status = 'invalid SVG'; }
