@@ -8,6 +8,10 @@ Latest public-set results: [results/public/results.md](results/public/results.md
 row in [results.csv](results/public/results.csv) and side-by-side crops in
 [viewer.html](results/public/viewer.html) (open it from a checkout).
 
+Images of 1,024 to 4,096 px are a second tier with its own sets and results:
+[results/public-large/results.md](results/public-large/results.md). See
+[Large tier](#large-tier).
+
 ## Conflict of interest
 
 OpenVector's authors maintain this benchmark, and OpenVector is one of the engines it ranks.
@@ -47,8 +51,10 @@ They are a local cache and are not committed: the public set's come to about 375
 ```bash
 node bench.mjs --only 'photo-'                 # images whose id matches
 node bench.mjs --engines openvector,vtracer    # some engines
+node bench.mjs --set sets/public-large         # the large tier, into results/public-large/
 node bench.mjs --set /path/to/set --out /path/to/results   # another set, such as the hidden one
-npm test                                       # the metric math
+node bench.mjs --timeout 120                   # seconds one engine may spend on one image (300)
+npm test                                       # the metric math, the report tables and the time limit
 ```
 
 Versions are pinned: Playwright and the Chromium build it downloads, VTracer and ImageTracer.js
@@ -83,6 +89,51 @@ are drawn at 16 to 384 px; the manifest says which.
 No image is shared with Vectorizely's benchmark or with the sets OpenVector was tuned on
 before: the SHA-256 of every file was checked against those folders when the set was built.
 
+### Large tier
+
+The sets above stop at 512 px, and most of their images are much smaller. People upload logos,
+scans and illustrations at 1,000 to 4,096 px, and on a 48 px icon a trace time is mostly
+start-up cost. So there is a second tier: 101 images with a long side of 1,024 to 4,096 px, in
+three groups. No two groups share a file, a download URL or a source page, and none shares one
+with the sets above.
+
+| Category | Public | Hidden | Development | What is in it |
+|---|---:|---:|---:|---|
+| Flat logos and marks | 6 | 4 | 4 | Company wordmarks and United States seals, drawn from SVG |
+| Flat illustration | 6 | 4 | 5 | Openclipart drawings, drawn from SVG |
+| Line art and engravings | 6 | 4 | 4 | Scanned engravings, woodcuts and patent drawings |
+| UI screenshots and diagrams | 6 | 4 | 5 | Screenshots of open-source software, charts, flow diagrams |
+| Posters with text | 6 | 4 | 5 | WPA and NASA posters |
+| Photos | 6 | 4 | 4 | Photographs, and scans of paintings and early prints |
+| Transparent-background art | 6 | 4 | 4 | PNGs with a real alpha channel: mission patches, cut-out objects, logos |
+| **Total** | **42** | **28** | **31** | |
+
+- **Public large**, [`sets/public-large/`](sets/public-large/): committed, 30 MB, run with
+  `node bench.mjs --set sets/public-large`.
+- **Hidden large**: kept by the maintainers under the rules of the [hidden set](#hidden-set).
+  [`sets/hidden-large.sha256`](sets/hidden-large.sha256) lists its hashes.
+- **Development large**: kept outside the repository, with its own manifest. OpenVector's
+  developers tune on it at these sizes, which is why it shares nothing with the other two.
+  They can see the public large set as well; the hidden one is the check.
+
+The images come from Wikimedia Commons and the Art Institute of Chicago: 62 public domain,
+36 CC0, two CC BY 4.0 and one Apache 2.0 screenshot.
+[`sets/public-large/NOTICE.md`](sets/public-large/NOTICE.md) credits the authors who must be
+credited and lists the logos and insignia that stay trademarks of their owners. No file is over
+4 MB, and the PNGs drawn here are recompressed without loss with OptiPNG.
+
+Scans, photos, posters and screenshots are raster files, scaled down where needed and never up.
+Logos and flat illustrations are drawn from SVG files at 1,024 to 4,096 px. Such a render has
+exact edges and flat fills, which an uploaded PNG or JPEG of the same logo rarely has. So every
+image has a source kind (`source_kind` in the CSV), and wherever a table mixes the two kinds the
+results also give each kind its own table. A number for "large images" is never an average of
+clean logo renders and photos with nothing to tell them apart.
+
+The 101 were picked before any engine ran on them. Four candidates that shared a source file
+with the first tier were dropped, then a seeded shuffle within each category
+(`node tools/sets.mjs split`, seeds 20261201 and 20261202) dealt the rest into the groups:
+30% to development, then 43% of what was left to hidden.
+
 ### Hidden set
 
 About 30% of each category, picked with a seeded shuffle, is kept out of the repository.
@@ -103,6 +154,9 @@ To run it, point the harness at the folder:
 `node tools/sets.mjs verify /path/to/openvector-benchmark-hidden sets/hidden.sha256` to confirm
 it is the committed set.
 
+The large tier's hidden set works the same way, with
+[`sets/hidden-large.sha256`](sets/hidden-large.sha256) as its list.
+
 ## Method
 
 1. **Same pixels in.** Each engine gets the image file, or its decoded RGBA pixels for the
@@ -118,12 +172,45 @@ it is the committed set.
    copy of another member. Its trace is scored against that clean member, not against the JPEG.
    An engine that reproduces compression blocks and ringing loses points; one that recovers
    the flat shapes gains them.
-5. **Failures count.** If an engine crashes, times out (300 s), writes an SVG Chromium cannot
-   parse, or embeds a bitmap, the image is scored as an empty SVG. Dropping the row would
-   reward failing on hard inputs.
+5. **Failures count.** If an engine crashes, times out, embeds a bitmap, or writes an SVG that
+   Chromium cannot parse, cannot draw within 120 s, or that is over 100 MB, the image is scored
+   as an empty SVG.
+   Dropping the row would reward failing on hard inputs.
+6. **A time limit that holds.** Each trace runs in a worker process. One still running after
+   300 s (`--timeout` changes it) is killed, with any command it started, and recorded as
+   `timed out`: a failure like the others, never a skipped image.
+7. **Per size.** Every metric is reported for all images and again per size bucket, by the
+   longest side of the source: up to 256 px, 257 to 1,023 px, and 1,024 px or more. Where a
+   bucket mixes images drawn from SVG with raster originals, each kind has its own table too.
 
-Trace time is recorded in the CSV but not ranked: the engines run in different runtimes
-(native, WebAssembly, JavaScript), so their times do not compare.
+### Time
+
+`results.csv` has the wall-clock seconds of every trace. `results.md` has the p50, p90 and
+maximum per engine and size bucket, with the ratio to OpenVector's p50 beside the seconds it
+was computed from. A ratio alone hides whether it compares 20 ms with 60 ms or 20 s with 60 s.
+
+The clock covers the engine's work only. Decoding the image, and converting it to PNM for
+Potrace and AutoTrace, are not timed. For a command-line engine the time includes starting its
+process and reading the file. A trace stopped at the limit counts as the limit, so a figure at
+the limit is a floor.
+
+Times are reported, not ranked. The engines run in different runtimes (native, WebAssembly,
+JavaScript). The committed runs also come from a small virtual machine on a shared host, named
+at the top of each `results.md`, so a busy neighbor can move them; rerun on a quiet machine
+before quoting a time.
+
+### Memory
+
+A 4,096 px square image is 16.8 million pixels, 67 MB as RGBA, and the harness holds the source,
+one rendered SVG and their flattened copies at once. It keeps RGB bytes, a luma plane and an
+edge mask per background and computes Lab only where two pixels differ, instead of storing
+three float planes per image. The viewer crop is found with a summed-area table.
+On the committed large run the harness process peaked at 2.1 GB, on the largest image
+(4,096 x 3,171 px), and Chromium at 4.3 GB, on scanned engravings whose traces came to 85 to
+92 MB of SVG. Chromium's memory follows the size of the SVG, not of the image, and it frees a
+large one late. That is why an SVG over 100 MB is not drawn, and why every image is scored in a
+new browser. A machine with 8 GB runs the large tier. The engines' own memory comes on top and
+was not measured.
 
 ## Metrics
 
@@ -181,8 +268,9 @@ export default {
 
 `image` has `file` (path), `width`, `height`, `rgba` (8-bit, not premultiplied), `ppm()` and
 `pbm()` (the image flattened onto white as binary PPM, or as a 50% threshold bitmap),
-`scratch` (a temporary folder) and `timeout` (milliseconds to pass to a child process). Use the
-engine's defaults, or say in `settings` what you changed and why.
+and `scratch` (a temporary folder). `trace` runs in a worker process that the harness kills at
+the time limit, along with any command it started, so an adapter needs no timeout of its own.
+Use the engine's defaults, or say in `settings` what you changed and why.
 
 Cached traces are reused while the image, `version()` and `settings` stay the same. An engine
 whose builds can share a version number adds `build: () => string` that differs between them
@@ -265,6 +353,9 @@ This started from the [Vectorizely benchmark](https://vectorizely.com/vectorizer
   scores worse even when a person would prefer it.
 - 145 images is still small. Categories hold 16 to 21 images, so per-category intervals are
   wide; read the per-category tables as leads, not rankings.
+- The large tier is small too: 42 public images, six per category. Its per-category tables
+  are anecdotes. Its logos and illustrations are clean SVG renders, so it does not yet cover
+  logos as people upload them: resampled, compressed, photographed.
 - Defaults are not best settings. An engine tuned per image would do better than its row here.
 
 ## Credits and licenses
@@ -275,4 +366,6 @@ follow the [Vectorizely benchmark](https://vectorizely.com/vectorizer-benchmark/
 copyright 2026 Vectorizely); the code was rewritten for this harness. Images: see
 [`sets/public/manifest.json`](sets/public/manifest.json) for the source, author and license of
 each, and [`sets/public/NOTICE.md`](sets/public/NOTICE.md) for the license texts the MIT, ISC
-and CC BY images require.
+and CC BY images require. The large tier has its own
+[`manifest.json`](sets/public-large/manifest.json) and
+[`NOTICE.md`](sets/public-large/NOTICE.md).
