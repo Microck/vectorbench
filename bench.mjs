@@ -18,7 +18,9 @@
 // an imported/<engine>/engine.json; they are scored like the rest (see README.md).
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { once } from 'node:events';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { arch, cpus, platform, release, tmpdir, totalmem } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -97,39 +99,31 @@ rmSync(scratch, { recursive: true, force: true });
 
 // ---- render in Chromium and score ----------------------------------------------------------
 /**
- * Runs in the page. Draws an encoded image or an SVG string on a width x height canvas and
- * returns its RGBA as base64, or null for an SVG that does not load. The decoded picture is
- * kept in the page (null when there is none) for sheet() to draw the viewer tiles from, unless
- * keep is false.
+ * Runs in the page. Draws an encoded image, or the SVG at a URL, on a width x height canvas and
+ * posts its RGBA to the harness. Returns false when there is nothing to draw or the SVG does
+ * not load. The decoded picture is kept in the page (null when there is none) for sheet() to
+ * draw the viewer tiles from, unless keep is false.
  */
-async function rasterize({ base64, mime, svg, width, height, keep = true }) {
+async function rasterize({ base64, mime, url, width, height, keep = true }) {
   let source;
   const kept = (globalThis.kept ??= []);
   if (keep) kept.push(null);
-  if (svg !== undefined) {
-    // SVGs with a size but no viewBox (AutoTrace, ImageTracer.js) get one, so they scale
-    if (!/viewBox\s*=/.test(svg)) {
-      const w = svg.match(/<svg[^>]*\swidth=["']([\d.]+)/), h = svg.match(/<svg[^>]*\sheight=["']([\d.]+)/);
-      if (w && h) svg = svg.replace('<svg', '<svg viewBox="0 0 ' + w[1] + ' ' + h[1] + '"');
-    }
-    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  if (url) {
     source = new Image();
     source.src = url;
-    try { await source.decode(); } catch { return null; } finally { URL.revokeObjectURL(url); }
+    try { await source.decode(); } catch { return false; }
   } else if (base64) {
     // Embedded color profiles are ignored: the engines read raw pixel values, so the reference does too
     const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
     source = await createImageBitmap(new Blob([bytes], { type: mime }), { colorSpaceConversion: 'none' });
     if (source.width !== width || source.height !== height) throw new Error('decoded size ' + source.width + 'x' + source.height + ' is not the manifest size');
-  } else return null; // no SVG to draw: an empty tile
+  } else return false; // no SVG to draw: an empty tile
   if (keep) kept[kept.length - 1] = source;
   const ctx = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(source, 0, 0, width, height);
-  const { data } = ctx.getImageData(0, 0, width, height);
-  let binary = '';
-  for (let i = 0; i < data.length; i += 0x8000) binary += String.fromCharCode(...data.subarray(i, i + 0x8000));
-  return btoa(binary);
+  await fetch('/pixels', { method: 'POST', body: ctx.getImageData(0, 0, width, height).data });
+  return true;
 }
 
 /**
@@ -169,30 +163,54 @@ const TILE = 180;
 // Per SVG. A trace of several million paths can hold Chromium for many minutes or run it out of
 // memory; a file it cannot draw in this time is scored as an empty SVG, like one it cannot parse.
 const RENDER_TIMEOUT_MS = 120_000;
-// An SVG over this size is not drawn either. It reaches Chromium as one string, which cannot be
-// much longer than this, and the harness needs several times the file's size in memory to try.
+// An SVG over this size is not drawn either. The harness reads every SVG as one string, to
+// count its anchors and to serve it, and a JavaScript string ends at about 512 MB.
 const MAX_SVG_BYTES = 256 * 2 ** 20;
 mkdirSync(join(outDir, 'tiles'), { recursive: true });
-let browser, page;
-/** Starts Chromium: once, and again after an SVG it could not draw, since a page stuck in one takes no more work. */
+// Chromium fetches each SVG from, and posts the pixels it drew to, a server in this process.
+// Neither fits through the DevTools protocol: a message of about 100 MB makes the browser drop
+// the connection, and a 4,096 px image is 67 MB of pixels before any encoding.
+let serving = '', received = () => {}; // the SVG on offer, and who gets the next posted pixels
+const server = createServer((req, res) => {
+  if (req.method === 'POST') {
+    const body = Buffer.allocUnsafe(Number(req.headers['content-length']));
+    let at = 0;
+    req.on('data', (chunk) => { chunk.copy(body, at); at += chunk.length; }).on('end', () => { res.end(); received(body); });
+  } else if (req.url.startsWith('/svg')) res.writeHead(200, { 'content-type': 'image/svg+xml', 'cache-control': 'no-store' }).end(serving);
+  else res.end('<!doctype html><title>bench</title>'); // the page the harness draws in
+}).listen(0, '127.0.0.1');
+await once(server, 'listening');
+/** SVGs with a size but no viewBox (AutoTrace, ImageTracer.js) get one, so they scale. */
+function scalable(svg) {
+  if (/viewBox\s*=/.test(svg)) return svg;
+  const w = svg.match(/<svg[^>]*\swidth=["']([\d.]+)/), h = svg.match(/<svg[^>]*\sheight=["']([\d.]+)/);
+  return w && h ? svg.replace('<svg', '<svg viewBox="0 0 ' + w[1] + ' ' + h[1] + '"') : svg;
+}
+let chromiumServer, browser, page;
+/**
+ * Starts Chromium: once, and again after an SVG it could not draw, since a page stuck in one
+ * takes no more work. The old one is killed, not asked to close: it may not be listening.
+ */
 async function openPage() {
-  await browser?.close().catch(() => {});
-  browser = await chromium.launch();
+  await chromiumServer?.kill();
+  chromiumServer = await chromium.launchServer();
+  browser = await chromium.connect(chromiumServer.wsEndpoint());
   page = await browser.newPage();
+  await page.goto('http://127.0.0.1:' + server.address().port);
 }
 await openPage();
 const chromiumVersion = browser.version();
 class RenderFailure extends Error {}
 /** Draws a job (see rasterize) and returns its RGBA, or null. An SVG that Chromium does not finish, or dies on, throws a RenderFailure naming "key". */
 async function pixels(job, width, height, key) {
+  const posted = new Promise((resolve) => { received = resolve; });
   const drawing = page.evaluate(rasterize, { ...job, width, height });
-  if (job.svg === undefined) { const b64 = await drawing; return b64 === null ? null : Buffer.from(b64, 'base64'); }
+  if (!job.url) return (await drawing) ? posted : null;
   let timer;
   try {
-    const b64 = await Promise.race([drawing, new Promise((_, reject) => { timer = setTimeout(() => reject(new RenderFailure('render timed out')), RENDER_TIMEOUT_MS); })]);
-    return b64 === null ? null : Buffer.from(b64, 'base64');
+    return (await Promise.race([drawing, new Promise((_, reject) => { timer = setTimeout(() => reject(new RenderFailure('render timed out')), RENDER_TIMEOUT_MS); })])) ? await posted : null;
   } catch (error) {
-    drawing.catch(() => {}); // still pending after a timeout: it rejects when the browser closes
+    drawing.catch(() => {}); // still pending after a timeout: it rejects when the browser is killed
     if (!(error instanceof RenderFailure)) console.log('  ' + key + ' does not render: ' + String(error.message).split('\n')[0].slice(0, 200));
     throw Object.assign(error instanceof RenderFailure ? error : new RenderFailure('does not render'), { key });
   } finally { clearTimeout(timer); }
@@ -225,7 +243,7 @@ async function score(m) {
     else if (svg === null) status = 'SVG over ' + MAX_SVG_BYTES / 2 ** 20 + ' MB';
     else if (/<(?:\w+:)?image\b/i.test(svg)) status = 'embeds a bitmap';
     else if (unrenderable.has(key)) status = unrenderable.get(key);
-    else { drawn = true; if (!(rendered = await pixels({ svg, keep: tiled }, m.width, m.height, key))) status = 'invalid SVG'; }
+    else { drawn = true; serving = scalable(svg); if (!(rendered = await pixels({ url: '/svg?' + key, keep: tiled }, m.width, m.height, key))) status = 'invalid SVG'; }
     if (tiled) {
       if (!drawn) await pixels({}, m.width, m.height); // an empty tile keeps the sheet's columns aligned
       columns[m.id].push(engine.id);
@@ -254,7 +272,9 @@ for (const m of manifest) {
   }
   console.log('scored ' + m.id);
 }
-await browser.close();
+await chromiumServer.kill();
+server.close();
+server.closeAllConnections();
 
 // ---- report --------------------------------------------------------------------------------
 const git = (args) => { try { return execFileSync('git', args, { cwd: here, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
