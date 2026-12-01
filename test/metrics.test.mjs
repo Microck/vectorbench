@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bootstrapMean, compare, countAnchors, deltaE00, edgeF1, mean, median, prepare, srgbToLab, ssim } from '../lib/metrics.mjs';
+import { bootstrapMean, compare, countAnchors, deltaE00, edgeF1, mean, median, percentile, prepare, random, srgbToLab, ssim, worstSquare } from '../lib/metrics.mjs';
 
 // Sharma, Wu and Dalal (2005), "The CIEDE2000 Color-Difference Formula", Table 1: L1 a1 b1 L2 a2 b2 dE00
 const SHARMA = [
@@ -102,4 +102,25 @@ test('compare weighs the crop map alike whether or not the SVG has see-through p
   const holed = compare(ref, gray((p) => { p[0] = 255; p[15 * 4 + 3] = 0; }));
   assert.ok(solid.error[0] > 1);
   close(holed.error[0], solid.error[0], 1e-6);
+});
+
+test('percentile takes the nearest rank', () => {
+  const ten = [7, 3, 10, 1, 5, 9, 2, 8, 6, 4];
+  assert.deepEqual([50, 90, 91, 100].map((p) => percentile(ten, p)), [5, 9, 10, 10]);
+  assert.equal(percentile([4], 90), 4);
+});
+
+test('worstSquare picks the same crop as adding up every square pixel by pixel', () => {
+  const next = random(7);
+  for (const [width, height, side] of [[31, 17, 6], [40, 40, 12], [12, 30, 12], [64, 9, 9], [25, 25, 25]]) {
+    // Whole numbers, so both ways of adding give exact sums and ties break alike
+    const error = Float32Array.from({ length: width * height }, () => Math.floor(next() * 50));
+    let best = -1, slow;
+    for (let y = 0; y + side <= height; y += 2) for (let x = 0; x + side <= width; x += 2) {
+      let sum = 0;
+      for (let yy = y; yy < y + side; yy += 2) for (let xx = x; xx < x + side; xx += 2) sum += error[yy * width + xx];
+      if (sum > best) { best = sum; slow = { x, y, side }; }
+    }
+    assert.deepEqual(worstSquare(error, width, height, side), slow, width + ' x ' + height);
+  }
 });
