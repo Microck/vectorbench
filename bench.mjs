@@ -164,9 +164,9 @@ const TILE = 180;
 // memory; a file it cannot draw in this time is scored as an empty SVG, like one it cannot parse.
 const RENDER_TIMEOUT_MS = 120_000;
 // An SVG over this size is not drawn either. Chromium's memory grows with the file: on a 227 MB
-// trace of a scanned engraving it passed 6 GB and was still parsing after 45 minutes. A fixed
-// size gives the same verdict on every machine, where running out of memory would not. The
-// largest SVG it has drawn here was 92 MB.
+// trace of a scanned engraving it passed 6 GB, and the 8 GB machine swapped until the run was
+// stopped. A fixed size gives the same verdict on every machine, where running out of memory
+// would not. The largest SVG it has drawn here was 92 MB.
 const MAX_SVG_BYTES = 100e6;
 mkdirSync(join(outDir, 'tiles'), { recursive: true });
 // Chromium fetches each SVG from, and posts the pixels it drew to, a server in this process.
@@ -190,8 +190,10 @@ function scalable(svg) {
 }
 let chromiumServer, browser, page;
 /**
- * Starts Chromium: once, and again after an SVG it could not draw, since a page stuck in one
- * takes no more work. The old one is killed, not asked to close: it may not be listening.
+ * Starts Chromium, for every image and again after an SVG it could not draw. Chromium frees a
+ * large SVG late, so a few images in a row can run a machine out of memory, and a page stuck
+ * in an SVG takes no more work. The old browser is killed, not asked to close: it may not be
+ * listening.
  */
 async function openPage() {
   await chromiumServer?.kill();
@@ -200,8 +202,6 @@ async function openPage() {
   page = await browser.newPage();
   await page.goto('http://127.0.0.1:' + server.address().port);
 }
-await openPage();
-const chromiumVersion = browser.version();
 class RenderFailure extends Error {}
 /** Draws a job (see rasterize) and returns its RGBA, or null. An SVG that Chromium does not finish, or dies on, throws a RenderFailure naming "key". */
 async function pixels(job, width, height, key) {
@@ -264,16 +264,17 @@ async function score(m) {
 }
 for (const m of manifest) {
   for (;;) {
+    await openPage();
     try { rows.push(...await score(m)); break; } catch (error) {
       if (!(error instanceof RenderFailure)) throw error;
-      // Start over on this image in a new browser, with that SVG left undrawn
+      // Start over on this image, with that SVG left undrawn
       unrenderable.set(error.key, error.message);
       console.log('  ' + error.key + ': ' + error.message);
-      await openPage();
     }
   }
   console.log('scored ' + m.id);
 }
+const chromiumVersion = browser.version();
 await chromiumServer.kill();
 server.close();
 server.closeAllConnections();
