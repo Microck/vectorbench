@@ -23,7 +23,7 @@ export default {
   build: () => createHash('sha256').update(readFileSync(bin)).digest('hex'),
   trace(image) {
     const out = join(image.scratch, 'openvector.svg');
-    execFileSync(bin, ['vectorize', image.file, '--output', out, '--force'], { timeout: image.timeout, stdio: ['ignore', 'ignore', 'pipe'] });
+    execFileSync(bin, ['vectorize', image.file, '--output', out, '--force'], { stdio: ['ignore', 'ignore', 'pipe'] });
     return readFileSync(out, 'utf8');
   },
 };

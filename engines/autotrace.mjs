@@ -9,7 +9,7 @@ const version = () => { const r = spawnSync('autotrace', ['-version'], { encodin
 function trace(image, args) {
   const ppm = join(image.scratch, 'autotrace.ppm'), out = join(image.scratch, 'autotrace.svg');
   writeFileSync(ppm, image.ppm());
-  execFileSync('autotrace', ['-output-format', 'svg', '-output-file', out, ...args, ppm], { timeout: image.timeout, stdio: 'ignore' });
+  execFileSync('autotrace', ['-output-format', 'svg', '-output-file', out, ...args, ppm], { stdio: 'ignore' });
   return readFileSync(out, 'utf8');
 }
 

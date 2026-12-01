@@ -8,5 +8,5 @@ export default {
   set: 'bw',
   settings: 'command-line defaults, on the image thresholded at 50% gray',
   version: () => spawnSync('potrace', ['--version'], { encoding: 'utf8' }).stdout?.match(/potrace (\d+(?:\.\d+)+)/)?.[1] ?? null,
-  trace: (image) => execFileSync('potrace', ['-s', '-o', '-', '-'], { input: image.pbm(), timeout: image.timeout, maxBuffer: 1 << 30, stdio: ['pipe', 'pipe', 'ignore'] }).toString(),
+  trace: (image) => execFileSync('potrace', ['-s', '-o', '-', '-'], { input: image.pbm(), maxBuffer: 1 << 30, stdio: ['pipe', 'pipe', 'ignore'] }).toString(),
 };

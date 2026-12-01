@@ -7,6 +7,7 @@
 //   node bench.mjs --only 'logo-|photo-'    only images whose id matches
 //   node bench.mjs --engines vtracer,potrace
 //   node bench.mjs --fresh                  trace again instead of reusing <out>/svg/
+//   node bench.mjs --timeout 120            seconds one engine may spend on one image (300)
 //   node bench.mjs --tile-imported          also draw imported (hosted) results in the viewer tiles
 //
 // Traced SVGs are kept in <out>/svg/<engine>/<image>.svg and reused while the image, the engine
@@ -19,23 +20,24 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { arch, platform, release, tmpdir } from 'node:os';
+import { arch, cpus, platform, release, tmpdir, totalmem } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import jpeg from 'jpeg-js';
 import { chromium } from 'playwright';
-import { PNG } from 'pngjs';
-import { compare, countAnchors, prepare } from './lib/metrics.mjs';
+import { compare, countAnchors, prepare, worstSquare } from './lib/metrics.mjs';
 import { showsTiles, writeReport } from './lib/report.mjs';
+import { createTracer } from './lib/trace.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-const { values: opts } = parseArgs({ options: { set: { type: 'string', default: join(here, 'sets/public') }, out: { type: 'string' }, only: { type: 'string' }, engines: { type: 'string' }, baseline: { type: 'string', default: 'openvector' }, fresh: { type: 'boolean', default: false }, 'tile-imported': { type: 'boolean', default: false } } });
+const { values: opts } = parseArgs({ options: { set: { type: 'string', default: join(here, 'sets/public') }, out: { type: 'string' }, only: { type: 'string' }, engines: { type: 'string' }, baseline: { type: 'string', default: 'openvector' }, fresh: { type: 'boolean', default: false }, timeout: { type: 'string', default: '300' }, 'tile-imported': { type: 'boolean', default: false } } });
 const setDir = resolve(opts.set), setName = basename(setDir), outDir = resolve(opts.out ?? join(here, 'results', setName));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
-const TIMEOUT_MS = 300_000; // per trace; a slower engine counts as failed on that image
+// Seconds per trace. An engine still running then is killed and counts as failed on that image.
+const TIMEOUT = Number(opts.timeout);
+if (!(TIMEOUT > 0)) throw new Error('--timeout takes a number of seconds');
 
 // ---- the set -------------------------------------------------------------------------------
 const fullManifest = readJson(join(setDir, 'manifest.json'));
@@ -49,10 +51,11 @@ if (!manifest.length) throw new Error('no images to run');
 // ---- engines -------------------------------------------------------------------------------
 const engines = [], skipped = [];
 for (const file of readdirSync(join(here, 'engines')).filter((f) => f.endsWith('.mjs')).sort()) {
-  for (const engine of [(await import(pathToFileURL(join(here, 'engines', file)).href)).default].flat()) {
+  const module = join(here, 'engines', file);
+  for (const engine of [(await import(pathToFileURL(module).href)).default].flat()) {
     if (opts.engines && !opts.engines.split(',').includes(engine.id)) continue;
     const version = engine.version();
-    if (version) engines.push({ ...engine, version, build: engine.build?.() }); else skipped.push(engine.id + ': not installed');
+    if (version) engines.push({ ...engine, version, build: engine.build?.(), module }); else skipped.push(engine.id + ': not installed');
   }
 }
 const importedRoot = join(here, 'imported');
@@ -62,57 +65,34 @@ for (const id of existsSync(importedRoot) ? readdirSync(importedRoot).sort() : [
   engines.push({ id, set: 'color', version: 'imported', ...meta, imported: join(importedRoot, id, setName) });
 }
 
-/** Decodes a PNG or JPEG file to 8-bit RGBA, the pixels every in-process engine is given. */
-function decode(file) {
-  const bytes = readFileSync(file);
-  if (file.endsWith('.png')) { const png = PNG.sync.read(bytes); return { width: png.width, height: png.height, rgba: new Uint8Array(png.data) }; }
-  const { width, height, data } = jpeg.decode(bytes, { useTArray: true, formatAsRGBA: true, maxMemoryUsageInMB: 1024 });
-  return { width, height, rgba: data };
-}
-/** The image flattened onto white as binary PPM, or PBM with pixels darker than half gray as ink. */
-function pnm({ width, height, rgba }, bitmap) {
-  const rowBytes = bitmap ? Math.ceil(width / 8) : width * 3, body = Buffer.alloc(rowBytes * height);
-  for (let y = 0, p = 0; y < height; y++) for (let x = 0; x < width; x++, p++) {
-    const a = rgba[p * 4 + 3] / 255, c = [0, 1, 2].map((k) => Math.round(rgba[p * 4 + k] * a + 255 * (1 - a)));
-    if (!bitmap) body.set(c, p * 3);
-    else if (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 127.5) body[y * rowBytes + (x >> 3)] |= 0x80 >> (x & 7);
-  }
-  return Buffer.concat([Buffer.from((bitmap ? 'P4' : 'P6') + '\n' + width + ' ' + height + '\n' + (bitmap ? '' : '255\n')), body]);
-}
-
 // ---- trace ---------------------------------------------------------------------------------
+// Every trace runs in a worker process (lib/trace.mjs) that is killed at the time limit.
 const scratch = mkdtempSync(join(tmpdir(), 'ov-bench-'));
 const tracesFile = join(outDir, 'traces.json');
 mkdirSync(outDir, { recursive: true });
-const traces = existsSync(tracesFile) ? readJson(tracesFile) : {}; // "engine/image" -> { from, seconds, error? }
+const traces = existsSync(tracesFile) ? readJson(tracesFile) : {}; // "engine/image" -> { from, seconds, error?, timedOut? }
 const runsOn = (engine, m) => engine.set === 'color' || m.category === 'lineart';
 const svgPath = (engine, m) => (engine.imported ? join(engine.imported, m.id + '.svg') : join(outDir, 'svg', engine.id, m.id + '.svg'));
+const tracer = createTracer(TIMEOUT);
 for (const m of manifest) {
-  let image;
   for (const engine of engines) {
     const key = engine.id + '/' + m.id;
     if (engine.imported || !runsOn(engine, m)) continue;
     // What a cached trace was made from. A trace of other input bytes or by another engine
     // build is traced again: reusing it would score the old SVG under the new version's name.
+    // So is one that ran into another time limit, which says nothing about this one.
     const from = { input: m.sha256, version: engine.version, settings: engine.settings, build: engine.build };
     const cached = traces[key];
-    if (!opts.fresh && cached && JSON.stringify(cached.from) === JSON.stringify(from) && (cached.error || existsSync(svgPath(engine, m)))) continue;
+    if (!opts.fresh && cached && JSON.stringify(cached.from) === JSON.stringify(from) && (cached.timedOut ?? TIMEOUT) === TIMEOUT && (cached.error || existsSync(svgPath(engine, m)))) continue;
     rmSync(svgPath(engine, m), { force: true }); // so a failed retrace is not scored with the SVG it replaces
-    const decoded = (image ??= decode(join(setDir, m.file)));
-    const started = performance.now();
-    try {
-      const svg = await engine.trace({ ...decoded, id: m.id, file: join(setDir, m.file), scratch, timeout: TIMEOUT_MS, ppm: () => pnm(decoded, false), pbm: () => pnm(decoded, true) });
-      mkdirSync(dirname(svgPath(engine, m)), { recursive: true });
-      writeFileSync(svgPath(engine, m), svg);
-      traces[key] = { from, seconds: +((performance.now() - started) / 1000).toFixed(3) };
-    } catch (error) {
-      traces[key] = { from, seconds: +((performance.now() - started) / 1000).toFixed(3), error: String(error.message).split('\n')[0].slice(0, 200) };
-      console.log('  ' + key + ' failed: ' + traces[key].error);
-    }
+    const result = await tracer.trace({ module: engine.module, id: engine.id, file: join(setDir, m.file), out: svgPath(engine, m), scratch });
+    traces[key] = { from, ...result };
+    if (result.error) console.log('  ' + key + (result.timedOut ? ' ' : ' failed: ') + result.error);
     writeFileSync(tracesFile, JSON.stringify(traces, null, 1));
   }
   console.log('traced ' + m.id);
 }
+tracer.close();
 rmSync(scratch, { recursive: true, force: true });
 
 // ---- render in Chromium and score ----------------------------------------------------------
@@ -186,13 +166,40 @@ async function sheet({ width, height, crop, tile, rasters }) {
 }
 
 const TILE = 180;
+// Per SVG. A trace of several million paths can hold Chromium for many minutes or run it out of
+// memory; a file it cannot draw in this time is scored as an empty SVG, like one it cannot parse.
+const RENDER_TIMEOUT_MS = 120_000;
 mkdirSync(join(outDir, 'tiles'), { recursive: true });
-const browser = await chromium.launch();
-const page = await browser.newPage();
-const pixels = async (job, width, height) => { const b64 = await page.evaluate(rasterize, { ...job, width, height }); return b64 === null ? null : new Uint8Array(Buffer.from(b64, 'base64')); };
-const rows = [], crops = {}, columns = {}; // columns: what each tile column of an image's sheet shows
+let browser, page;
+/** Starts Chromium: once, and again after an SVG it could not draw, since a page stuck in one takes no more work. */
+async function openPage() {
+  await browser?.close().catch(() => {});
+  browser = await chromium.launch();
+  page = await browser.newPage();
+}
+await openPage();
+const chromiumVersion = browser.version();
+class RenderFailure extends Error {}
+/** Draws a job (see rasterize) and returns its RGBA, or null. An SVG that Chromium does not finish, or dies on, throws a RenderFailure naming "key". */
+async function pixels(job, width, height, key) {
+  const drawing = page.evaluate(rasterize, { ...job, width, height });
+  if (job.svg === undefined) { const b64 = await drawing; return b64 === null ? null : Buffer.from(b64, 'base64'); }
+  let timer;
+  try {
+    const b64 = await Promise.race([drawing, new Promise((_, reject) => { timer = setTimeout(() => reject(new RenderFailure('render timed out')), RENDER_TIMEOUT_MS); })]);
+    return b64 === null ? null : Buffer.from(b64, 'base64');
+  } catch (error) {
+    drawing.catch(() => {}); // still pending after a timeout: it rejects when the browser closes
+    if (!(error instanceof RenderFailure)) console.log('  ' + key + ' does not render: ' + String(error.message).split('\n')[0].slice(0, 200));
+    throw Object.assign(error instanceof RenderFailure ? error : new RenderFailure('does not render'), { key });
+  } finally { clearTimeout(timer); }
+}
+const rows = [], columns = {}; // columns: what each tile column of an image's sheet shows
+const unrenderable = new Map(); // "engine/image" -> the status of an SVG Chromium could not draw
 const encoded = (file) => ({ base64: readFileSync(join(setDir, file)).toString('base64'), mime: file.endsWith('.png') ? 'image/png' : 'image/jpeg' });
-for (const m of manifest) {
+/** Scores every engine on one image, draws its sheet of tiles and returns its rows. */
+async function score(m) {
+  const scored = [];
   // A recompressed copy is scored against the clean image it was made from, flattened onto
   // white as the JPEG was, so reproducing compression artifacts counts as error. The viewer
   // shows both: what the engines were given, and what they are scored against.
@@ -205,42 +212,50 @@ for (const m of manifest) {
   for (const engine of engines) {
     if (!runsOn(engine, m)) continue;
     const tiled = showsTiles(engine, opts['tile-imported']);
-    const trace = traces[engine.id + '/' + m.id] ?? {};
+    const key = engine.id + '/' + m.id, trace = traces[key] ?? {};
     const svg = !trace.error && existsSync(svgPath(engine, m)) ? readFileSync(svgPath(engine, m), 'utf8') : null;
-    // An SVG that is missing, does not parse or embeds a bitmap is scored as an empty image:
-    // dropping the row instead would reward an engine for failing on hard inputs.
-    let status = 'ok', rendered = null;
-    if (svg === null) status = trace.error ? 'failed' : 'missing';
+    // An SVG that is missing, does not parse, does not draw or embeds a bitmap is scored as an
+    // empty image: dropping the row instead would reward an engine for failing on hard inputs.
+    let status = 'ok', rendered = null, drawn = false;
+    if (svg === null) status = trace.timedOut ? 'timed out' : trace.error ? 'failed' : 'missing';
     else if (/<(?:\w+:)?image\b/i.test(svg)) status = 'embeds a bitmap';
-    else if (!(rendered = await pixels({ svg, keep: tiled }, m.width, m.height))) status = 'invalid SVG';
+    else if (unrenderable.has(key)) status = unrenderable.get(key);
+    else { drawn = true; if (!(rendered = await pixels({ svg, keep: tiled }, m.width, m.height, key))) status = 'invalid SVG'; }
     if (tiled) {
-      if (svg === null || status === 'embeds a bitmap') await pixels({}, m.width, m.height); // keeps the sheet's columns aligned
+      if (!drawn) await pixels({}, m.width, m.height); // an empty tile keeps the sheet's columns aligned
       columns[m.id].push(engine.id);
     }
-    const score = compare(ref, prepare(rendered ?? new Uint8Array(m.width * m.height * 4), m.width, m.height));
-    if (engine.set === 'color') for (let i = 0; i < total.length; i++) total[i] += score.error[i];
-    delete score.error;
-    rows.push({ image: m.id, category: m.category, engine: engine.id, status, ...score, anchors: svg ? countAnchors(svg) : 0, bytes: svg ? Buffer.byteLength(svg) : 0, seconds: trace.seconds ?? null });
+    const result = compare(ref, prepare(rendered ?? new Uint8Array(m.width * m.height * 4), m.width, m.height));
+    if (engine.set === 'color') for (let i = 0; i < total.length; i++) total[i] += result.error[i];
+    delete result.error;
+    scored.push({ image: m.id, category: m.category, engine: engine.id, status, ...result, anchors: svg ? countAnchors(svg) : 0, bytes: svg ? Buffer.byteLength(svg) : 0, seconds: trace.seconds ?? null });
   }
-  // The crop the viewer zooms into: the square where the color engines differ most from the source
-  const side = Math.min(m.width, m.height, Math.max(12, Math.round(Math.max(m.width, m.height) / 5)));
-  let best = -1;
-  for (let y = 0; y + side <= m.height; y += 2) for (let x = 0; x + side <= m.width; x += 2) {
-    let sum = 0;
-    for (let yy = y; yy < y + side; yy += 2) for (let xx = x; xx < x + side; xx += 2) sum += total[yy * m.width + xx];
-    if (sum > best) { best = sum; crops[m.id] = { x, y, side }; }
+  // The crop the viewer zooms into: the square where the color engines differ most from the
+  // source. A fifth of the long side, and no more than a tile, so a large image is shown at
+  // its own pixel size there instead of shrunk.
+  const crop = worstSquare(total, m.width, m.height, Math.min(m.width, m.height, TILE, Math.max(12, Math.round(Math.max(m.width, m.height) / 5))));
+  writeFileSync(join(outDir, 'tiles', m.id + '.webp'), Buffer.from(await page.evaluate(sheet, { width: m.width, height: m.height, crop, tile: TILE, rasters: m.reference ? 2 : 1 }), 'base64'));
+  return scored;
+}
+for (const m of manifest) {
+  for (;;) {
+    try { rows.push(...await score(m)); break; } catch (error) {
+      if (!(error instanceof RenderFailure)) throw error;
+      // Start over on this image in a new browser, with that SVG left undrawn
+      unrenderable.set(error.key, error.message);
+      console.log('  ' + error.key + ': ' + error.message);
+      await openPage();
+    }
   }
-  writeFileSync(join(outDir, 'tiles', m.id + '.webp'), Buffer.from(await page.evaluate(sheet, { width: m.width, height: m.height, crop: crops[m.id], tile: TILE, rasters: m.reference ? 2 : 1 }), 'base64'));
   console.log('scored ' + m.id);
 }
-const chromiumVersion = browser.version();
 await browser.close();
 
 // ---- report --------------------------------------------------------------------------------
 const git = (args) => { try { return execFileSync('git', args, { cwd: here, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
 const run = {
-  date: new Date().toISOString(), commit: process.env.BENCH_COMMIT || git(['rev-parse', 'HEAD']), set: setName, images: manifest.length, setImages: fullManifest.length, setDigest, only: opts.only ?? null, baseline: opts.baseline,
-  node: process.version, playwright: require('playwright/package.json').version, chromium: chromiumVersion, platform: platform() + ' ' + release() + ' ' + arch(),
+  date: new Date().toISOString(), commit: process.env.BENCH_COMMIT || git(['rev-parse', 'HEAD']), set: setName, images: manifest.length, setImages: fullManifest.length, setDigest, only: opts.only ?? null, baseline: opts.baseline, timeoutSeconds: TIMEOUT,
+  node: process.version, playwright: require('playwright/package.json').version, chromium: chromiumVersion, platform: platform() + ' ' + release() + ' ' + arch(), cpu: cpus().length + ' x ' + cpus()[0].model.trim(), memoryGB: Math.round(totalmem() / 2 ** 30),
   engines: engines.map(({ id, name, set, settings, version, imported, terms }) => ({ id, name, set, settings, version, imported: Boolean(imported), terms })), skipped,
 };
 writeReport({ outDir, manifest, rows, columns, tile: TILE, run });
