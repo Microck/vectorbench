@@ -18,7 +18,7 @@
 // an imported/<engine>/engine.json; they are scored like the rest (see README.md).
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { arch, cpus, platform, release, tmpdir, totalmem } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -169,6 +169,9 @@ const TILE = 180;
 // Per SVG. A trace of several million paths can hold Chromium for many minutes or run it out of
 // memory; a file it cannot draw in this time is scored as an empty SVG, like one it cannot parse.
 const RENDER_TIMEOUT_MS = 120_000;
+// An SVG over this size is not drawn either. It reaches Chromium as one string, which cannot be
+// much longer than this, and the harness needs several times the file's size in memory to try.
+const MAX_SVG_BYTES = 256 * 2 ** 20;
 mkdirSync(join(outDir, 'tiles'), { recursive: true });
 let browser, page;
 /** Starts Chromium: once, and again after an SVG it could not draw, since a page stuck in one takes no more work. */
@@ -213,11 +216,13 @@ async function score(m) {
     if (!runsOn(engine, m)) continue;
     const tiled = showsTiles(engine, opts['tile-imported']);
     const key = engine.id + '/' + m.id, trace = traces[key] ?? {};
-    const svg = !trace.error && existsSync(svgPath(engine, m)) ? readFileSync(svgPath(engine, m), 'utf8') : null;
+    const size = !trace.error && existsSync(svgPath(engine, m)) ? statSync(svgPath(engine, m)).size : null;
+    const svg = size !== null && size <= MAX_SVG_BYTES ? readFileSync(svgPath(engine, m), 'utf8') : null;
     // An SVG that is missing, does not parse, does not draw or embeds a bitmap is scored as an
     // empty image: dropping the row instead would reward an engine for failing on hard inputs.
     let status = 'ok', rendered = null, drawn = false;
-    if (svg === null) status = trace.timedOut ? 'timed out' : trace.error ? 'failed' : 'missing';
+    if (size === null) status = trace.timedOut ? 'timed out' : trace.error ? 'failed' : 'missing';
+    else if (svg === null) status = 'SVG over ' + MAX_SVG_BYTES / 2 ** 20 + ' MB';
     else if (/<(?:\w+:)?image\b/i.test(svg)) status = 'embeds a bitmap';
     else if (unrenderable.has(key)) status = unrenderable.get(key);
     else { drawn = true; if (!(rendered = await pixels({ svg, keep: tiled }, m.width, m.height, key))) status = 'invalid SVG'; }
@@ -228,7 +233,7 @@ async function score(m) {
     const result = compare(ref, prepare(rendered ?? new Uint8Array(m.width * m.height * 4), m.width, m.height));
     if (engine.set === 'color') for (let i = 0; i < total.length; i++) total[i] += result.error[i];
     delete result.error;
-    scored.push({ image: m.id, category: m.category, engine: engine.id, status, ...result, anchors: svg ? countAnchors(svg) : 0, bytes: svg ? Buffer.byteLength(svg) : 0, seconds: trace.seconds ?? null });
+    scored.push({ image: m.id, category: m.category, engine: engine.id, status, ...result, anchors: svg ? countAnchors(svg) : 0, bytes: svg ? Buffer.byteLength(svg) : size ?? 0, seconds: trace.seconds ?? null });
   }
   // The crop the viewer zooms into: the square where the color engines differ most from the
   // source. A fifth of the long side, and no more than a tile, so a large image is shown at
