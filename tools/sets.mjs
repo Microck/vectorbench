@@ -12,12 +12,17 @@
 //   from    { pack, path }        a file of a package listed under "packs" in sources.json
 //           { commons: "File:…" } a Wikimedia Commons file; author and license come from its API
 //           { aic: 12345 }        an Art Institute of Chicago artwork; must be public domain (CC0)
+//           Both take "width": the rendition to download, 1280 px for Commons and 843 px for
+//           the Art Institute unless given. The large sets ask for up to 4096.
 //           { derive: "id" }      another member of the set, recompressed; it is scored against that member
 //   render  { long, background, replace, format, quality }
 //           SVG sources are drawn at "long" px on the long side; raster sources are only ever
 //           scaled down to it. No render block keeps a raster file byte for byte.
+// A PNG drawn here is recompressed without loss when optipng is on the PATH, and no file may
+// pass 4 MB, so a set stays small enough to commit.
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { chromium } from 'playwright';
 import { random } from '../lib/metrics.mjs';
@@ -26,6 +31,8 @@ const UA = 'openvector-benchmark/1.0 (https://github.com/Microck/openvector; con
 // Share-alike, non-commercial and no-derivatives terms are left out on purpose: the sets hold
 // resized and recompressed copies, and a permissive set is simpler to pass on.
 const OPEN_LICENSE = /^(CC0|Public domain|PD\b|No restrictions|CC BY \d|MIT|ISC|Apache)/i;
+const MAX_BYTES = 4 * 1024 * 1024;
+const optipng = spawnSync('optipng', ['--version'], { encoding: 'utf8' }).stdout?.match(/OptiPNG version (\S+)/)?.[1];
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const writeJson = (file, value) => { writeFileSync(file + '.tmp', JSON.stringify(value, null, 2) + '\n'); renameSync(file + '.tmp', file); };
@@ -52,19 +59,22 @@ async function resolve(from, packs, cacheDir) {
     return { download: pack.base + encodeURI(from.path), page: pack.page, title: from.path, author: pack.author, license: pack.license, licenseUrl: pack.licenseUrl };
   }
   if (from.commons) {
-    const api = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=1280&titles=' + encodeURIComponent(from.commons);
+    const width = from.width ?? 1280;
+    const api = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=' + width + '&titles=' + encodeURIComponent(from.commons);
     const info = Object.values((await fetchJson(api, cacheDir)).query.pages)[0].imageinfo?.[0];
     if (!info) throw new Error('not on Commons: ' + from.commons);
     const meta = info.extmetadata;
-    // Large photographs come down as the 1280 px rendition; SVG sources and small files as they are
-    const download = info.mime !== 'image/svg+xml' && info.width > 1280 ? info.thumburl : info.url;
+    // Large photographs come down as the rendition of that width; SVG sources and small files as they are
+    const download = info.mime !== 'image/svg+xml' && info.width > width ? info.thumburl : info.url;
     return { download, page: info.descriptionurl, title: from.commons.replace(/^File:/, ''), author: text(meta.Artist?.value) || 'not stated',
       license: text(meta.LicenseShortName?.value), licenseUrl: meta.LicenseUrl?.value };
   }
   if (from.aic) {
-    const { data } = await fetchJson('https://api.artic.edu/api/v1/artworks/' + from.aic + '?fields=id,title,artist_display,date_display,is_public_domain,image_id', cacheDir);
+    const { data } = await fetchJson('https://api.artic.edu/api/v1/artworks/' + from.aic + '?fields=id,title,artist_display,date_display,is_public_domain,image_id,thumbnail', cacheDir);
     if (!data.is_public_domain) throw new Error('AIC ' + from.aic + ' is not public domain');
-    return { download: 'https://www.artic.edu/iiif/2/' + data.image_id + '/full/843,/0/default.jpg', page: 'https://www.artic.edu/artworks/' + data.id,
+    // The image server does not enlarge: a width past the scan's own is cut back to it
+    const width = Math.min(from.width ?? 843, data.thumbnail?.width ?? 843);
+    return { download: 'https://www.artic.edu/iiif/2/' + data.image_id + '/full/' + width + ',/0/default.jpg', page: 'https://www.artic.edu/artworks/' + data.id,
       title: data.title + ' (' + data.date_display + ')', author: text(data.artist_display), license: 'CC0 1.0 (Art Institute of Chicago Open Access)',
       licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' };
   }
@@ -155,11 +165,21 @@ async function collect(sourcesFile, setDir) {
         file = 'images/' + entry.id + (render.format === 'jpeg' ? '.jpg' : '.png');
         steps.push(render.format === 'jpeg' ? 'saved as JPEG at quality ' + Math.round(render.quality * 100) + (render.background ? ' over ' + render.background : ' over white') : 'saved as PNG');
         steps.push('(Chromium ' + browser.version() + ')');
+        if (render.format !== 'jpeg' && optipng) {
+          // Same pixels in fewer bytes: Chromium writes every PNG as 8-bit RGBA with light compression
+          const tmp = join(cacheDir, 'optipng-' + entry.id + '.png');
+          writeFileSync(tmp, bytes);
+          if (spawnSync('optipng', ['-quiet', '-o2', '-strip', 'all', tmp]).status !== 0) throw new Error('optipng failed');
+          bytes = readFileSync(tmp);
+          rmSync(tmp);
+          steps.push('and recompressed without loss by OptiPNG ' + optipng);
+        }
       } else {
         ({ width, height } = await page.evaluate(async ({ base64, mime }) => { const i = new Image(); i.src = 'data:' + mime + ';base64,' + base64; await i.decode(); return { width: i.naturalWidth, height: i.naturalHeight }; }, { base64: bytes.toString('base64'), mime }));
         file = 'images/' + entry.id + (mime === 'image/png' ? '.png' : '.jpg');
         steps.push('file kept byte for byte');
       }
+      if (bytes.length > MAX_BYTES) throw new Error((bytes.length / 1048576).toFixed(1) + ' MB is over the 4 MB limit: lower render.long, or save as JPEG');
       writeFileSync(join(setDir, file), bytes);
       manifest.push({ id: entry.id, file, category: entry.category, ...record, processing: steps.join(' '), width, height, bytes: bytes.length, sha256: sha256(bytes) });
       writeJson(manifestFile, manifest);
