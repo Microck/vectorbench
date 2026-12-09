@@ -1,0 +1,71 @@
+{
+  "source": "Original 2026-11-30 smoke run recovered from the retired benchmark operator VM rollback disk. Files were not regenerated.",
+  "verifiedAgainst": "../public/results.csv",
+  "checks": [
+    "bytes",
+    "anchors",
+    "de00",
+    "de00_white",
+    "de00_black",
+    "ssim",
+    "edge_f1",
+    "leak_pct"
+  ],
+  "outputs": [
+    {
+      "path": "svg/autotrace/logo-docker.svg",
+      "bytes": 61454,
+      "sha256": "e7cd20e161eeed07332cf72561473b213a15994fa31655641ebdeb09c56363a0"
+    },
+    {
+      "path": "svg/autotrace-16/logo-docker.svg",
+      "bytes": 43481,
+      "sha256": "19fe4f97dc46a9991e05526ee9ce1b6efa553572d79ebe97a2dc55ebdb057945"
+    },
+    {
+      "path": "svg/autotrace/logo-github.svg",
+      "bytes": 108187,
+      "sha256": "b51ce4afa79ea752e96de1db88d693bfae95f7d86520ac97d678d2580f5d9799"
+    },
+    {
+      "path": "svg/autotrace-16/logo-github.svg",
+      "bytes": 87102,
+      "sha256": "2d1792318c283fbc7d73af22b1949019c4fe53ffb6626701f9c44965c47deb7c"
+    },
+    {
+      "path": "svg/autotrace/line-lucide-anchor.svg",
+      "bytes": 91042,
+      "sha256": "53e65fb1167af5d701d1cf1201958275fd32699d9f733c7a6b930bfaac0eaa6d"
+    },
+    {
+      "path": "svg/autotrace-16/line-lucide-anchor.svg",
+      "bytes": 62908,
+      "sha256": "d98cfdcf60c3cb8f3ab63db4fb68919d6d49a1320dc115b31900c6748635198a"
+    },
+    {
+      "path": "svg/potrace/line-lucide-anchor.svg",
+      "bytes": 1333,
+      "sha256": "5fb1e764cf21b300d9c9b566444eac383d7f6298114bbba83d202d2a0964c02c"
+    },
+    {
+      "path": "svg/autotrace/small-git-16.svg",
+      "bytes": 5530,
+      "sha256": "dbf6f1cf115325861dae1b6662d100fb4ab388d226f33cbf4bb251f565a57119"
+    },
+    {
+      "path": "svg/autotrace-16/small-git-16.svg",
+      "bytes": 3482,
+      "sha256": "091faa1c3a8cc000042b4f639e967485cec4c9c0b497937788ce0b62ef13d420"
+    },
+    {
+      "path": "svg/autotrace/lowq-logo-docker-q20.svg",
+      "bytes": 610797,
+      "sha256": "7bd48c1ef6a845a401b03b843e0068e7a13bfd4c7e474cb778cc969f1d2fcf6c"
+    },
+    {
+      "path": "svg/autotrace-16/lowq-logo-docker-q20.svg",
+      "bytes": 120177,
+      "sha256": "a1a688f72eb25da63513b49d70113fd806617fdc5e46adfe07c23f60a4af0919"
+    }
+  ]
+}

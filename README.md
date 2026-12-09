@@ -31,9 +31,11 @@ Each filename matches the image ID in the adjacent `results.csv`. These are the 
 417 saved outputs, checked against the CSV byte counts and the hosted capture hashes.
 Failed attempts have no SVG; their rows remain in the reports.
 
-The earlier 0.1.7-era OpenVector, VTracer, ImageTracer.js, Potrace and AutoTrace run caches
-are not included. The separate 0.2.0 website preview captures are linked below. Their reports and previews remain available above. Hidden-set SVGs are
-not published.
+A [partial recovery of the original AutoTrace and Potrace outputs](results/recovered-public/)
+contains five AutoTrace SVGs, five AutoTrace 16-color SVGs and one Potrace SVG, verified
+against the published public scores. The remaining earlier 0.1.7-era run caches have not
+been recovered. The separate 0.2.0 website preview captures are linked below. Hidden-set
+SVGs are not published.
 
 The SVGs are traces of the public source artwork and retain its license and attribution
 requirements. See the [standard set credits](sets/public/NOTICE.md) and
