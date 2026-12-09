@@ -1,0 +1,2429 @@
+{
+  "source": "Saved website preview run from openvector PR #66",
+  "outputs": [
+    {
+      "image": "alpha-blood-cell",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-blood-cell.svg",
+      "bytes": 170443,
+      "sha256": "b15cead35c87f4790782d9f27d7bb9a6b15eca8f507c1ae2ed569428ca91335e",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-cells",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-cells.svg",
+      "bytes": 334293,
+      "sha256": "b7affd59545270047f72b9788abb04b75e5284769e97678b52f493e4009becf3",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent-bubbles",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-fluent-bubbles.svg",
+      "bytes": 48731,
+      "sha256": "58f5b0916999d422c63f0eabe8fbdccbdc030506ff94bed7f33424a478970f88",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent-dragon",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-fluent-dragon.svg",
+      "bytes": 14344,
+      "sha256": "e1c63bf9c098da1820c3f8036cea133547ae9d3fa9190d1426d0beef3e589263",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent-flamingo",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-fluent-flamingo.svg",
+      "bytes": 3448,
+      "sha256": "1a2a6bfb77d911670148930b7796eff58cae59e95b57629a0acd42ed7dc3aff3",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-airplane",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-fluent3d-airplane.svg",
+      "bytes": 20407,
+      "sha256": "35770d6a368e34c4bc024b658defe62d73171984ca79baf56189af9ae0ce8825",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-cherries",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-fluent3d-cherries.svg",
+      "bytes": 34714,
+      "sha256": "8ab8eb0d57141ba98083ec345ca04e0544ef0ddc02c3662df662d4f766ce88be",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-feather",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-fluent3d-feather.svg",
+      "bytes": 18982,
+      "sha256": "41a8ccc04c62f964598cc3ae7da591bff34ee7233dd91cff3fb64b86dab324e5",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-ghost",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-fluent3d-ghost.svg",
+      "bytes": 18503,
+      "sha256": "6698945022a4e7de6b7bc319206ea4d8bf018e08693f5a156cddb56538a23ec6",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-molecule-balls",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-molecule-balls.svg",
+      "bytes": 36287,
+      "sha256": "7b6c023d7aa5b56dea25e4dc81ddbae08b5e0b381da75cf3465ae127b4547524",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-twemoji-unicorn",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-twemoji-unicorn.svg",
+      "bytes": 5643,
+      "sha256": "d662f2ea8e71c7dc71968bb54cfba4b123d715907352571e5da063d118f5c8d3",
+      "status": "ok"
+    },
+    {
+      "image": "grad-cloud",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-cloud.svg",
+      "bytes": 72058,
+      "sha256": "4cdcc4d4d03ca9dec167947c9a908bee83b885836dfa0ea6c6ca89c5f78235cf",
+      "status": "ok"
+    },
+    {
+      "image": "grad-fluent-avocado",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-fluent-avocado.svg",
+      "bytes": 22013,
+      "sha256": "61c030f47da721a3ed0f5168bd69f649337124829740126605bfb5a2321a6eb8",
+      "status": "ok"
+    },
+    {
+      "image": "grad-fluent-globe-showing-americas",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-fluent-globe-showing-americas.svg",
+      "bytes": 32483,
+      "sha256": "eb3de1c4a7bd3fc8ff18d7635796cde7e3b043d18cc6a8b3c2177463484ce2bb",
+      "status": "ok"
+    },
+    {
+      "image": "grad-linux",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-linux.svg",
+      "bytes": 43642,
+      "sha256": "a6e7d4d80965255c6005bcbc17cd9400102c1f1392f90ce7de8e960f9150f311",
+      "status": "ok"
+    },
+    {
+      "image": "grad-penguin",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-penguin.svg",
+      "bytes": 56707,
+      "sha256": "b286ecc93dc07caf1d7d6488e2c9ba942889b94b5ea6cc0077c1bdc2c044697e",
+      "status": "ok"
+    },
+    {
+      "image": "grad-python",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-python.svg",
+      "bytes": 24366,
+      "sha256": "e93028beab3e054c51fce70c6a793079cbeaf49dc43e36c3839c962a7a17aade",
+      "status": "ok"
+    },
+    {
+      "image": "grad-strawberry",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-strawberry.svg",
+      "bytes": 65195,
+      "sha256": "df536f83dc9699f09961090843b5b7a4427bcaee4ed5a3c6c8663dfda844bd3c",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tangerine",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-tangerine.svg",
+      "bytes": 37228,
+      "sha256": "a12898b9b2c651231c2ae2281442700da7d21a9870e8830f254ec2806e52cbed",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-copy",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-tango-copy.svg",
+      "bytes": 22791,
+      "sha256": "bafebbd36eabc3c84b7e0ddefdc163831367473f9dce0a800df1d9c75bfe84d9",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-important",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-tango-important.svg",
+      "bytes": 25096,
+      "sha256": "e217fcc7f6b42d8fdbfc8a8f77fb81dea7e1fa4ab320e65c715b911a7d49c64b",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-information",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-tango-information.svg",
+      "bytes": 41979,
+      "sha256": "6ed4772856d6472978beca7d1b400be814b5737c24bd93b28bf24146b68941be",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-plus",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-tango-plus.svg",
+      "bytes": 38561,
+      "sha256": "07237088a42eb9344b51e207ad80943f2c3647abd9f54bd8184e539a98b4186a",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-question",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/grad-tango-question.svg",
+      "bytes": 23331,
+      "sha256": "cd4729e7385ae178ae0ba776f4a7530de5cdcac9bd719cb307c7da542dd76afc",
+      "status": "ok"
+    },
+    {
+      "image": "illus-army-knife",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-army-knife.svg",
+      "bytes": 43471,
+      "sha256": "77ee4ace7aad9502ab91ea8b32cf7172f9fe50b79e6d1ce646543a52d40cbe07",
+      "status": "ok"
+    },
+    {
+      "image": "illus-cow",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-cow.svg",
+      "bytes": 65122,
+      "sha256": "aaf5a2c3ebeaf2200b6d6f8bf98b1d5d8a5a2e526bf3aeb1fa4f28a03cad2f0a",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-camping",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-fluent-camping.svg",
+      "bytes": 11476,
+      "sha256": "6ccb6a0eb51911ca9c69e820c73645ca3bb7d76109c2097c36ba6675c707e996",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-cityscape",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-fluent-cityscape.svg",
+      "bytes": 17298,
+      "sha256": "b089087a912994b8ce33845d56afc2624e7e1d932a304dcaf214c90ec16eacc8",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-desert-island",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-fluent-desert-island.svg",
+      "bytes": 13401,
+      "sha256": "2e21dcfa98477b313df1c6f0aba3a6943347b6b62c8fb883c59935395a524591",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-fire-engine",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-fluent-fire-engine.svg",
+      "bytes": 13369,
+      "sha256": "660d550829d6ca1e334c970c4d25424497a12956340e30d5c6d63191eba0ebc5",
+      "status": "ok"
+    },
+    {
+      "image": "illus-robot",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-robot.svg",
+      "bytes": 81944,
+      "sha256": "187f223af691587e7b2bbc4fd55cf5a1936c0b4a4e52417063d6c17c3cb82361",
+      "status": "ok"
+    },
+    {
+      "image": "illus-snow-child",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-snow-child.svg",
+      "bytes": 68212,
+      "sha256": "f4d505428fb3ccfbddaa4d7e91cb0c24f70b13a8528eee89c3d562eaabc2a320",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-castle",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-twemoji-castle.svg",
+      "bytes": 10475,
+      "sha256": "e7f438ba6e5fbb18e1022cb3ed9b7d00b4a7f9e97c00aeba8b8d7823548952b6",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-helicopter",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-twemoji-helicopter.svg",
+      "bytes": 27121,
+      "sha256": "17259175957726b29beb56b09d59aeae83326e76f3742a021c3e3354368d91b0",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-owl",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-twemoji-owl.svg",
+      "bytes": 25595,
+      "sha256": "65d6f0be48d6f4feed91f295c8d77a1d40c17b39635f35d0c1ce5ed474fd3bc3",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-volcano",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/illus-twemoji-volcano.svg",
+      "bytes": 22895,
+      "sha256": "972ce29bcd11d21e36e0366d5c9a05a529d3876ce1ca32437da6ba702e5dfc23",
+      "status": "ok"
+    },
+    {
+      "image": "line-ciamberlano-bust",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-ciamberlano-bust.svg",
+      "bytes": 1935051,
+      "sha256": "022a55b6e6c2b4bd07c2e75e9983e73b680112118ed64c4f52532afe38f6f4c8",
+      "status": "ok"
+    },
+    {
+      "image": "line-durer-horsemen",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-durer-horsemen.svg",
+      "bytes": 2925159,
+      "sha256": "eba4d126ed15163a21e99c51e684bc067f08f00049bcd3e4258b524cf3ae027e",
+      "status": "ok"
+    },
+    {
+      "image": "line-fluent-cactus",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-fluent-cactus.svg",
+      "bytes": 18395,
+      "sha256": "940c953542000f2816ab7d18cd63c56116238fb0807add8e7a68a06fdd5890f4",
+      "status": "ok"
+    },
+    {
+      "image": "line-fluent-owl",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-fluent-owl.svg",
+      "bytes": 21378,
+      "sha256": "1d3ce9635ad69abb847c8cab2ec0d469c9023cfa430af0dec73ce8b9401fd43a",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-anchor",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-lucide-anchor.svg",
+      "bytes": 16015,
+      "sha256": "8fa8975757b1f8ca1dc2f53a7a57d501ba0de5299d0aa03dde8bb0b0619298f0",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-castle",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-lucide-castle.svg",
+      "bytes": 10747,
+      "sha256": "d63368238cb3f92a304664ce5c2f7ae2ac43b9af377d40e2723079b3e18427c2",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-fingerprint",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-lucide-fingerprint.svg",
+      "bytes": 32498,
+      "sha256": "469f16de5fabc332bde5464f94d0903d3eaeaf2a05afaf9acc159d05a5f8fd5c",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-plane",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-lucide-plane.svg",
+      "bytes": 21083,
+      "sha256": "395d7932b9d084e2dc51c9db912ba398ecad704ec7d43ec469e932925e29bcee",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-tree-pine",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-lucide-tree-pine.svg",
+      "bytes": 16488,
+      "sha256": "f64a35ee9262255f9c5fd375d6857a225418f4bb6ff9596de15c6e747e9b43d5",
+      "status": "ok"
+    },
+    {
+      "image": "line-millet-water-cans",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-millet-water-cans.svg",
+      "bytes": 2600799,
+      "sha256": "ba0d200f9a769cfce031c347e49fe98541f515053a9891f863613fc15d7e3276",
+      "status": "ok"
+    },
+    {
+      "image": "line-nanteuil-mole",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-nanteuil-mole.svg",
+      "bytes": 2567972,
+      "sha256": "f276ab33f656347835636c5454b217b6c90711821761300a06d26089968384b9",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-fare-register",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-patent-fare-register.svg",
+      "bytes": 495475,
+      "sha256": "3770b35bb8e5d222164b5859c8bd368b257a7a4ee240b26e4863f22d130a1408",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-pastry-fork",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-patent-pastry-fork.svg",
+      "bytes": 243762,
+      "sha256": "dbc08f8b7894698bf68ef7d78fa668e1bd705425ae07ad6e12b48475c5d6e792",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-tricycle",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-patent-tricycle.svg",
+      "bytes": 815439,
+      "sha256": "f93acf96c1a87b6ccf8e486a07807ab8264f951f9337df124b4f33cec55466b4",
+      "status": "ok"
+    },
+    {
+      "image": "line-ruisdael-cottage",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-ruisdael-cottage.svg",
+      "bytes": 3026984,
+      "sha256": "e190bcd0d9e458a658c8ec112a2817245c57eb35c7714d7cb22ed020c174ed5e",
+      "status": "ok"
+    },
+    {
+      "image": "logo-bitcoin",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-bitcoin.svg",
+      "bytes": 19021,
+      "sha256": "8a0146a55ef48e12f29908e08cdad655e81b6dacb666325e283c44ac584bc8fb",
+      "status": "ok"
+    },
+    {
+      "image": "logo-css3",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-css3.svg",
+      "bytes": 32151,
+      "sha256": "5c1da67140649e52e9706be44ed038530b6431cf8836340721e6a4acb7084c26",
+      "status": "ok"
+    },
+    {
+      "image": "logo-docker",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-docker.svg",
+      "bytes": 12254,
+      "sha256": "76cd64a83ef33df1ba43ea3f02187030b55dc20b7ee31fee8d08b1609cf94fb7",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-canada",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-flag-canada.svg",
+      "bytes": 8196,
+      "sha256": "6355fd374a6758eab34d136f8aa533b8f99f9634a3604d7d14c8e17c31b94cc8",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-greece",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-flag-greece.svg",
+      "bytes": 3198,
+      "sha256": "1f6ba22d03ed0acab0394d19f1e2b0621de4d9ce2be6bd49ef560d1e32571f94",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-jamaica",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-flag-jamaica.svg",
+      "bytes": 1077,
+      "sha256": "05fb5977f2021febeef6e6cc13e647c64ad462fbbc266f4132df30abe068a4b2",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-south-africa",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-flag-south-africa.svg",
+      "bytes": 9472,
+      "sha256": "e208facdfc5d0f17b0cd939958ea706ac4cf10eb84adc23fcf2a0245a10fdecb",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-south-korea",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-flag-south-korea.svg",
+      "bytes": 15881,
+      "sha256": "86b9084e81dd1e094cac31adf1edf0fd1bfe926a12d52d9e23da72184644da0b",
+      "status": "ok"
+    },
+    {
+      "image": "logo-github",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-github.svg",
+      "bytes": 19249,
+      "sha256": "68d02ef230316aa1320c192c7e97f33aa0400434e9c88b1c62ab296b28eaf8b0",
+      "status": "ok"
+    },
+    {
+      "image": "logo-openstreetmap",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-openstreetmap.svg",
+      "bytes": 63831,
+      "sha256": "0b55e506b2b507c491b866d8e051c0f0c33f538a2194d5b186cf24f6ddd334f3",
+      "status": "ok"
+    },
+    {
+      "image": "logo-python",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-python.svg",
+      "bytes": 13780,
+      "sha256": "c2a9d8d46e0462b02d2ceed3a098dee25071331c542f92ec55910a80d99e8375",
+      "status": "ok"
+    },
+    {
+      "image": "logo-svelte",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-svelte.svg",
+      "bytes": 21327,
+      "sha256": "35116703e0a4321f11b7a66f51ed40dc875b505e0eb0b2ce9b2b577006b1c14d",
+      "status": "ok"
+    },
+    {
+      "image": "logo-typescript",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-typescript.svg",
+      "bytes": 6794,
+      "sha256": "406565b145c55e249339c8406d3ab580e4c2e88b88bc4d6f87f2f9caf7c7c05b",
+      "status": "ok"
+    },
+    {
+      "image": "logo-ubuntu",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-ubuntu.svg",
+      "bytes": 21595,
+      "sha256": "9d4e5f04bc2b86b9ab0adde699ac9a8648e5603ef0a765aa5c4f76f379e275e5",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-grad-fluent-avocado-q30",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-grad-fluent-avocado-q30.svg",
+      "bytes": 107314,
+      "sha256": "f854c6d35f69bde47d2a5145092e935bac9b7982d37305958f39ea8e7abc20d6",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-grad-penguin-q40",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-grad-penguin-q40.svg",
+      "bytes": 238331,
+      "sha256": "3de50546c315c76384f368b6974c56ea9fa1be897c193aa291d2c42a13acf160",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-grad-tango-question-q20",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-grad-tango-question-q20.svg",
+      "bytes": 112773,
+      "sha256": "59e0748b3d7be58df7dc285d77c50a1be8ec5d537b9ac0e8dd8f0c012dca159f",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-illus-fluent-camping-q40",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-illus-fluent-camping-q40.svg",
+      "bytes": 66493,
+      "sha256": "3b6155461cfcb929219d9123df8b64bfda4dd46a2ef27d4bfbd857429ec4186d",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-illus-robot-q15",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-illus-robot-q15.svg",
+      "bytes": 394946,
+      "sha256": "8a53377d2bf471965fab0119b67ac01c8e5cdbf1421ba755e43c824661b69b1e",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-line-lucide-castle-q30",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-line-lucide-castle-q30.svg",
+      "bytes": 74345,
+      "sha256": "5568bb7a7e565072dadedb4656de7c34d70505116df4ea391ef153b12c23a440",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-line-patent-tricycle-q20",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-line-patent-tricycle-q20.svg",
+      "bytes": 1418393,
+      "sha256": "92d271b5264565ab00c7e0306b02c907e19e83ecf38ded2e2fc4645e856d1c3e",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-logo-docker-q20",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-logo-docker-q20.svg",
+      "bytes": 136419,
+      "sha256": "0b4cc22f5b990e346dc7f4a7e98407e695301ae3aec554a16017b6578cc98ebd",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-logo-flag-south-africa-q10",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-logo-flag-south-africa-q10.svg",
+      "bytes": 74452,
+      "sha256": "6396d2f0c6faea6c5888377624157a74eb9b611f2cb8b0a56188197847b56748",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-photo-bananas-q20",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-photo-bananas-q20.svg",
+      "bytes": 881990,
+      "sha256": "76abb263361103173b766204ca0929f2e0f735d55b56f7c8e065086ab521722e",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-photo-tabby-q30",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/lowq-photo-tabby-q30.svg",
+      "bytes": 527191,
+      "sha256": "552f8816fcd122343bce460450168e442300c80d3f229e951c47f02a75efb1f2",
+      "status": "ok"
+    },
+    {
+      "image": "photo-alps",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-alps.svg",
+      "bytes": 349157,
+      "sha256": "c88847000cb87de94f7481dd6419e4ffaf764b5cb82862d8d7cd667ca6adaaad",
+      "status": "ok"
+    },
+    {
+      "image": "photo-bananas",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-bananas.svg",
+      "bytes": 802573,
+      "sha256": "d88eb51f87e3f0c964a414e777a757e6fd7c190a30985c3503fe6b07e5b0cbb2",
+      "status": "ok"
+    },
+    {
+      "image": "photo-blueberries",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-blueberries.svg",
+      "bytes": 1093989,
+      "sha256": "4b1b95568ddd14183a738a2e29b754d18ec807406afa6cfbb48b161e8e2fa387",
+      "status": "ok"
+    },
+    {
+      "image": "photo-colonial-house",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-colonial-house.svg",
+      "bytes": 1987591,
+      "sha256": "58faed692b80b557e7a9e3c313a4c635b03bc346a58880f02ef25db14f86a4b4",
+      "status": "ok"
+    },
+    {
+      "image": "photo-cosmos",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-cosmos.svg",
+      "bytes": 1134969,
+      "sha256": "8753bd6f09eb2e7125ccd4a383efd09ac9c28e1fe7dd00bf2dd95b62b6eea4c5",
+      "status": "ok"
+    },
+    {
+      "image": "photo-go-away-bird",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-go-away-bird.svg",
+      "bytes": 853669,
+      "sha256": "ce8f6ccf7f07be24e2a3526bcbbdc8e2b41ead6e7139ebdce62ac995fe135d1f",
+      "status": "ok"
+    },
+    {
+      "image": "photo-laurel",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-laurel.svg",
+      "bytes": 1106292,
+      "sha256": "a40219382ff3ce6f0e3381d9330f063bbbbc5388a6ae6127e58ccb2d9f75219e",
+      "status": "ok"
+    },
+    {
+      "image": "photo-night-tower",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-night-tower.svg",
+      "bytes": 898513,
+      "sha256": "f219b45f9127f6b6b6db9f03e2fc8efa3f1f46ab5b8b96ae70defeeb4a39d590",
+      "status": "ok"
+    },
+    {
+      "image": "photo-paella",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-paella.svg",
+      "bytes": 956893,
+      "sha256": "93ebd5896f85fac1f8b0a4c37df33e7f847e0e7e4751afa3cb251fd6442d21f6",
+      "status": "ok"
+    },
+    {
+      "image": "photo-portico",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-portico.svg",
+      "bytes": 936923,
+      "sha256": "f61c1534831e1a3d21c40179071cef82f700d3f7a2f1ec87874c6701b0ae430b",
+      "status": "ok"
+    },
+    {
+      "image": "photo-tabby",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-tabby.svg",
+      "bytes": 568363,
+      "sha256": "4fe62ca4da577256d2c59cb04bd9e2217f1c2edef9590c133bbaa5dec9c61f2c",
+      "status": "ok"
+    },
+    {
+      "image": "photo-train",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-train.svg",
+      "bytes": 1319452,
+      "sha256": "3998f28e1c324d7d26c6ac7dde6776c5fcbfab9fd930cf89610c148d07ac9e35",
+      "status": "ok"
+    },
+    {
+      "image": "photo-valley",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-valley.svg",
+      "bytes": 799400,
+      "sha256": "79f58cb9c15689889d79c5725ec908f8a747f60c43e21e7eba34e09ebf836385",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-bell-32",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-fluent-bell-32.svg",
+      "bytes": 2683,
+      "sha256": "65b65863e9050569df725065a7f0b59d9fca520a46f3b9876da2fa058b354fae",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-fire-48",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-fluent-fire-48.svg",
+      "bytes": 4345,
+      "sha256": "647ad5933b762ec2ee2df2cde13838f0b80e52e0b2685a4d982784f9723f08bc",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-hamster-48",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-fluent-hamster-48.svg",
+      "bytes": 9926,
+      "sha256": "7adb22aef92d5cf8a2afcf62ce837f47baaf3368f946107b4942e3c708b0b982",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-key-24",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-fluent-key-24.svg",
+      "bytes": 2621,
+      "sha256": "49be8ae7a1f9a32577bd01ae3da90daf3d556b2fe9c2c2c676c0ee7c3525a4ff",
+      "status": "ok"
+    },
+    {
+      "image": "small-git-16",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-git-16.svg",
+      "bytes": 1971,
+      "sha256": "10378a5e790a560bf48f3c8b76641ca3aaced84f4536f7b6ee5d6931f57d7ab9",
+      "status": "ok"
+    },
+    {
+      "image": "small-linux-24",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-linux-24.svg",
+      "bytes": 4694,
+      "sha256": "665c97c62fbc4f63ec17eb10803e4dfcfadc668a27b374dd0608bb0a284d8c11",
+      "status": "ok"
+    },
+    {
+      "image": "small-lucide-cart-24",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-lucide-cart-24.svg",
+      "bytes": 1544,
+      "sha256": "0b7be37635a27fc9af7d4acad566f6821d55940ac8442c9edee1f00011104362",
+      "status": "ok"
+    },
+    {
+      "image": "small-npm-32",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-npm-32.svg",
+      "bytes": 1838,
+      "sha256": "3306407e977a6beb079af8959d268bb44ac178c5f4b7d6233fcc0c1e7b6a9736",
+      "status": "ok"
+    },
+    {
+      "image": "small-tango-important-48",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-tango-important-48.svg",
+      "bytes": 8904,
+      "sha256": "7133502fb8e2b9e0269363b79ba43963367b7b84200df32f806548737e13cebb",
+      "status": "ok"
+    },
+    {
+      "image": "small-tango-notice-32",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-tango-notice-32.svg",
+      "bytes": 5200,
+      "sha256": "cc4c8020fdc03e53f82c349e6441c220649cc08e0e343fec761560d8f18a73ba",
+      "status": "ok"
+    },
+    {
+      "image": "small-twemoji-bee-32",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-twemoji-bee-32.svg",
+      "bytes": 4213,
+      "sha256": "f8bf2ae50496dc26482db2c2f2b315e9394ae5a3bf3ab3d2a00bdef03ad1da5e",
+      "status": "ok"
+    },
+    {
+      "image": "small-twemoji-cactus-48",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/small-twemoji-cactus-48.svg",
+      "bytes": 7730,
+      "sha256": "c38f5173bb530fccb6020a0ee53f074f477e859c31968b1eee6c61ecc814b5c6",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-blood-cell",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-blood-cell.svg",
+      "bytes": 391743,
+      "sha256": "02eacd47af40d0a7065e1e7f94d8c38d4fcb3c563834cd1fee554d2c6b47cb1a",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-cells",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-cells.svg",
+      "bytes": 409854,
+      "sha256": "4e878cb408a88f5e6b8912d0bf5bfa41cf0956edc93977eaaea5ab0794412410",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent-bubbles",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-fluent-bubbles.svg",
+      "bytes": 140229,
+      "sha256": "b69a78bcfa9cdc9eef2ff008b1a9a64ba4dece109394744b8292baac0a5170ce",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent-dragon",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-fluent-dragon.svg",
+      "bytes": 4241,
+      "sha256": "2cf3bab54628762e5d8feac9cd556dc2c1ebc42a256d5d2299d653fd13f25216",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent-flamingo",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-fluent-flamingo.svg",
+      "bytes": 1492,
+      "sha256": "5c1f9dc26f84a76224f8ff2deca8244e917fd39e17ae64fc37550b0af262b089",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-airplane",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-fluent3d-airplane.svg",
+      "bytes": 105387,
+      "sha256": "828decd16da314219eb9cfbdcb806a73d6744ed4d4797135265a6e708502e5bc",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-cherries",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-fluent3d-cherries.svg",
+      "bytes": 153129,
+      "sha256": "6d94c28a8b399b2fcbe3eeabd114024d6a34a62353477e14a87295a29c611dda",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-feather",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-fluent3d-feather.svg",
+      "bytes": 82524,
+      "sha256": "e641b70d34f7074621ed9b492d42c04c7911a68a3dfdaf9223aa73462de1b9c6",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-ghost",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-fluent3d-ghost.svg",
+      "bytes": 135276,
+      "sha256": "eb16a374a3dd7358501f1bc9468d31c0a5ead83d8fca7aa26ee74a9dfbfdb5bf",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-molecule-balls",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-molecule-balls.svg",
+      "bytes": 301830,
+      "sha256": "6e91bc264dc7a450496f81cc2fafb4bb97e2a9087c0d16e0d69dd37499366bc2",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-twemoji-unicorn",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-twemoji-unicorn.svg",
+      "bytes": 4355,
+      "sha256": "46d050c5a96f7154fc424289c26685ccb692adac83ab58da279368d5436a871e",
+      "status": "ok"
+    },
+    {
+      "image": "grad-cloud",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-cloud.svg",
+      "bytes": 91170,
+      "sha256": "59684653924e4b5d250d42e61097775c86a0fa548243382e38a8d356d37d8665",
+      "status": "ok"
+    },
+    {
+      "image": "grad-fluent-avocado",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-fluent-avocado.svg",
+      "bytes": 39757,
+      "sha256": "295528ba58f180b0314906721ae318484926312101c390bd8e637c2ad400524f",
+      "status": "ok"
+    },
+    {
+      "image": "grad-fluent-globe-showing-americas",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-fluent-globe-showing-americas.svg",
+      "bytes": 40758,
+      "sha256": "a271835e567fbf645ff929846aaae502d14409de783ffa5d9d6976d45e32eccf",
+      "status": "ok"
+    },
+    {
+      "image": "grad-linux",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-linux.svg",
+      "bytes": 64378,
+      "sha256": "a2367c30e7786d7d67e7405d52923ffef67fd8aeaf3c3823d6f6261ca39e0019",
+      "status": "ok"
+    },
+    {
+      "image": "grad-penguin",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-penguin.svg",
+      "bytes": 75301,
+      "sha256": "670225b60059d7b9f11796c67e4d80e16c96d8fae8ae7fff0786add30dbd4a71",
+      "status": "ok"
+    },
+    {
+      "image": "grad-python",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-python.svg",
+      "bytes": 9209,
+      "sha256": "85641dc3c41e709f843a30393129c746eb99ede63e3ca6f617c7c524bf28e113",
+      "status": "ok"
+    },
+    {
+      "image": "grad-strawberry",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-strawberry.svg",
+      "bytes": 108629,
+      "sha256": "a57a254ea664262d32ff8cc7934a5f8e188923adea7da1defb17992bf9b34903",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tangerine",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-tangerine.svg",
+      "bytes": 85461,
+      "sha256": "f5614e144962fff8f3331683ae9e7a636955fc6dc9fd88bb6d84b81fdfc4bd84",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-copy",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-tango-copy.svg",
+      "bytes": 38789,
+      "sha256": "e114e0ba59d7b3bb46d486235088620dc0720259bbf7e2c2627b2b298d91bc3c",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-important",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-tango-important.svg",
+      "bytes": 14040,
+      "sha256": "6e1f278a1385218993c2755d05cd4d734dc5a6030882261deac7a5e158d6fcdc",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-information",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-tango-information.svg",
+      "bytes": 89826,
+      "sha256": "1e4f196e9ba993b12298adfe458a55413882fb20db35794a78c3460fcd90a634",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-plus",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-tango-plus.svg",
+      "bytes": 24023,
+      "sha256": "0cc32e6194188ab93d4e6cca21eba62beeefc5e22acc6f6038abf7bb5d24ecba",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-question",
+      "engine": "openvector",
+      "file": "svg/openvector/grad-tango-question.svg",
+      "bytes": 19378,
+      "sha256": "1d5f66400b91399eeba5616aff0cd75f1b8c2cbb590ba707267f4458bbde77b6",
+      "status": "ok"
+    },
+    {
+      "image": "illus-army-knife",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-army-knife.svg",
+      "bytes": 65557,
+      "sha256": "4a4d7608575accc43572f26b7b7fddcb93b4cb6177db6a88e59fb3d391c368a5",
+      "status": "ok"
+    },
+    {
+      "image": "illus-cow",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-cow.svg",
+      "bytes": 18443,
+      "sha256": "77c5adaa883b106caca2a3acfac1c9c6fd9af5c02e09e32080c79f5c81e82239",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-camping",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-fluent-camping.svg",
+      "bytes": 15425,
+      "sha256": "b2e6703bd260c6fb4e7bd4b675450c4e808a6842ab4b2398d21e0c206af81ee0",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-cityscape",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-fluent-cityscape.svg",
+      "bytes": 20614,
+      "sha256": "055aae227e238a6f9a550070f66bff90de2cdd3ad2d96056fd1a014cc3236318",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-desert-island",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-fluent-desert-island.svg",
+      "bytes": 3675,
+      "sha256": "c783ac755c5c5ee4d2e4e33eeba10b484bce62cf0e5c55faf64864f79269fd9f",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-fire-engine",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-fluent-fire-engine.svg",
+      "bytes": 3906,
+      "sha256": "b8238f6491a78f3ae615e4a409341dfdf8f273300af972cc883b939b681a4782",
+      "status": "ok"
+    },
+    {
+      "image": "illus-robot",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-robot.svg",
+      "bytes": 36851,
+      "sha256": "47f106ad65b3b0efa38d795452b7e8bd8adf90b47db855bbad1bd4cb6f56a0a7",
+      "status": "ok"
+    },
+    {
+      "image": "illus-snow-child",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-snow-child.svg",
+      "bytes": 23485,
+      "sha256": "d23ac79d026c56c3137481e30c6603d3376882a4afb18996160911d3d978fd0f",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-castle",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-twemoji-castle.svg",
+      "bytes": 7820,
+      "sha256": "57f319f224916a8dcabb811d6e145e39029b4b62e2f4d7a74d8dfdd7f79ed6d0",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-helicopter",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-twemoji-helicopter.svg",
+      "bytes": 3778,
+      "sha256": "d145445d774c5bd2197ddad2064c116ee24bd06489e99da2a918efd35bd60dc1",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-owl",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-twemoji-owl.svg",
+      "bytes": 6263,
+      "sha256": "67a91dfcefe64696c855e94fd710077dad82501cc7e2a77009c743595a6dfec7",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-volcano",
+      "engine": "openvector",
+      "file": "svg/openvector/illus-twemoji-volcano.svg",
+      "bytes": 13247,
+      "sha256": "8aeb3fc6db36d276d3824597c94b749688c3ecaf08620725b1e79fc6eab59036",
+      "status": "ok"
+    },
+    {
+      "image": "line-ciamberlano-bust",
+      "engine": "openvector",
+      "file": "svg/openvector/line-ciamberlano-bust.svg",
+      "bytes": 851891,
+      "sha256": "9006e301e1460cff195000199b72e91cd6da2978fdcb7d1890d055a1285bf6f6",
+      "status": "ok"
+    },
+    {
+      "image": "line-durer-horsemen",
+      "engine": "openvector",
+      "file": "svg/openvector/line-durer-horsemen.svg",
+      "bytes": 808638,
+      "sha256": "97e2c4fbedf0f0c6ddc8b2896af0fccfdfedd016582fd0d988a59da3c3dae6ee",
+      "status": "ok"
+    },
+    {
+      "image": "line-fluent-cactus",
+      "engine": "openvector",
+      "file": "svg/openvector/line-fluent-cactus.svg",
+      "bytes": 3155,
+      "sha256": "a12ab8e75232e1d24d78acd96b0082a58c475258d2477ad346f1596ff003fa87",
+      "status": "ok"
+    },
+    {
+      "image": "line-fluent-owl",
+      "engine": "openvector",
+      "file": "svg/openvector/line-fluent-owl.svg",
+      "bytes": 2902,
+      "sha256": "846ed46af2d41327395f7aaa64245b622ce71b54757d0663cf1809d21d99657d",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-anchor",
+      "engine": "openvector",
+      "file": "svg/openvector/line-lucide-anchor.svg",
+      "bytes": 1072,
+      "sha256": "1a4acaea72cbd8487d7905effd9f87c0b61b3c015128f61baac5dfa763c0fbf3",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-castle",
+      "engine": "openvector",
+      "file": "svg/openvector/line-lucide-castle.svg",
+      "bytes": 1955,
+      "sha256": "bc7aa9885e79ef910c1aee01747f1913f61bd1e7739415f85c7889465b414d06",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-fingerprint",
+      "engine": "openvector",
+      "file": "svg/openvector/line-lucide-fingerprint.svg",
+      "bytes": 2361,
+      "sha256": "efcc4821a9c355d21ad569410333eb2fc2de43f721e72075b650965e3eaacc79",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-plane",
+      "engine": "openvector",
+      "file": "svg/openvector/line-lucide-plane.svg",
+      "bytes": 1543,
+      "sha256": "e1529e482c6a7a3ddba44f22d6a33ca0c6453e4272048ca88fc31cb4bdb9b436",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-tree-pine",
+      "engine": "openvector",
+      "file": "svg/openvector/line-lucide-tree-pine.svg",
+      "bytes": 1240,
+      "sha256": "a3414eedffec246293b32139a9b33adfb388a43d0c076da72d9f546138fb1269",
+      "status": "ok"
+    },
+    {
+      "image": "line-millet-water-cans",
+      "engine": "openvector",
+      "file": "svg/openvector/line-millet-water-cans.svg",
+      "bytes": 866558,
+      "sha256": "726d7730b45e90b00c57fa529c9881a3b8ca9af677d2c608da54a84bf5f1d7ed",
+      "status": "ok"
+    },
+    {
+      "image": "line-nanteuil-mole",
+      "engine": "openvector",
+      "file": "svg/openvector/line-nanteuil-mole.svg",
+      "bytes": 953462,
+      "sha256": "9ea9976ff43fb1735a4039553d59aabdd556cffa49707edecc1a06b7c8e80148",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-fare-register",
+      "engine": "openvector",
+      "file": "svg/openvector/line-patent-fare-register.svg",
+      "bytes": 133752,
+      "sha256": "8950b7876bf179f6f2f6dd90635dc6b2343f30ad7c9f1864380c1ea6b06e6e19",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-pastry-fork",
+      "engine": "openvector",
+      "file": "svg/openvector/line-patent-pastry-fork.svg",
+      "bytes": 129080,
+      "sha256": "88525144077d80b10da88bf95556ba7d162e97546e51469fc230159b1d88d577",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-tricycle",
+      "engine": "openvector",
+      "file": "svg/openvector/line-patent-tricycle.svg",
+      "bytes": 182183,
+      "sha256": "7a9ccf4bdbfd37e4ca5fe411868d86c94dca6f2d5ccc53904d66cb6a3c21a513",
+      "status": "ok"
+    },
+    {
+      "image": "line-ruisdael-cottage",
+      "engine": "openvector",
+      "file": "svg/openvector/line-ruisdael-cottage.svg",
+      "bytes": 474816,
+      "sha256": "1d7cffbd2e48215908a1c654a52c8a14c5d2415f2cb347358b4746c966e6199f",
+      "status": "ok"
+    },
+    {
+      "image": "logo-bitcoin",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-bitcoin.svg",
+      "bytes": 3876,
+      "sha256": "e4f171282a857e8befda3948e46ceea640beb9189fd94b41c58d58dffc34dbd6",
+      "status": "ok"
+    },
+    {
+      "image": "logo-css3",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-css3.svg",
+      "bytes": 2370,
+      "sha256": "ac0848163d230d9a088016bed389de56a372f190d0f5d4001758b31e4a3ed3eb",
+      "status": "ok"
+    },
+    {
+      "image": "logo-docker",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-docker.svg",
+      "bytes": 4025,
+      "sha256": "62500146b930668b2324296e39e880b5c0d6006a9bd84ad5cec32bb03fede5ad",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-canada",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-flag-canada.svg",
+      "bytes": 1171,
+      "sha256": "4fd8b7400358603b32a6c1d6cfcce9ddda122b251d8c202594e69ef27c61f1a3",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-greece",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-flag-greece.svg",
+      "bytes": 1425,
+      "sha256": "905eb8f700eca74a3cdd4f0d58d72c2226d2970dcdae139313b3defc784bcd9a",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-jamaica",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-flag-jamaica.svg",
+      "bytes": 995,
+      "sha256": "8beb3730bd9e10bddd73ed7d39aaaf74cddab30e27cdd6693b06ed799a652a8c",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-south-africa",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-flag-south-africa.svg",
+      "bytes": 1476,
+      "sha256": "897e7250fdd3bfdc91e746509fc5ace05d5ef08aaae4a08e3ba4255dd9c2ad53",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-south-korea",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-flag-south-korea.svg",
+      "bytes": 5575,
+      "sha256": "baba31dbe97429671cc5414ecff061d48ee11090e60d996aa10d0c90bdeeeee9",
+      "status": "ok"
+    },
+    {
+      "image": "logo-github",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-github.svg",
+      "bytes": 2602,
+      "sha256": "79ca129d0ec84f30040ab61a2f1d93e854decd3f30ea08044eec7da6e91438f6",
+      "status": "ok"
+    },
+    {
+      "image": "logo-openstreetmap",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-openstreetmap.svg",
+      "bytes": 3647,
+      "sha256": "d5b7276b89f303c6ff2a5b9804f12c3772566fb25885212d049d1966f7e262f7",
+      "status": "ok"
+    },
+    {
+      "image": "logo-python",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-python.svg",
+      "bytes": 5825,
+      "sha256": "58709c8f1c3f8ed33efae7e996b22dc23bf5676c2ae79ef35c3545c061d1c43c",
+      "status": "ok"
+    },
+    {
+      "image": "logo-svelte",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-svelte.svg",
+      "bytes": 3496,
+      "sha256": "0859c78618c571ba0d8f90c3e585c088cf19fdd3773c4fcf67f204aabe1e40c5",
+      "status": "ok"
+    },
+    {
+      "image": "logo-typescript",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-typescript.svg",
+      "bytes": 1617,
+      "sha256": "5af8311091a677013dd597bb3eb2023f9504157fd8019cf7a14fe23e736489a9",
+      "status": "ok"
+    },
+    {
+      "image": "logo-ubuntu",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-ubuntu.svg",
+      "bytes": 2751,
+      "sha256": "b7791249c5fdb4a8056d14ff7d538213c01a2d64c42cbed616b8a2b6526c1cd1",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-grad-fluent-avocado-q30",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-grad-fluent-avocado-q30.svg",
+      "bytes": 210863,
+      "sha256": "ccb4c2328eedb9c6ef3e7a810478a20007a8391b1a438b8c929c1a8010161429",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-grad-penguin-q40",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-grad-penguin-q40.svg",
+      "bytes": 182285,
+      "sha256": "a40564660d2de9bfb1bbddfcd396fe54308a33a30217c24e2913fbf1171b7059",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-grad-tango-question-q20",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-grad-tango-question-q20.svg",
+      "bytes": 232121,
+      "sha256": "257d6911d3a2b1d1fa838b615190fabad20c853e9fcc8cf36d82474e24118622",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-illus-fluent-camping-q40",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-illus-fluent-camping-q40.svg",
+      "bytes": 155543,
+      "sha256": "b94d7e3547d52f69105fd62e845c041e7dfa0a6e0927397be4a11709a5de215f",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-illus-robot-q15",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-illus-robot-q15.svg",
+      "bytes": 331869,
+      "sha256": "35dc3faa9e70dcc0a4d701bfb43a17297ee3e2461a6bbdad35d27cbad2883345",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-line-lucide-castle-q30",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-line-lucide-castle-q30.svg",
+      "bytes": 32052,
+      "sha256": "3ed54f9e031b9233e62c643caa8e123b0d18df1980998dc1b0e11c78f056301a",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-line-patent-tricycle-q20",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-line-patent-tricycle-q20.svg",
+      "bytes": 342494,
+      "sha256": "d12e5b83eb7dce1239b882fc70cf875c5af6727ee953a6fe0855861771ff4396",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-logo-docker-q20",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-logo-docker-q20.svg",
+      "bytes": 182017,
+      "sha256": "c97b3ddc6597bdf8c000f1ff9cf875050d0120fb97bfa72f2ef28e428ce98ddc",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-logo-flag-south-africa-q10",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-logo-flag-south-africa-q10.svg",
+      "bytes": 163948,
+      "sha256": "691923a9b9f69118a26dd7727f7e76b98af06d97890c4b5db62cc4a8fc5fa9a2",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-photo-bananas-q20",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-photo-bananas-q20.svg",
+      "bytes": 1078869,
+      "sha256": "4924c441f0c4192662de6ab7f0e994a693a9d343de4a9cdbdae24312e2cc4f98",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-photo-tabby-q30",
+      "engine": "openvector",
+      "file": "svg/openvector/lowq-photo-tabby-q30.svg",
+      "bytes": 874475,
+      "sha256": "1e8d83c57a1b227e2fde722956f58c6244ad3d97798fea37a57e979c5e2398e1",
+      "status": "ok"
+    },
+    {
+      "image": "photo-alps",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-alps.svg",
+      "bytes": 683159,
+      "sha256": "185e4537fddcb99604d4da7babc267781e10085950b9e4123a784ecb9d5372e9",
+      "status": "ok"
+    },
+    {
+      "image": "photo-bananas",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-bananas.svg",
+      "bytes": 1030669,
+      "sha256": "217e50168180e29c79663e93cfd6da17d38a5513d020e2ef842397fa6c48ebfc",
+      "status": "ok"
+    },
+    {
+      "image": "photo-blueberries",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-blueberries.svg",
+      "bytes": 948243,
+      "sha256": "a4e99209a99970ad0f6ef5d1ecf36567d768745c74692d2e6237264b205989c6",
+      "status": "ok"
+    },
+    {
+      "image": "photo-colonial-house",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-colonial-house.svg",
+      "bytes": 1193763,
+      "sha256": "c39520bda6556256e64879adabcd9b9a23e398b349c9b6e6f0af021325be5d8f",
+      "status": "ok"
+    },
+    {
+      "image": "photo-cosmos",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-cosmos.svg",
+      "bytes": 1173064,
+      "sha256": "052280e278c2d5158defb89a9412f0b4cc846387df6488f745e89cca4b34eab9",
+      "status": "ok"
+    },
+    {
+      "image": "photo-go-away-bird",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-go-away-bird.svg",
+      "bytes": 1032416,
+      "sha256": "c94526220aca8c9a755cc0ef838bd5d6c311ffe456cb5d3b71eff2af15140563",
+      "status": "ok"
+    },
+    {
+      "image": "photo-laurel",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-laurel.svg",
+      "bytes": 899099,
+      "sha256": "f65eac4c3fe89caba50f1b6ddceeb50433b6dd7d8e0503a7821708cbb1a4c45c",
+      "status": "ok"
+    },
+    {
+      "image": "photo-night-tower",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-night-tower.svg",
+      "bytes": 786897,
+      "sha256": "4f3fb6edfb4a9bd6036745e9cc351af10aec992cc95fcb3ca03a7a60ab748d28",
+      "status": "ok"
+    },
+    {
+      "image": "photo-paella",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-paella.svg",
+      "bytes": 993663,
+      "sha256": "ebc292643bb0620c3ce1239a49adac472ff8a39e9b027b5b2089984c43b8aafe",
+      "status": "ok"
+    },
+    {
+      "image": "photo-portico",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-portico.svg",
+      "bytes": 671922,
+      "sha256": "6ac1a7658d3b57949deda757d6989ea423c87ff8a7a70e7bc51f560c0994996b",
+      "status": "ok"
+    },
+    {
+      "image": "photo-tabby",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-tabby.svg",
+      "bytes": 880471,
+      "sha256": "16c45d7cba683d21a5653007d35310e982335a44901359150f06639352c61c1d",
+      "status": "ok"
+    },
+    {
+      "image": "photo-train",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-train.svg",
+      "bytes": 985778,
+      "sha256": "7924f6a62b427e256234db5e2424df2acdce1e421833a7c0bd9bdb2ae29d60f1",
+      "status": "ok"
+    },
+    {
+      "image": "photo-valley",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-valley.svg",
+      "bytes": 979380,
+      "sha256": "477b2275f61a4da6ef7266c266fa6c78166d3d08088f0ea841cc7004b834a33b",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-bell-32",
+      "engine": "openvector",
+      "file": "svg/openvector/small-fluent-bell-32.svg",
+      "bytes": 3694,
+      "sha256": "685d17e05848f4b4fcebb9fbc9a1a38308a2feb174f5d1a19ee917546da8cd37",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-fire-48",
+      "engine": "openvector",
+      "file": "svg/openvector/small-fluent-fire-48.svg",
+      "bytes": 7665,
+      "sha256": "69450f0321905d06742770a775928505c5e019034aeb8ae04a0bb458e54c2af5",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-hamster-48",
+      "engine": "openvector",
+      "file": "svg/openvector/small-fluent-hamster-48.svg",
+      "bytes": 9745,
+      "sha256": "d573fdf8b42b2724c15793730e8bc9148f5bd7249ea31759cf2a933de75ddb2f",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-key-24",
+      "engine": "openvector",
+      "file": "svg/openvector/small-fluent-key-24.svg",
+      "bytes": 583,
+      "sha256": "3b5ab361b4c1f395dd45b9c973a01e18c1f3d20fdc3810f041a9bcaf09ab3296",
+      "status": "ok"
+    },
+    {
+      "image": "small-git-16",
+      "engine": "openvector",
+      "file": "svg/openvector/small-git-16.svg",
+      "bytes": 704,
+      "sha256": "7f3b3df44fd7a251ae1e512ad79c9b0387efb959cfbe3f69685ef051bb176d84",
+      "status": "ok"
+    },
+    {
+      "image": "small-linux-24",
+      "engine": "openvector",
+      "file": "svg/openvector/small-linux-24.svg",
+      "bytes": 2043,
+      "sha256": "79250e56dd7bc5d23c814bae325a59ffd4c88ef3b9b7914bde1d13b491794743",
+      "status": "ok"
+    },
+    {
+      "image": "small-lucide-cart-24",
+      "engine": "openvector",
+      "file": "svg/openvector/small-lucide-cart-24.svg",
+      "bytes": 518,
+      "sha256": "3d5aa9746daeedbd8d6077e3ba03e139fdb8441c1b01fd693724dbf8eb32da76",
+      "status": "ok"
+    },
+    {
+      "image": "small-npm-32",
+      "engine": "openvector",
+      "file": "svg/openvector/small-npm-32.svg",
+      "bytes": 646,
+      "sha256": "7707f97f2ff4816592a8720db3541def3171b3dae44d1de2f91b03254fab5ceb",
+      "status": "ok"
+    },
+    {
+      "image": "small-tango-important-48",
+      "engine": "openvector",
+      "file": "svg/openvector/small-tango-important-48.svg",
+      "bytes": 5570,
+      "sha256": "112b6773429e1b3ffdbef4ebcb2a817bb0ead00c576be32bff00bb8e25d6c816",
+      "status": "ok"
+    },
+    {
+      "image": "small-tango-notice-32",
+      "engine": "openvector",
+      "file": "svg/openvector/small-tango-notice-32.svg",
+      "bytes": 3016,
+      "sha256": "527460da84a20f3dff24f7c07f5fb573008939da7374145c6a659f573118892a",
+      "status": "ok"
+    },
+    {
+      "image": "small-twemoji-bee-32",
+      "engine": "openvector",
+      "file": "svg/openvector/small-twemoji-bee-32.svg",
+      "bytes": 3050,
+      "sha256": "a4533220d5cb41a37034a981073aa7c0a3ae6352029b26dc087698235213395b",
+      "status": "ok"
+    },
+    {
+      "image": "small-twemoji-cactus-48",
+      "engine": "openvector",
+      "file": "svg/openvector/small-twemoji-cactus-48.svg",
+      "bytes": 2242,
+      "sha256": "ac45379252405c071791f2d09b916b826ab8a95f91a2fb5cd264e7a29c8054e7",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-blood-cell",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-blood-cell.svg",
+      "bytes": 95043,
+      "sha256": "bfeefa5737eea20f57d2d484c0815f05c4f00bb95fccbb06fe5d2bbc1290afec",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-cells",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-cells.svg",
+      "bytes": 68997,
+      "sha256": "e04c932e2e0bdc967d1622d876fc3a71de2abb9171ebaed208ac832e0c745b50",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent-bubbles",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-fluent-bubbles.svg",
+      "bytes": 44751,
+      "sha256": "b7e4a561ecafd4d4874106fdeff539c14b6e875c0fe50f45a842be453d24720c",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent-dragon",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-fluent-dragon.svg",
+      "bytes": 9156,
+      "sha256": "05780824886e91e33e389ca50a6d36a4c94f8f3d50ffa361e6437b4946e33bc1",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent-flamingo",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-fluent-flamingo.svg",
+      "bytes": 5559,
+      "sha256": "16ed97340f04138e5115e148c2add8f7b95205c58f9fcc581ae56b076b0b3670",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-airplane",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-fluent3d-airplane.svg",
+      "bytes": 23578,
+      "sha256": "291a20155dc08c2fddc3229c5ba59fe4f1e497ea670b257163da052dfa71df68",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-cherries",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-fluent3d-cherries.svg",
+      "bytes": 23331,
+      "sha256": "2f1e82584efc2af3d4069aa2afcbcfee584104840ea3e0f2ae45e108e87dfaea",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-feather",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-fluent3d-feather.svg",
+      "bytes": 18686,
+      "sha256": "fa8845ce1a66390588f0da61bb19b655f4c5adf1a378abdf14abbce2796768fe",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-fluent3d-ghost",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-fluent3d-ghost.svg",
+      "bytes": 8553,
+      "sha256": "83810cb262701fcefdbe84572069046d044295c555033807f7c22247de8963e1",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-molecule-balls",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-molecule-balls.svg",
+      "bytes": 117173,
+      "sha256": "c7217c780e61c7bdf860b532e1625509c6a2498a4cb44174be00c4ff0a116e1a",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-twemoji-unicorn",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-twemoji-unicorn.svg",
+      "bytes": 6094,
+      "sha256": "31474fa1e31793153728fb650984c0299e5fd114ce43d7f3ad60eb1d025322a2",
+      "status": "ok"
+    },
+    {
+      "image": "grad-cloud",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-cloud.svg",
+      "bytes": 29290,
+      "sha256": "3ccacbaa156771adcb8d8113259159c422670ead9f8383ca3f96ff822fd775eb",
+      "status": "ok"
+    },
+    {
+      "image": "grad-fluent-avocado",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-fluent-avocado.svg",
+      "bytes": 3209,
+      "sha256": "45e8ba48cd2439c129ce30c35f4001c1f08c43f678e86f0bc62e939e11baa9cc",
+      "status": "ok"
+    },
+    {
+      "image": "grad-fluent-globe-showing-americas",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-fluent-globe-showing-americas.svg",
+      "bytes": 6696,
+      "sha256": "ee6788dcc19ff18ddd0f8e30aa651af8228670cb0f67c4075c2219b5ec47641b",
+      "status": "ok"
+    },
+    {
+      "image": "grad-linux",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-linux.svg",
+      "bytes": 33557,
+      "sha256": "c50c3f50f16308c33928cc906a528cbad72f116dd3008448a44b1e7577a378cb",
+      "status": "ok"
+    },
+    {
+      "image": "grad-penguin",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-penguin.svg",
+      "bytes": 16942,
+      "sha256": "79fbcb6815c959d1f1840f3435658fb855c98ebc551ba9856d2bd3c75493555b",
+      "status": "ok"
+    },
+    {
+      "image": "grad-python",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-python.svg",
+      "bytes": 3062,
+      "sha256": "0d15a7a2a6ade9f89129b831d537c07b989bc010f89dbff6fa1291a856e30f1d",
+      "status": "ok"
+    },
+    {
+      "image": "grad-strawberry",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-strawberry.svg",
+      "bytes": 73891,
+      "sha256": "6783d565e61cd62b9c196bd77890079c46f50573bec817d15cef59135e76ba7c",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tangerine",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-tangerine.svg",
+      "bytes": 37199,
+      "sha256": "ee9ad7d887b3115d442f761b5bc1c7dc68963075b0e1d6500015fcadeb5c19e3",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-copy",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-tango-copy.svg",
+      "bytes": 23560,
+      "sha256": "f48ae56b0e021e0d5728353da3db615f503b80c26e090daa69d4b69ea87dc670",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-important",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-tango-important.svg",
+      "bytes": 6280,
+      "sha256": "3b0f360354cc379d6eb1fc5d29cf89c135eb58baf88c476d685392231d0dda66",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-information",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-tango-information.svg",
+      "bytes": 17927,
+      "sha256": "225aac883fc0b5867775fa740f6a50efbfe47f3daed94949e49b6206f9180ec4",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-plus",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-tango-plus.svg",
+      "bytes": 6801,
+      "sha256": "e5cad38a368f6cb4c315bf78d198e8aa24f2eb68b8282c2ca534d0f2c8438424",
+      "status": "ok"
+    },
+    {
+      "image": "grad-tango-question",
+      "engine": "vtracer",
+      "file": "svg/vtracer/grad-tango-question.svg",
+      "bytes": 5007,
+      "sha256": "abe1e2a639e6c0ed6cff2679b1261abe40d4fa1b61f1f62a0ef1307ada0b204e",
+      "status": "ok"
+    },
+    {
+      "image": "illus-army-knife",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-army-knife.svg",
+      "bytes": 43260,
+      "sha256": "9b568c120caee3d7ef47839daf30a6a9877f9e0b9bfce942eb1ef5944cd97dd2",
+      "status": "ok"
+    },
+    {
+      "image": "illus-cow",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-cow.svg",
+      "bytes": 19044,
+      "sha256": "12d399c3d4d6ca6ac63116670647365a3c1752ff46a186abdf7c54ba486638f2",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-camping",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-fluent-camping.svg",
+      "bytes": 7806,
+      "sha256": "109e3d34e17788d1ff8569272b6339365c1aa01191adfa388a9ab7d89cf03180",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-cityscape",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-fluent-cityscape.svg",
+      "bytes": 17794,
+      "sha256": "85add763578503dd471263d9a148c7633964f36dbd4f2efe7c07bae5342876d5",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-desert-island",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-fluent-desert-island.svg",
+      "bytes": 5540,
+      "sha256": "f7d0d4aec47fdfaef019d3ea7d810f725645b6e8aed3628c260b2d880fe7741d",
+      "status": "ok"
+    },
+    {
+      "image": "illus-fluent-fire-engine",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-fluent-fire-engine.svg",
+      "bytes": 7387,
+      "sha256": "e7c94dce2301f0a9e984893351502ac7006e22be1d7ea5b921dad6b901816460",
+      "status": "ok"
+    },
+    {
+      "image": "illus-robot",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-robot.svg",
+      "bytes": 55746,
+      "sha256": "74307052de9daf0aa3357b177104084ff29ee9c491114e86e874dbc7f0ff3a74",
+      "status": "ok"
+    },
+    {
+      "image": "illus-snow-child",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-snow-child.svg",
+      "bytes": 45322,
+      "sha256": "a13e4cc0ad2838c75e92313f95e3cab7e43b35b4148c0fb215a399584096ec93",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-castle",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-twemoji-castle.svg",
+      "bytes": 8373,
+      "sha256": "5009c81162478effa8cf202b88bcbe619df939c9127e4029abf3519bfdf997b3",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-helicopter",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-twemoji-helicopter.svg",
+      "bytes": 7293,
+      "sha256": "9ed9c6942769303023c3a315434edf3d97b3f5f552620e1b40ea21a56d21e9ea",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-owl",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-twemoji-owl.svg",
+      "bytes": 6288,
+      "sha256": "b9ce7f42529cddb8e38f245a10993da5d20b43ebbe246472597801ad238781be",
+      "status": "ok"
+    },
+    {
+      "image": "illus-twemoji-volcano",
+      "engine": "vtracer",
+      "file": "svg/vtracer/illus-twemoji-volcano.svg",
+      "bytes": 16061,
+      "sha256": "114277cc1faf0efde3f29ad157daa93b52e08b76a51b322c70b91942bc6108ed",
+      "status": "ok"
+    },
+    {
+      "image": "line-ciamberlano-bust",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-ciamberlano-bust.svg",
+      "bytes": 598187,
+      "sha256": "1ed130d0d13239106e8fc1f218b9a6f6c5dea3cb400fb8155f089641f46240d4",
+      "status": "ok"
+    },
+    {
+      "image": "line-durer-horsemen",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-durer-horsemen.svg",
+      "bytes": 1369437,
+      "sha256": "8c83a6d268ed1229ec1d7b5eb09304e5c004be78755402f08979baba81de61f5",
+      "status": "ok"
+    },
+    {
+      "image": "line-fluent-cactus",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-fluent-cactus.svg",
+      "bytes": 7359,
+      "sha256": "25dee2cb179f20760fb8e4a5c12525675277b2970d74854623406025c268fba1",
+      "status": "ok"
+    },
+    {
+      "image": "line-fluent-owl",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-fluent-owl.svg",
+      "bytes": 4412,
+      "sha256": "da8916c0c330e2f12e4ecaf4a048698eaa4274ab38d551947958dba144ff588f",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-anchor",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-lucide-anchor.svg",
+      "bytes": 2192,
+      "sha256": "2830dfa974120b2c6672a768c6912de335ed811bf0048e292da17ed8f9f14e1c",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-castle",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-lucide-castle.svg",
+      "bytes": 3999,
+      "sha256": "6b89be85bdde86c9dcdb4bf3222031f75ea1debc5e5759be24877594d5842298",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-fingerprint",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-lucide-fingerprint.svg",
+      "bytes": 5112,
+      "sha256": "1e4413cbfefd08d3faf265de9d30adffde6216fd8a5f16172f9f3dc455eb6ca3",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-plane",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-lucide-plane.svg",
+      "bytes": 4428,
+      "sha256": "a294f07e8a10b4bd6a04e4a6489e5cadec6f30061211dee79f6f25cd7bd0f3bb",
+      "status": "ok"
+    },
+    {
+      "image": "line-lucide-tree-pine",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-lucide-tree-pine.svg",
+      "bytes": 3537,
+      "sha256": "0ea03659a450af0735fc2eea82571ba0ffebbb8e09d787c8728c71526d5b7752",
+      "status": "ok"
+    },
+    {
+      "image": "line-millet-water-cans",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-millet-water-cans.svg",
+      "bytes": 1021817,
+      "sha256": "24c278ffbbdaabee20fd1b99e9751320e86dba8c150151a14382b5ed3869d9e1",
+      "status": "ok"
+    },
+    {
+      "image": "line-nanteuil-mole",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-nanteuil-mole.svg",
+      "bytes": 829138,
+      "sha256": "4da788b0e73c7a0f14256c991b7ac6c6d04cc674029f806fa7d4536b91ab15b5",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-fare-register",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-patent-fare-register.svg",
+      "bytes": 130712,
+      "sha256": "551a5669279d870d5393c281a32999cd173b77cfc5b97340fbbd0a5f130447a0",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-pastry-fork",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-patent-pastry-fork.svg",
+      "bytes": 61724,
+      "sha256": "a5b49b63643e18f753dd592b0aed123f14df9305a5269a0b36073938240ec3a6",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-tricycle",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-patent-tricycle.svg",
+      "bytes": 301206,
+      "sha256": "95620b649a381dcabe178f5453977cbc242c9e7d36d35982b5d76b190767ba14",
+      "status": "ok"
+    },
+    {
+      "image": "line-ruisdael-cottage",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-ruisdael-cottage.svg",
+      "bytes": 1623829,
+      "sha256": "e970d465de68de2b8dbe368c665710ac696e91d3ea1355100299a2660bdc2769",
+      "status": "ok"
+    },
+    {
+      "image": "logo-bitcoin",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-bitcoin.svg",
+      "bytes": 3521,
+      "sha256": "facd3d0ea01036378888db4e200c90e95358714fa3db729cb3a938883a3f43a1",
+      "status": "ok"
+    },
+    {
+      "image": "logo-css3",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-css3.svg",
+      "bytes": 5225,
+      "sha256": "8e789cb0ff990a5b9ea93fd935bc0f29333a12a6d7425a93d99d284e2f0c1443",
+      "status": "ok"
+    },
+    {
+      "image": "logo-docker",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-docker.svg",
+      "bytes": 5056,
+      "sha256": "b4ababbfefcf8b038c66029613855dbbdf471b7e237955e3017e0401664a5720",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-canada",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-flag-canada.svg",
+      "bytes": 2327,
+      "sha256": "d34a971bed06ff80f4c2ee0713eeac6f9c577af651857b1f85c2644d22c07826",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-greece",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-flag-greece.svg",
+      "bytes": 1595,
+      "sha256": "175dbe8226a0f613e0f9e12ac13e4eb6da1d2a23a8821654a2dcc98f9ec826c9",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-jamaica",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-flag-jamaica.svg",
+      "bytes": 2971,
+      "sha256": "c01b06f302592a642c7cb7289d62114b4e1cd6275c5a98e4a5013779fb180876",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-south-africa",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-flag-south-africa.svg",
+      "bytes": 5133,
+      "sha256": "73343110a76f20c30bd90d95948078c6bd619ac7c4c96a70460a6658487b6e06",
+      "status": "ok"
+    },
+    {
+      "image": "logo-flag-south-korea",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-flag-south-korea.svg",
+      "bytes": 7262,
+      "sha256": "b5a13df762737b5d422415c2733a6715e792168a7d36612923cf814b284b8dd7",
+      "status": "ok"
+    },
+    {
+      "image": "logo-github",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-github.svg",
+      "bytes": 2290,
+      "sha256": "be77e1328119c38e79e551d3d8a98e556c31c28824426299beb30a62c9e8d9a9",
+      "status": "ok"
+    },
+    {
+      "image": "logo-openstreetmap",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-openstreetmap.svg",
+      "bytes": 8658,
+      "sha256": "0942e9b081403021649e2fe79f362d24ef978d205b61ab184b0ce61fe5fcfe34",
+      "status": "ok"
+    },
+    {
+      "image": "logo-python",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-python.svg",
+      "bytes": 4916,
+      "sha256": "c308ff327801d8ebeb460072a93178e6836f4573bb437bb9363b6cd378681684",
+      "status": "ok"
+    },
+    {
+      "image": "logo-svelte",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-svelte.svg",
+      "bytes": 4126,
+      "sha256": "c2131c56c4ed7bd5d201b1114785c491b355737200598431d95a09c5e4ae0628",
+      "status": "ok"
+    },
+    {
+      "image": "logo-typescript",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-typescript.svg",
+      "bytes": 1987,
+      "sha256": "725c2cfe1d9add7dae5965bd34561a83c5966b4ee5043f32090f954dec12d132",
+      "status": "ok"
+    },
+    {
+      "image": "logo-ubuntu",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-ubuntu.svg",
+      "bytes": 2545,
+      "sha256": "4fd765c709294d51b83bc971ea427d68d488c8f995803e5e6a7642efe800dfb2",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-grad-fluent-avocado-q30",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-grad-fluent-avocado-q30.svg",
+      "bytes": 89725,
+      "sha256": "971f570b6384f62d10d1a9a9b2d1af8f3ee4ea6d5dbb097a27a45b9fe8e9bddf",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-grad-penguin-q40",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-grad-penguin-q40.svg",
+      "bytes": 76084,
+      "sha256": "b4bfe475630993d411a6a631b8adab240a0d46bb4217f355709475de4089c74d",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-grad-tango-question-q20",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-grad-tango-question-q20.svg",
+      "bytes": 79156,
+      "sha256": "b6c8544007fcb91a700b9a7bd73a5ae28887499be015042d8a7439080c34907d",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-illus-fluent-camping-q40",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-illus-fluent-camping-q40.svg",
+      "bytes": 32372,
+      "sha256": "e59e58c408880bdc0fa06c17b5e3cd0051fb96ef947a7f177509fd63268f83a2",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-illus-robot-q15",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-illus-robot-q15.svg",
+      "bytes": 182090,
+      "sha256": "5657482c3d28034fd47859b422b4200e2cf5c96ce77da7e1f729b5cd2f826cdd",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-line-lucide-castle-q30",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-line-lucide-castle-q30.svg",
+      "bytes": 6821,
+      "sha256": "7e849f0bd9d4801800379018e70f18ab89a8eeeebcc5bcc904f4502292dd2b41",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-line-patent-tricycle-q20",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-line-patent-tricycle-q20.svg",
+      "bytes": 449215,
+      "sha256": "103ff2a759a504c0546cdad1157eb9d65888144b5d9b11262116e5238e299afa",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-logo-docker-q20",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-logo-docker-q20.svg",
+      "bytes": 47488,
+      "sha256": "3c5e8997a9b9cebe616e4b80a1556987ff2de5884c35ca117f9125b02345b2df",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-logo-flag-south-africa-q10",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-logo-flag-south-africa-q10.svg",
+      "bytes": 83423,
+      "sha256": "ba69879ea7823828b2b62ebb093af56af7d8dc7c28cd399a67cb158eaffc95c8",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-photo-bananas-q20",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-photo-bananas-q20.svg",
+      "bytes": 1026930,
+      "sha256": "47c05c2cce27d18312a9ca424370cef57aaf1c6e564b38a392bfeb7c17ff868d",
+      "status": "ok"
+    },
+    {
+      "image": "lowq-photo-tabby-q30",
+      "engine": "vtracer",
+      "file": "svg/vtracer/lowq-photo-tabby-q30.svg",
+      "bytes": 588811,
+      "sha256": "c6d48eb592804ff7ccf636346b1029e359e01c87fe67a4e5c8d63eaa817588fe",
+      "status": "ok"
+    },
+    {
+      "image": "photo-alps",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-alps.svg",
+      "bytes": 102853,
+      "sha256": "3317333cf83d0d1bc69ed5234ab33b88775549c3f48ccfb9b64f4673e3fa8e86",
+      "status": "ok"
+    },
+    {
+      "image": "photo-bananas",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-bananas.svg",
+      "bytes": 984552,
+      "sha256": "542206141e60a9548c11b7efe10d9ebc16e3896dda15e81d411910610355ca32",
+      "status": "ok"
+    },
+    {
+      "image": "photo-blueberries",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-blueberries.svg",
+      "bytes": 997118,
+      "sha256": "92c7b628126cc404d94b46c5b49b567ac394077d68ade3d65eab54294ee4852a",
+      "status": "ok"
+    },
+    {
+      "image": "photo-colonial-house",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-colonial-house.svg",
+      "bytes": 1299020,
+      "sha256": "e037b438f11f7bf1d8f06d244f19e4ca2aa1125bad9223fc060f614d76f2e18f",
+      "status": "ok"
+    },
+    {
+      "image": "photo-cosmos",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-cosmos.svg",
+      "bytes": 990688,
+      "sha256": "6e4691f01189a1558c2148bcb6af3d0c2d59d49df38d76041e2469a5668e5e67",
+      "status": "ok"
+    },
+    {
+      "image": "photo-go-away-bird",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-go-away-bird.svg",
+      "bytes": 773805,
+      "sha256": "1daba3c3bd16cae16fb560b162920cc2f63150444655c26f465169f67ac47917",
+      "status": "ok"
+    },
+    {
+      "image": "photo-laurel",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-laurel.svg",
+      "bytes": 791125,
+      "sha256": "67fa09b6f12e2029f9ee352b0872fa3d23e4fb06902b6fa17cc354ec452fa3c3",
+      "status": "ok"
+    },
+    {
+      "image": "photo-night-tower",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-night-tower.svg",
+      "bytes": 614368,
+      "sha256": "4ac39a15f8ad9bf6b8e9aa9a37378d5c88a91610f4431206224d36dcff656cb1",
+      "status": "ok"
+    },
+    {
+      "image": "photo-paella",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-paella.svg",
+      "bytes": 1133637,
+      "sha256": "f71d306005c7072fb46a810e9a9ad675ca25c80af1e1130583ef0b1510724f0f",
+      "status": "ok"
+    },
+    {
+      "image": "photo-portico",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-portico.svg",
+      "bytes": 426228,
+      "sha256": "2203ecd2d2d809a4eb846263fb4b1430c2bb3b9273c84120adcc1ab70d7bcf4e",
+      "status": "ok"
+    },
+    {
+      "image": "photo-tabby",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-tabby.svg",
+      "bytes": 601695,
+      "sha256": "70a397ca3276d491bfa5c2ecd74511ca842e60105ebd9a91852148373790b8e8",
+      "status": "ok"
+    },
+    {
+      "image": "photo-train",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-train.svg",
+      "bytes": 837416,
+      "sha256": "06466ac6586cd7cd0e976c71c049f708a9225fccda60a9a08651eabd54ecd82b",
+      "status": "ok"
+    },
+    {
+      "image": "photo-valley",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-valley.svg",
+      "bytes": 806025,
+      "sha256": "7608089089cdc997aca421b5c33821cb3056308b151dfbee0636852dd2dce763",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-bell-32",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-fluent-bell-32.svg",
+      "bytes": 1233,
+      "sha256": "53ee7f17d6e9e19f0a3c716d38bbb74f84d00a7ed7b174f826154f3fb7ad54a8",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-fire-48",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-fluent-fire-48.svg",
+      "bytes": 3011,
+      "sha256": "8df5a32c88f22cd6174f0f5351e566ed7aad22a2ff268f4e24141b5a72574862",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-hamster-48",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-fluent-hamster-48.svg",
+      "bytes": 6592,
+      "sha256": "4645a9fb50ebba0185af72ded251688908c6a512ca9cbbaa5251badf7b5f167b",
+      "status": "ok"
+    },
+    {
+      "image": "small-fluent-key-24",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-fluent-key-24.svg",
+      "bytes": 847,
+      "sha256": "12f5323d20c355692353f61408022fc11f07f0dc6c9777955759d17e8af36d87",
+      "status": "ok"
+    },
+    {
+      "image": "small-git-16",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-git-16.svg",
+      "bytes": 1078,
+      "sha256": "6b6e22a22b5f3443ec58f27f388b9c03e7461bb4ff3eafa4a3146d4bfb48dc8a",
+      "status": "ok"
+    },
+    {
+      "image": "small-linux-24",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-linux-24.svg",
+      "bytes": 1798,
+      "sha256": "2725eb30076246d092c65333a47bcf3baac7ff2bc7716dcf7036bbf5e6105818",
+      "status": "ok"
+    },
+    {
+      "image": "small-lucide-cart-24",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-lucide-cart-24.svg",
+      "bytes": 774,
+      "sha256": "d6b56112489aaaf71883f3f47be79891c137d1f2d14b053779402a2aed14cf18",
+      "status": "ok"
+    },
+    {
+      "image": "small-npm-32",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-npm-32.svg",
+      "bytes": 465,
+      "sha256": "aea29118431a99d79fba30cbf07840c2fc2462b2b3580952d303fafbcdfddb58",
+      "status": "ok"
+    },
+    {
+      "image": "small-tango-important-48",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-tango-important-48.svg",
+      "bytes": 3069,
+      "sha256": "1143abbd30ae758a8c33e7422dbf4be3b79e8361067bf79e918998dfa61ac121",
+      "status": "ok"
+    },
+    {
+      "image": "small-tango-notice-32",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-tango-notice-32.svg",
+      "bytes": 2111,
+      "sha256": "498ad2e88655424e9d3d0f6bc2cd35abfb27f376d80cba3c0e216610161078fb",
+      "status": "ok"
+    },
+    {
+      "image": "small-twemoji-bee-32",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-twemoji-bee-32.svg",
+      "bytes": 3056,
+      "sha256": "c84d2f2486b297ac3e2ada01b680b5fea5ee78ecb8019853ef69a509aacd13f8",
+      "status": "ok"
+    },
+    {
+      "image": "small-twemoji-cactus-48",
+      "engine": "vtracer",
+      "file": "svg/vtracer/small-twemoji-cactus-48.svg",
+      "bytes": 872,
+      "sha256": "2b309b7cc9449fff2f7c69d817034c61737a90cfee35963443a60ef3ed859b95",
+      "status": "ok"
+    }
+  ]
+}

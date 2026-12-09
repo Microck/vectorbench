@@ -31,14 +31,32 @@ Each filename matches the image ID in the adjacent `results.csv`. These are the 
 417 saved outputs, checked against the CSV byte counts and the hosted capture hashes.
 Failed attempts have no SVG; their rows remain in the reports.
 
-The earlier OpenVector, VTracer, ImageTracer.js, Potrace and AutoTrace run caches are
-not included. Their reports and previews remain available above. Hidden-set SVGs are
+The earlier 0.1.7-era OpenVector, VTracer, ImageTracer.js, Potrace and AutoTrace run caches
+are not included. The separate 0.2.0 website preview captures are linked below. Their reports and previews remain available above. Hidden-set SVGs are
 not published.
 
 The SVGs are traces of the public source artwork and retain its license and attribution
 requirements. See the [standard set credits](sets/public/NOTICE.md) and
 [large set credits](sets/public-large/NOTICE.md), with per-image sources in their manifests.
 Logos remain trademarks of their owners.
+
+### Saved website preview run
+
+The SVGs used to render the previews in [OpenVector PR #66](https://github.com/Microck/openvector/pull/66)
+are also preserved, with the original run metadata, CSVs and per-file SHA-256 hashes:
+
+| Engine | Standard | Large |
+|---|---|---|
+| OpenVector 0.2.0 | [101 SVGs](results/viewer-public/svg/openvector/) | [42 SVGs](results/viewer-public-large/svg/openvector/) |
+| VTracer | [101 SVGs](results/viewer-public/svg/vtracer/) | [42 SVGs](results/viewer-public-large/svg/vtracer/) |
+| ImageTracer.js | [101 SVGs](results/viewer-public/svg/imagetracer/) | [42 SVGs](results/viewer-public-large/svg/imagetracer/) |
+
+These 429 files were recovered from the original Capy workspace, without rerunning the engines.
+They belong to the website preview run and do not replace the earlier frozen score tables.
+ImageTracer.js's 103 MB `line-cranach-fall.svg` is preserved too; it remains a failure in its CSV
+because it exceeded the benchmark's 100 MB limit. All files remain below GitHub's 100 MiB limit.
+
+The source-artwork licenses and credits linked above apply to these SVGs as well.
 
 ## Conflict of interest
 
@@ -74,8 +92,8 @@ npm run bench
 `results/public/`: `results.md`, `results.csv`, `viewer.html` with its `tiles/`, and `run.json`.
 The traced SVGs go to `svg/<engine>/` and are reused on the next run while the image, the engine
 version and its settings are unchanged (`--fresh` traces everything again).
-Newly generated SVGs are a local cache. The preserved December 2026 outputs linked
-above are committed; the earlier public-set cache, about 375 MB, is not included.
+Public-run SVGs should be committed with their reports. The preserved December 2026 outputs
+linked above are committed; the earlier public-set cache, about 375 MB, is not included.
 
 ```bash
 node bench.mjs --only 'photo-'                 # images whose id matches

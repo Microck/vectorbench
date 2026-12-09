@@ -1,9 +1,6 @@
 node_modules/
 .cache/
-# Keep rerun caches local; preserve the published December 2026 SVG outputs.
-/results/*/svg/
-!/results/additional-public/svg/
-!/results/additional-public-large/svg/
+# Publish public SVG outputs with their reports; keep trace timing caches local.
 /results/*/traces.json
 # Drop-in SVGs from hosted tools are scored locally; commit them only when the tool's terms allow it.
 /imported/*/

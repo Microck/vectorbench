@@ -12,8 +12,8 @@
 //
 // Traced SVGs are kept in <out>/svg/<engine>/<image>.svg and reused while the image, the engine
 // version and its settings stay the same, so a stopped run resumes.
-// They are not committed (the public set's come to several hundred MB); the viewer shows
-// tiles drawn from them, in <out>/tiles/.
+// Publish public SVG outputs with their reports; keep hidden-run outputs outside this repository.
+// The viewer shows tiles drawn from the SVGs, in <out>/tiles/.
 // SVGs from tools that cannot be scripted go in imported/<engine>/<set name>/<image>.svg with
 // an imported/<engine>/engine.json; they are scored like the rest (see README.md).
 import { createHash } from 'node:crypto';

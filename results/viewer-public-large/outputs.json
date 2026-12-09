@@ -1,0 +1,1013 @@
+{
+  "source": "Saved website preview run from openvector PR #66",
+  "outputs": [
+    {
+      "image": "alpha-apple-cartoon",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-apple-cartoon.svg",
+      "bytes": 3221724,
+      "sha256": "b5a47c8edaf4930f9d860210a935a0241df19edba81e1496d3a758b3d4ed6ff1",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-bkd-music-logo",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-bkd-music-logo.svg",
+      "bytes": 342427,
+      "sha256": "a9ff1adb13bce154ab2dcecb66fd93bd21cdfac8110be551b98c0f9801de6d55",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-guitar",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-guitar.svg",
+      "bytes": 204374,
+      "sha256": "7ae1a0817df015e0a534abec821599921414931094ddcce9a57c73e38a3846df",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-lro-logo",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-lro-logo.svg",
+      "bytes": 4130235,
+      "sha256": "a55cdf12856f434fe32d5c9ee5dbce839980b395c7a4847e93781b2c0c30ccd6",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-mars-2020-patch",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-mars-2020-patch.svg",
+      "bytes": 323671,
+      "sha256": "ae4b6ddfba1a92692eeca84a99c16cf63adb09f37d49e8ce9b6cd9665a5ecfe1",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-wikimania-logo",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/alpha-wikimania-logo.svg",
+      "bytes": 70921,
+      "sha256": "03609773893edea2ac2b77e2270d5c995bbb9f2a4dc315f583e5eabbed282101",
+      "status": "ok"
+    },
+    {
+      "image": "art-astronaut",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/art-astronaut.svg",
+      "bytes": 446613,
+      "sha256": "98f45ae9bc895a1322670203c383e499870ef531c135dd8fcc55a7f4418d61b0",
+      "status": "ok"
+    },
+    {
+      "image": "art-guacamole",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/art-guacamole.svg",
+      "bytes": 285862,
+      "sha256": "c5e7b0310d1f0a49208b9a71f040de7a6f5cd6f98d982752e026e41800a6b071",
+      "status": "ok"
+    },
+    {
+      "image": "art-mobile-crane",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/art-mobile-crane.svg",
+      "bytes": 586799,
+      "sha256": "c5b70f2a80ed753bf09350032e230330f93054b976a0a391127cebe84e60996e",
+      "status": "ok"
+    },
+    {
+      "image": "art-stuffed-gnu",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/art-stuffed-gnu.svg",
+      "bytes": 547969,
+      "sha256": "b9ed8514b74e3f91776b03bcc22568b99ae9272f6a9aadb8d4b9a8193c0a04d2",
+      "status": "ok"
+    },
+    {
+      "image": "art-sushi-board",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/art-sushi-board.svg",
+      "bytes": 281311,
+      "sha256": "9ec895bba02803b9a2ddb889182050fee6dca0b5501f263e043be0692834ae75",
+      "status": "ok"
+    },
+    {
+      "image": "art-tank",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/art-tank.svg",
+      "bytes": 887566,
+      "sha256": "074f59147921e6275287e0c263dbed6132ad5b247eea380535745b7c2b73fc2c",
+      "status": "ok"
+    },
+    {
+      "image": "line-amman-geschlechterbuch",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-amman-geschlechterbuch.svg",
+      "bytes": 70714211,
+      "sha256": "dc4e860d943569c534544fdbe6d699be63db369af5c971a2b605f6ec57b3d23f",
+      "status": "ok"
+    },
+    {
+      "image": "line-arbo-yule-log",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-arbo-yule-log.svg",
+      "bytes": 24168910,
+      "sha256": "02aa8f22fe6c6f7ebcf734d1a2303a4fbefc59f8e37465d7d8324469a434830f",
+      "status": "ok"
+    },
+    {
+      "image": "line-cranach-fall",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-cranach-fall.svg",
+      "bytes": 103073348,
+      "sha256": "a6e8be96ff1af167ef2ab0011e9d110af5821b6d32dbed19b1d3b0089bd0246a",
+      "status": "SVG over 100 MB"
+    },
+    {
+      "image": "line-millet-portrait",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-millet-portrait.svg",
+      "bytes": 84675559,
+      "sha256": "7994214a97683974df7136e24ab2be6851d36b89eb49eb4397504adf3a05525a",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-tent",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-patent-tent.svg",
+      "bytes": 9903182,
+      "sha256": "00c94ad2aca5996026eb2be0d61809dabaad33e57041a9241a7a21db353d979a",
+      "status": "ok"
+    },
+    {
+      "image": "line-therond-hall",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/line-therond-hall.svg",
+      "bytes": 48614124,
+      "sha256": "7a4510020742416469625a53d1814b510b839841d027751f0b827d8268b2129a",
+      "status": "ok"
+    },
+    {
+      "image": "logo-dreamcast",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-dreamcast.svg",
+      "bytes": 246615,
+      "sha256": "9040ec2039190c9b96cc15a5e28554f662ea401eddecca4838b34c1cef1013bd",
+      "status": "ok"
+    },
+    {
+      "image": "logo-great-seal",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-great-seal.svg",
+      "bytes": 893431,
+      "sha256": "5e07504f6d97168a31243b0c4bcea203ef2c68fe2edf9056a0b4fc662ce4fa7b",
+      "status": "ok"
+    },
+    {
+      "image": "logo-kodak",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-kodak.svg",
+      "bytes": 102417,
+      "sha256": "7f0fe4a1b5c3c93f8fdd51f51b944377bc8c06567a4500092e4c66dbc1792541",
+      "status": "ok"
+    },
+    {
+      "image": "logo-mercedes-benz",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-mercedes-benz.svg",
+      "bytes": 305679,
+      "sha256": "fa7c81c3c75709bda36d95e38dd41b9226f3ddea4a2bf8ef3ceadfa31bd1e32d",
+      "status": "ok"
+    },
+    {
+      "image": "logo-nps-arrowhead",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-nps-arrowhead.svg",
+      "bytes": 2206779,
+      "sha256": "2f5d33c11bc3fa8cfe9a0ee63da1a8996a86df88074c9d559c567d30a2807f5e",
+      "status": "ok"
+    },
+    {
+      "image": "logo-owi-emblem",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/logo-owi-emblem.svg",
+      "bytes": 964356,
+      "sha256": "2b32f5ef639d2b0d72dd3b834d9dc18038d6d9156bbcb80284f7fcdc15c75a15",
+      "status": "ok"
+    },
+    {
+      "image": "photo-central-park",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-central-park.svg",
+      "bytes": 27569281,
+      "sha256": "14a3c72c32516f9258bdc41ff30707ebc96a5e88505a71a3f82e3d76abc3a922",
+      "status": "ok"
+    },
+    {
+      "image": "photo-iss-earth",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-iss-earth.svg",
+      "bytes": 66150583,
+      "sha256": "8a643e617eef09a20abb0df72eb70ec13eee439ca274a2d272c5af704c5ab397",
+      "status": "ok"
+    },
+    {
+      "image": "photo-luxembourg-city-hall",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-luxembourg-city-hall.svg",
+      "bytes": 8272094,
+      "sha256": "54df0e4130025f9332fb2aa31d85ba469527f250201bd4afa51ff1fdc9da3978",
+      "status": "ok"
+    },
+    {
+      "image": "photo-squirrel",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-squirrel.svg",
+      "bytes": 20880335,
+      "sha256": "f9d93aa0365ab2c3b87b7a81037384e62a2de8208bc61c9fb54321d7040250d3",
+      "status": "ok"
+    },
+    {
+      "image": "photo-wilderness",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-wilderness.svg",
+      "bytes": 10017975,
+      "sha256": "6d04f22bdb095c1e2f734fc36b26ae02b9ed8f7a6deb5961bf36e8a2a2cc06ca",
+      "status": "ok"
+    },
+    {
+      "image": "photo-yellow-flower",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/photo-yellow-flower.svg",
+      "bytes": 2277064,
+      "sha256": "c0fd8a680be80da351f434b27c6ec42391de19105d1f9a5636cbcfe82679fe69",
+      "status": "ok"
+    },
+    {
+      "image": "poster-five-and-dime",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/poster-five-and-dime.svg",
+      "bytes": 13858677,
+      "sha256": "62ecc04d5fb644b146c2e2a4f5d704ce48ab622c402e10470aa6b1c3c7642942",
+      "status": "ok"
+    },
+    {
+      "image": "poster-motherhood",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/poster-motherhood.svg",
+      "bytes": 19068747,
+      "sha256": "29238e4a95d293e2bf79748b1dd54ea1701529833c81d08d985d5868a783295f",
+      "status": "ok"
+    },
+    {
+      "image": "poster-noah",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/poster-noah.svg",
+      "bytes": 14021718,
+      "sha256": "5dad5890414c449308d773bdb4322b1ca96e5d2759ddefbadc008a55b1c673e2",
+      "status": "ok"
+    },
+    {
+      "image": "poster-ny-airports",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/poster-ny-airports.svg",
+      "bytes": 10103994,
+      "sha256": "3a20831962f49469a62aa3f2313524eb83e391aa3b87f54fc20effd3dc4cdbca",
+      "status": "ok"
+    },
+    {
+      "image": "poster-puerto-rico",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/poster-puerto-rico.svg",
+      "bytes": 13372190,
+      "sha256": "b44cc910357a0d8850219da52966605816c85eece5d02ce9035d080f1abb7621",
+      "status": "ok"
+    },
+    {
+      "image": "poster-toy-sale",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/poster-toy-sale.svg",
+      "bytes": 6448144,
+      "sha256": "616742c3effa0413f4f790cafd85be39be7659916e8f87e8fdfdf43d77d37552",
+      "status": "ok"
+    },
+    {
+      "image": "ui-antigenic-shift",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/ui-antigenic-shift.svg",
+      "bytes": 6690444,
+      "sha256": "90538c2c05b8df17c98bcdf5480dc5daf0540c6b73e217854fa6c360e614e426",
+      "status": "ok"
+    },
+    {
+      "image": "ui-europa-clipper",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/ui-europa-clipper.svg",
+      "bytes": 4372878,
+      "sha256": "30abcb448a8402e9ae904d9cdb53df264fcb5b7fe5b8047d02b99057c9fe370e",
+      "status": "ok"
+    },
+    {
+      "image": "ui-godot-editor",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/ui-godot-editor.svg",
+      "bytes": 2858705,
+      "sha256": "7a87c416e5feddda71bb2803166ab4ace87cffc1cc2cb51c7d65500b1dc28476",
+      "status": "ok"
+    },
+    {
+      "image": "ui-llnl-energy-flow",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/ui-llnl-energy-flow.svg",
+      "bytes": 1120544,
+      "sha256": "bfad63cca465c03ecd8e70a6607048e1f12728aa56a36220ce0a77265a191864",
+      "status": "ok"
+    },
+    {
+      "image": "ui-typst",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/ui-typst.svg",
+      "bytes": 3838302,
+      "sha256": "6c5805d1afc0bdb95510879f1979ba37523aab183a436dda2e216cc253d15ed4",
+      "status": "ok"
+    },
+    {
+      "image": "ui-wikidata-reference",
+      "engine": "imagetracer",
+      "file": "svg/imagetracer/ui-wikidata-reference.svg",
+      "bytes": 939678,
+      "sha256": "ef925ee5e1f97e240b404c1a85ca06896b4eeb6cd0e794ce327cb049c1512ff2",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-apple-cartoon",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-apple-cartoon.svg",
+      "bytes": 1428323,
+      "sha256": "9745f5cde0fd7d208120af4920d6b7e232f14ebb81c39700c65c3f7916ff94c7",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-bkd-music-logo",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-bkd-music-logo.svg",
+      "bytes": 17091,
+      "sha256": "48f4681843578def2b0a4f606c9615ec7e1970b9bf0b53d68f7e0894c0497b5f",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-guitar",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-guitar.svg",
+      "bytes": 38315,
+      "sha256": "f36bb106f5120888a64695fa7140b7264200ed7a1df163df01f468c4f9dce2b0",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-lro-logo",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-lro-logo.svg",
+      "bytes": 3922429,
+      "sha256": "236a33648ea485b0cda04470838b7297d8c5bf935cf99b79d9068b4d8a16f6bd",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-mars-2020-patch",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-mars-2020-patch.svg",
+      "bytes": 30918,
+      "sha256": "759b44414574466cf91e01ec2b33abf72e874a4b3a7b120bd4e37ce1b7728665",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-wikimania-logo",
+      "engine": "openvector",
+      "file": "svg/openvector/alpha-wikimania-logo.svg",
+      "bytes": 20101,
+      "sha256": "29cd1e20a73b4da113dd388237792f97e5b0f2991f8aff3fa438a31a112d0346",
+      "status": "ok"
+    },
+    {
+      "image": "art-astronaut",
+      "engine": "openvector",
+      "file": "svg/openvector/art-astronaut.svg",
+      "bytes": 222940,
+      "sha256": "a32a0727862d462f7f454c6dba5481a51f2fab49fe5ce00a5e05aa060a2dea19",
+      "status": "ok"
+    },
+    {
+      "image": "art-guacamole",
+      "engine": "openvector",
+      "file": "svg/openvector/art-guacamole.svg",
+      "bytes": 231003,
+      "sha256": "ab27b4c2643087d1fdc1b6f76a24def4b935d79997340ac598036ac9df820550",
+      "status": "ok"
+    },
+    {
+      "image": "art-mobile-crane",
+      "engine": "openvector",
+      "file": "svg/openvector/art-mobile-crane.svg",
+      "bytes": 115945,
+      "sha256": "8d07584add7c4fd1fa33893cd7f7fe78ecda8366cd2853e403dd28905e9cb81b",
+      "status": "ok"
+    },
+    {
+      "image": "art-stuffed-gnu",
+      "engine": "openvector",
+      "file": "svg/openvector/art-stuffed-gnu.svg",
+      "bytes": 264076,
+      "sha256": "cf15400cc6faf20d732c0a2f5aea55e0f4d59932c7201545f674c1283bd2c071",
+      "status": "ok"
+    },
+    {
+      "image": "art-sushi-board",
+      "engine": "openvector",
+      "file": "svg/openvector/art-sushi-board.svg",
+      "bytes": 525034,
+      "sha256": "c94741db08a870cc1a42b24a6c787fb42974c57362c12332f60f6f4a76b6fce0",
+      "status": "ok"
+    },
+    {
+      "image": "art-tank",
+      "engine": "openvector",
+      "file": "svg/openvector/art-tank.svg",
+      "bytes": 3163720,
+      "sha256": "2b458f05ac839811e6cfff668075fd18e36057385a55ed74df09dfa64c93bfd1",
+      "status": "ok"
+    },
+    {
+      "image": "line-amman-geschlechterbuch",
+      "engine": "openvector",
+      "file": "svg/openvector/line-amman-geschlechterbuch.svg",
+      "bytes": 22381896,
+      "sha256": "046e493c8991290b4952e2ccb1a031ac08cae7553e8eb203929c0759203d64a1",
+      "status": "ok"
+    },
+    {
+      "image": "line-arbo-yule-log",
+      "engine": "openvector",
+      "file": "svg/openvector/line-arbo-yule-log.svg",
+      "bytes": 13824065,
+      "sha256": "a7896c7deca952f10dbc8ddecec34e5c0c7534521c82d337442263cc7629c840",
+      "status": "ok"
+    },
+    {
+      "image": "line-cranach-fall",
+      "engine": "openvector",
+      "file": "svg/openvector/line-cranach-fall.svg",
+      "bytes": 28924352,
+      "sha256": "dc3ca9876ae9dd68bc8bdf91f6e793668e0cf2ea72b2535c77988f2118c2a268",
+      "status": "ok"
+    },
+    {
+      "image": "line-millet-portrait",
+      "engine": "openvector",
+      "file": "svg/openvector/line-millet-portrait.svg",
+      "bytes": 27431849,
+      "sha256": "90338b8eb7ed4e62938159b7a1031847c47243b9f7e7a08410693ff0e7e35b75",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-tent",
+      "engine": "openvector",
+      "file": "svg/openvector/line-patent-tent.svg",
+      "bytes": 2823070,
+      "sha256": "13e2e8de631db81d453c63c162362b599064e5d7916b94e1adfec512a8a67125",
+      "status": "ok"
+    },
+    {
+      "image": "line-therond-hall",
+      "engine": "openvector",
+      "file": "svg/openvector/line-therond-hall.svg",
+      "bytes": 15376875,
+      "sha256": "ede54ffd46c507c3ede729c5174ad4fcc4960d7be09a8badf5c2c33720974c1d",
+      "status": "ok"
+    },
+    {
+      "image": "logo-dreamcast",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-dreamcast.svg",
+      "bytes": 18044,
+      "sha256": "9b826c24ae2ea1fe8401ba491264fba344edfa14124821daa21594e6d0ba60aa",
+      "status": "ok"
+    },
+    {
+      "image": "logo-great-seal",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-great-seal.svg",
+      "bytes": 1593128,
+      "sha256": "7dd6681ef5c975d692258623387105d2c1a3d42966a67e08325885b7928e0362",
+      "status": "ok"
+    },
+    {
+      "image": "logo-kodak",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-kodak.svg",
+      "bytes": 5509,
+      "sha256": "794794f84f3b15e69b3cfd40f17fe50009552e3f4e60be9bb4f28fd85103937c",
+      "status": "ok"
+    },
+    {
+      "image": "logo-mercedes-benz",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-mercedes-benz.svg",
+      "bytes": 572394,
+      "sha256": "dca9440f23407b471bf6619022483b0e7cdac040519224c57ec62818dd004f18",
+      "status": "ok"
+    },
+    {
+      "image": "logo-nps-arrowhead",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-nps-arrowhead.svg",
+      "bytes": 1111236,
+      "sha256": "d94a4263930edc3120f945946c2e9a0ab8dd879c2ace7f7a01c93a0b6d33cc2b",
+      "status": "ok"
+    },
+    {
+      "image": "logo-owi-emblem",
+      "engine": "openvector",
+      "file": "svg/openvector/logo-owi-emblem.svg",
+      "bytes": 113413,
+      "sha256": "fd01dcd2f1cfbf35c63454218502de775cffad47571303f179d1540e1f234a6f",
+      "status": "ok"
+    },
+    {
+      "image": "photo-central-park",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-central-park.svg",
+      "bytes": 15755201,
+      "sha256": "72bc43f7903816b66aa5e368ea49b20c44992e3a78fe326606c7ef345286e483",
+      "status": "ok"
+    },
+    {
+      "image": "photo-iss-earth",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-iss-earth.svg",
+      "bytes": 41254732,
+      "sha256": "0f3862cc872658a8342fc85228099f547be7c9e74f2294bb4296af2833a47237",
+      "status": "ok"
+    },
+    {
+      "image": "photo-luxembourg-city-hall",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-luxembourg-city-hall.svg",
+      "bytes": 13390589,
+      "sha256": "93d374a6c3778c7a882a0aef248d2925aecb427d326a8fd1848ffd776382bd0d",
+      "status": "ok"
+    },
+    {
+      "image": "photo-squirrel",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-squirrel.svg",
+      "bytes": 24102561,
+      "sha256": "700d41002f2b06b82752c8be0ea7bb002a21e3b672219aa9a07b5607e6534b66",
+      "status": "ok"
+    },
+    {
+      "image": "photo-wilderness",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-wilderness.svg",
+      "bytes": 20194877,
+      "sha256": "84690a6a995c5d0b555b094bfd9954b3c04b888dc614a8a6328baaad3e3ff4cf",
+      "status": "ok"
+    },
+    {
+      "image": "photo-yellow-flower",
+      "engine": "openvector",
+      "file": "svg/openvector/photo-yellow-flower.svg",
+      "bytes": 12594381,
+      "sha256": "1ad26d8ff9516e6a2b8129a1dd15ca0baa0555f4b9ba5b18761b87c67fd2f425",
+      "status": "ok"
+    },
+    {
+      "image": "poster-five-and-dime",
+      "engine": "openvector",
+      "file": "svg/openvector/poster-five-and-dime.svg",
+      "bytes": 20967689,
+      "sha256": "214d575849cf0dde91cf98b2737e1ee16b9f82870ee5a81c9f32873bd5e4d083",
+      "status": "ok"
+    },
+    {
+      "image": "poster-motherhood",
+      "engine": "openvector",
+      "file": "svg/openvector/poster-motherhood.svg",
+      "bytes": 16948108,
+      "sha256": "8966b0603132594fef583bc4e373679ab508c1f1b65ea72e95532069d3a7040a",
+      "status": "ok"
+    },
+    {
+      "image": "poster-noah",
+      "engine": "openvector",
+      "file": "svg/openvector/poster-noah.svg",
+      "bytes": 14043186,
+      "sha256": "72c715d18a85121cb012976d04e88f7e9848a873d48642cbccbfa93f2f1e7447",
+      "status": "ok"
+    },
+    {
+      "image": "poster-ny-airports",
+      "engine": "openvector",
+      "file": "svg/openvector/poster-ny-airports.svg",
+      "bytes": 7202301,
+      "sha256": "a0672fb119e343b94f234e924ec795d8f82c71e6b24ebe249cf230ed27affd6c",
+      "status": "ok"
+    },
+    {
+      "image": "poster-puerto-rico",
+      "engine": "openvector",
+      "file": "svg/openvector/poster-puerto-rico.svg",
+      "bytes": 29907035,
+      "sha256": "22fafd9692810444cc87ab76dc0809dfc0b6517b00ae96101987d360d9ffeaff",
+      "status": "ok"
+    },
+    {
+      "image": "poster-toy-sale",
+      "engine": "openvector",
+      "file": "svg/openvector/poster-toy-sale.svg",
+      "bytes": 14443471,
+      "sha256": "f490b07e6f8d059f3ef6b6d487598bd4bb71255e1ef5d7eba5ae8bafd72d04d4",
+      "status": "ok"
+    },
+    {
+      "image": "ui-antigenic-shift",
+      "engine": "openvector",
+      "file": "svg/openvector/ui-antigenic-shift.svg",
+      "bytes": 5121601,
+      "sha256": "b6c71b6d8e52e6702661f1296577dbee5be19a7819c577dc280c1e6558a5c95a",
+      "status": "ok"
+    },
+    {
+      "image": "ui-europa-clipper",
+      "engine": "openvector",
+      "file": "svg/openvector/ui-europa-clipper.svg",
+      "bytes": 5106610,
+      "sha256": "c4c82efd1d11c752efc8067fa61366200aee94bede407d8c56381a521551aafa",
+      "status": "ok"
+    },
+    {
+      "image": "ui-godot-editor",
+      "engine": "openvector",
+      "file": "svg/openvector/ui-godot-editor.svg",
+      "bytes": 1800603,
+      "sha256": "d903e6a25f0321b162cf7471192edde66b59b828acda4f8e475d9393d9f54e7a",
+      "status": "ok"
+    },
+    {
+      "image": "ui-llnl-energy-flow",
+      "engine": "openvector",
+      "file": "svg/openvector/ui-llnl-energy-flow.svg",
+      "bytes": 407451,
+      "sha256": "8a62186056cedf060126ed0f53d3965c6ffcad12f615bf7714fbd95109bc1f85",
+      "status": "ok"
+    },
+    {
+      "image": "ui-typst",
+      "engine": "openvector",
+      "file": "svg/openvector/ui-typst.svg",
+      "bytes": 1758192,
+      "sha256": "ff0e639b083be5eafc45747f3b7cd72596afd2b041a878bebef259350aad7ff2",
+      "status": "ok"
+    },
+    {
+      "image": "ui-wikidata-reference",
+      "engine": "openvector",
+      "file": "svg/openvector/ui-wikidata-reference.svg",
+      "bytes": 233763,
+      "sha256": "006012fa701496699bce69a9cb94b2fceb626ea96bf3653dd04a4cfd346f90f1",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-apple-cartoon",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-apple-cartoon.svg",
+      "bytes": 293937,
+      "sha256": "904d9ca2b21e9a9bbc6c665214e03b825bec382e6484d4943b0bc42a20539554",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-bkd-music-logo",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-bkd-music-logo.svg",
+      "bytes": 103640,
+      "sha256": "a14681c656b8a57d40027e26872e764eabcf34a8d6268388e21cbdf3bb879151",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-guitar",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-guitar.svg",
+      "bytes": 66592,
+      "sha256": "07349bf60f6a336339deeddfef9f0e7a201a43760f4f5b7ee7402514f04f1a3a",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-lro-logo",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-lro-logo.svg",
+      "bytes": 1494689,
+      "sha256": "afc8521d19164fc41c70832f719ef1b9eda3f00f7ed81cb3d2bb984cc9e3caeb",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-mars-2020-patch",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-mars-2020-patch.svg",
+      "bytes": 84382,
+      "sha256": "e97f186589a82f584e9c030120cf1975483f3f107ee1531ad969001e441609b8",
+      "status": "ok"
+    },
+    {
+      "image": "alpha-wikimania-logo",
+      "engine": "vtracer",
+      "file": "svg/vtracer/alpha-wikimania-logo.svg",
+      "bytes": 39639,
+      "sha256": "794bd50b280ed6c70f31d9af4ef065f19024d574fdffb3b3570bd32b17625218",
+      "status": "ok"
+    },
+    {
+      "image": "art-astronaut",
+      "engine": "vtracer",
+      "file": "svg/vtracer/art-astronaut.svg",
+      "bytes": 222887,
+      "sha256": "77b080bb8ca5082f365ff71c149736e2feb344605ad370ba7ba83461878dc05b",
+      "status": "ok"
+    },
+    {
+      "image": "art-guacamole",
+      "engine": "vtracer",
+      "file": "svg/vtracer/art-guacamole.svg",
+      "bytes": 229396,
+      "sha256": "ddca36a714ff79477b58367f035430426fbbea18b6ab17a5e0385c9d896c1a81",
+      "status": "ok"
+    },
+    {
+      "image": "art-mobile-crane",
+      "engine": "vtracer",
+      "file": "svg/vtracer/art-mobile-crane.svg",
+      "bytes": 291953,
+      "sha256": "77ff55381bc9b5a9958aa49e1c2fde755dd3040c327cbe5e7042f797f2e27cb2",
+      "status": "ok"
+    },
+    {
+      "image": "art-stuffed-gnu",
+      "engine": "vtracer",
+      "file": "svg/vtracer/art-stuffed-gnu.svg",
+      "bytes": 256516,
+      "sha256": "6e9f31f764c27324b3c6ab0e9a3ac7f21c26d4cd0ab46d3027da17f0b646102f",
+      "status": "ok"
+    },
+    {
+      "image": "art-sushi-board",
+      "engine": "vtracer",
+      "file": "svg/vtracer/art-sushi-board.svg",
+      "bytes": 201844,
+      "sha256": "0c5a356481e33dd75bb5b0917347a78383b28788f0ef3be2086ea5eeefb832b5",
+      "status": "ok"
+    },
+    {
+      "image": "art-tank",
+      "engine": "vtracer",
+      "file": "svg/vtracer/art-tank.svg",
+      "bytes": 1082969,
+      "sha256": "cd58f74da645fb069b78d4f2f3c4c90c7437f835ca8c18ea323c41c2122f265d",
+      "status": "ok"
+    },
+    {
+      "image": "line-amman-geschlechterbuch",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-amman-geschlechterbuch.svg",
+      "bytes": 13574801,
+      "sha256": "acacf463c0c27c9068fb39e55b829db597e63e09827c7421441fa660ffc998b8",
+      "status": "ok"
+    },
+    {
+      "image": "line-arbo-yule-log",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-arbo-yule-log.svg",
+      "bytes": 9724644,
+      "sha256": "efd81e6ceaccf52068410b04103d636fcc78658216d4669300491a69e5b2b871",
+      "status": "ok"
+    },
+    {
+      "image": "line-cranach-fall",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-cranach-fall.svg",
+      "bytes": 50350503,
+      "sha256": "21c0140a15116840fcefd93cabdbac50b135aa5a7c9f8d8bb7738a04e83a9ae5",
+      "status": "ok"
+    },
+    {
+      "image": "line-millet-portrait",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-millet-portrait.svg",
+      "bytes": 26486841,
+      "sha256": "15db71b8e1d2561de0858c40e182de0b5c229ada17742383e7fb447560af1f08",
+      "status": "ok"
+    },
+    {
+      "image": "line-patent-tent",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-patent-tent.svg",
+      "bytes": 1989626,
+      "sha256": "6c95e75d29e603b5504ab84b8f4737b6d3b511f2526e24dccee41ee491792361",
+      "status": "ok"
+    },
+    {
+      "image": "line-therond-hall",
+      "engine": "vtracer",
+      "file": "svg/vtracer/line-therond-hall.svg",
+      "bytes": 24597693,
+      "sha256": "25b4b0825e6b7793d5581b593eb0d5c041d4ad034b40dcf96768ba097eb25591",
+      "status": "ok"
+    },
+    {
+      "image": "logo-dreamcast",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-dreamcast.svg",
+      "bytes": 22709,
+      "sha256": "e9396aa00dbf7baa1c86edb24c4e0655b2046209d120bdc24a7cdc48ace1dd84",
+      "status": "ok"
+    },
+    {
+      "image": "logo-great-seal",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-great-seal.svg",
+      "bytes": 2610899,
+      "sha256": "a490b2ed504b727e95d7fda45584375e4e31a355b06299fdf7f43470f8465138",
+      "status": "ok"
+    },
+    {
+      "image": "logo-kodak",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-kodak.svg",
+      "bytes": 17420,
+      "sha256": "b2b741e84a435a225c009fe3c7e999112dfeeabc263f41f4c3b562f5d88cff59",
+      "status": "ok"
+    },
+    {
+      "image": "logo-mercedes-benz",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-mercedes-benz.svg",
+      "bytes": 143680,
+      "sha256": "6a394a1ef9c1af72be64349cbf796b4dbfa7bcf60148c28e6eafaef6c21a8679",
+      "status": "ok"
+    },
+    {
+      "image": "logo-nps-arrowhead",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-nps-arrowhead.svg",
+      "bytes": 864577,
+      "sha256": "7501e59c71073eba34c35ab065c29235ad9b370e8418a527b375f370af25ada0",
+      "status": "ok"
+    },
+    {
+      "image": "logo-owi-emblem",
+      "engine": "vtracer",
+      "file": "svg/vtracer/logo-owi-emblem.svg",
+      "bytes": 238229,
+      "sha256": "c0bb28444bf72a4a0d3af222b640907c4585a27d952b82090c7c9247294ec184",
+      "status": "ok"
+    },
+    {
+      "image": "photo-central-park",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-central-park.svg",
+      "bytes": 16551549,
+      "sha256": "21eacbe4bc25a1e36a2be1d3692d2b5c249921c82329bc2c3252b0bfa784d328",
+      "status": "ok"
+    },
+    {
+      "image": "photo-iss-earth",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-iss-earth.svg",
+      "bytes": 44952144,
+      "sha256": "741c3af50b7cca395d508ce706e3e182a9937a8c277ac2f8626703b242917de2",
+      "status": "ok"
+    },
+    {
+      "image": "photo-luxembourg-city-hall",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-luxembourg-city-hall.svg",
+      "bytes": 6269976,
+      "sha256": "4976c69083061188ae94c4e6f7632d4ec062bf3537c0086255dde889652c1fb4",
+      "status": "ok"
+    },
+    {
+      "image": "photo-squirrel",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-squirrel.svg",
+      "bytes": 13420150,
+      "sha256": "66e8f7f642fc7b2be7766a96b906a1558584bd570187911e596af03e5f189487",
+      "status": "ok"
+    },
+    {
+      "image": "photo-wilderness",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-wilderness.svg",
+      "bytes": 5409491,
+      "sha256": "b97905e2f2d781ccf3420606ed5ac3f7f71651950bb0de7b786b004b8865b3bb",
+      "status": "ok"
+    },
+    {
+      "image": "photo-yellow-flower",
+      "engine": "vtracer",
+      "file": "svg/vtracer/photo-yellow-flower.svg",
+      "bytes": 1249101,
+      "sha256": "00ce13c728ab103be177427a0990d2fee4e2754df2e4b16847b4444090ba0231",
+      "status": "ok"
+    },
+    {
+      "image": "poster-five-and-dime",
+      "engine": "vtracer",
+      "file": "svg/vtracer/poster-five-and-dime.svg",
+      "bytes": 4229420,
+      "sha256": "655d37d1d1d164978e24fa19cdc4160c747b93daff255e91ce5ff2d76f46da47",
+      "status": "ok"
+    },
+    {
+      "image": "poster-motherhood",
+      "engine": "vtracer",
+      "file": "svg/vtracer/poster-motherhood.svg",
+      "bytes": 3050541,
+      "sha256": "f5cc07c43baca3aad78ff531b8e83bb922e879d523f408b499c02c73fa58b11b",
+      "status": "ok"
+    },
+    {
+      "image": "poster-noah",
+      "engine": "vtracer",
+      "file": "svg/vtracer/poster-noah.svg",
+      "bytes": 4668126,
+      "sha256": "8cc339bd4267de331fab044f15662ae3ffde0a90eea67c6bce1ecd29f515eea7",
+      "status": "ok"
+    },
+    {
+      "image": "poster-ny-airports",
+      "engine": "vtracer",
+      "file": "svg/vtracer/poster-ny-airports.svg",
+      "bytes": 803360,
+      "sha256": "3975bf7a60c1cc6b799c922e3f042ba79cbbe21c0546ae2970d17ccd6100de2a",
+      "status": "ok"
+    },
+    {
+      "image": "poster-puerto-rico",
+      "engine": "vtracer",
+      "file": "svg/vtracer/poster-puerto-rico.svg",
+      "bytes": 7197331,
+      "sha256": "677b276321fe6dcf0a8d88233d4a879910b85a09a33e5f3f6c9f676e3073f438",
+      "status": "ok"
+    },
+    {
+      "image": "poster-toy-sale",
+      "engine": "vtracer",
+      "file": "svg/vtracer/poster-toy-sale.svg",
+      "bytes": 4850396,
+      "sha256": "60de80f2248010c8ded3f8d97dba70c43644a1ce455fb110791e2d19b3a7694e",
+      "status": "ok"
+    },
+    {
+      "image": "ui-antigenic-shift",
+      "engine": "vtracer",
+      "file": "svg/vtracer/ui-antigenic-shift.svg",
+      "bytes": 2283916,
+      "sha256": "9dd84fd5ea41f129c9613e76ceb0c477fc45e27595381fc227868f5a346b0fa0",
+      "status": "ok"
+    },
+    {
+      "image": "ui-europa-clipper",
+      "engine": "vtracer",
+      "file": "svg/vtracer/ui-europa-clipper.svg",
+      "bytes": 2098559,
+      "sha256": "f10cbd76afc502a0400fe195b41076d56263762eca0b610e4e13b0fc94d5b2d6",
+      "status": "ok"
+    },
+    {
+      "image": "ui-godot-editor",
+      "engine": "vtracer",
+      "file": "svg/vtracer/ui-godot-editor.svg",
+      "bytes": 1647559,
+      "sha256": "57aea4b3420726b1fc8ce56c7ed94e75330423fed1f5705c13aeca3fc2e612f8",
+      "status": "ok"
+    },
+    {
+      "image": "ui-llnl-energy-flow",
+      "engine": "vtracer",
+      "file": "svg/vtracer/ui-llnl-energy-flow.svg",
+      "bytes": 662460,
+      "sha256": "2f8ce24737924eb0897d7fa25a0c66fcb85f560026a1c93c7057f70161352aec",
+      "status": "ok"
+    },
+    {
+      "image": "ui-typst",
+      "engine": "vtracer",
+      "file": "svg/vtracer/ui-typst.svg",
+      "bytes": 1447726,
+      "sha256": "f3ec7ad213446e6e632df298e8f6b58cc5de853ab59dae8defb50288676d4746",
+      "status": "ok"
+    },
+    {
+      "image": "ui-wikidata-reference",
+      "engine": "vtracer",
+      "file": "svg/vtracer/ui-wikidata-reference.svg",
+      "bytes": 253115,
+      "sha256": "b8c69422570ae321d756f4e545e913bd0acdae069ce4eb46a97a43aff9950cc8",
+      "status": "ok"
+    }
+  ]
+}

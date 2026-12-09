@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-08T14:06:05.856Z",
+  "commit": "146a63c7e0610c7ace333f4f34070a0fd15d4f50",
+  "set": "public-large",
+  "images": 42,
+  "setImages": 42,
+  "setDigest": "29f15eb623152f60bd237f31a4d1a01e1106603b6904a6c2ad1adfb6a0afbe81",
+  "only": null,
+  "baseline": "openvector",
+  "timeoutSeconds": 300,
+  "node": "v24.22.3",
+  "playwright": "1.65.1",
+  "chromium": "159.0.8154.6",
+  "platform": "linux 6.1.158+ x64",
+  "cpu": "4 x AMD EPYC",
+  "memoryGB": 16,
+  "engines": [
+    {
+      "id": "imagetracer",
+      "name": "ImageTracer.js",
+      "set": "color",
+      "settings": "the 'default' preset",
+      "version": "1.2.6",
+      "imported": false
+    },
+    {
+      "id": "openvector",
+      "name": "OpenVector",
+      "set": "color",
+      "settings": "`openvector vectorize` with no options (automatic mode)",
+      "version": "0.2.0",
+      "imported": false
+    },
+    {
+      "id": "vtracer",
+      "name": "VTracer",
+      "set": "color",
+      "settings": "library defaults",
+      "version": "1.0.0-alpha.4",
+      "imported": false
+    }
+  ],
+  "skipped": []
+}
