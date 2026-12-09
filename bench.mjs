@@ -284,7 +284,7 @@ const git = (args) => { try { return execFileSync('git', args, { cwd: here, enco
 const run = {
   date: new Date().toISOString(), commit: process.env.BENCH_COMMIT || git(['rev-parse', 'HEAD']), set: setName, images: manifest.length, setImages: fullManifest.length, setDigest, only: opts.only ?? null, baseline: opts.baseline, timeoutSeconds: TIMEOUT,
   node: process.version, playwright: require('playwright/package.json').version, chromium: chromiumVersion, platform: platform() + ' ' + release() + ' ' + arch(), cpu: cpus().length + ' x ' + cpus()[0].model.trim(), memoryGB: Math.round(totalmem() / 2 ** 30),
-  engines: engines.map(({ id, name, set, settings, version, imported, terms }) => ({ id, name, set, settings, version, imported: Boolean(imported), terms })), skipped,
+  engines: engines.map(({ id, name, set, settings, version, build, imported, terms }) => ({ id, name, set, settings, version, build, imported: Boolean(imported), terms })), skipped,
 };
 writeReport({ outDir, manifest, rows, columns, tile: TILE, run });
 console.log('\nwrote ' + outDir + '/{results.md,results.csv,viewer.html,run.json,tiles/}' + (skipped.length ? '\nskipped: ' + skipped.join('; ') : ''));

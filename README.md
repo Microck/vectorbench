@@ -12,6 +12,12 @@ Images of 1,024 to 4,096 px are a second tier with its own sets and results:
 [results/public-large/results.md](results/public-large/results.md). See
 [Large tier](#large-tier).
 
+The 9 December 2026 additions compare Rustorizer, Vectorizer.com and Vectorizely on the same
+101 public and 42 public large images. Their dated reports are in
+[results/additional-public/](results/additional-public/results.md) and
+[results/additional-public-large/](results/additional-public-large/results.md).
+They do not replace the earlier engine runs or include hidden images.
+
 ## Conflict of interest
 
 OpenVector's authors maintain this benchmark, and OpenVector is one of the engines it ranks.
@@ -243,6 +249,7 @@ The results also give:
 | Engine | Adapter | Settings |
 |---|---|---|
 | OpenVector | [`engines/openvector.mjs`](engines/openvector.mjs) | `openvector vectorize`, no options |
+| Rustorizer | [`engines/rustorizer.mjs`](engines/rustorizer.mjs) | CLI defaults, no preset or per-image options |
 | VTracer | [`engines/vtracer.mjs`](engines/vtracer.mjs) | library defaults (the WebAssembly build its authors publish) |
 | ImageTracer.js | [`engines/imagetracer.mjs`](engines/imagetracer.mjs) | the `default` preset |
 | AutoTrace | [`engines/autotrace.mjs`](engines/autotrace.mjs) | command-line defaults, and a second run with `-color-count 16` |
@@ -250,6 +257,13 @@ The results also give:
 
 Potrace traces black and white, so it runs on the line art category and is reported in its own
 table next to the color engines.
+
+Rustorizer is measured from a pinned source revision, since its CLI does not expose a version
+flag. Build `cargo build --release --locked -p vector-cli --bin rustorizer` in its checkout,
+then set `RUSTORIZER_BIN` to that executable and `RUSTORIZER_COMMIT` to the full source commit.
+The adapter records the executable's SHA-256 separately so cached traces cannot survive a
+binary change. The revision selected on 9 December 2026 is
+[`9bbb21b18487cbfb4519e757ec971b7a8ba2a7cf`](https://github.com/dqev/rustorizer/commit/9bbb21b18487cbfb4519e757ec971b7a8ba2a7cf).
 
 ### Add an engine
 
@@ -278,8 +292,9 @@ whose builds can share a version number adds `build: () => string` that differs 
 
 ### Hosted tools: imported results
 
-Tools that only exist as a website cannot be scripted here, and some forbid it. Their SVGs can
-still be scored. Trace each image of a set by hand at the tool's defaults and save the files as:
+Tools that only exist as a website are not called by this harness, and some forbid integration.
+Their SVGs can still be scored. Use the website's normal upload and download controls at its
+defaults, then save each exported file as:
 
 ```
 imported/<engine-id>/engine.json           {"name": "Tool", "settings": "defaults, 2026-12-01", "terms": "https://…"}
@@ -293,17 +308,20 @@ local viewer that will not be published. An image
 with no file is scored as a failure, so trace the whole set. `imported/` is ignored by git;
 commit a folder only when the tool's terms allow publishing its output and scores.
 
-The terms were read on 2026-11-30:
+Vectorizer.com and Vectorizely's terms were checked again on 2026-12-09. The existing
+Vectorizer.AI exclusion below is from the 2026-11-30 review:
 
 | Tool | Terms | Status |
 |---|---|---|
 | [Vectorizer.AI](https://vectorizer.ai/policies/terms) | Forbid automated access, "evaluation, benchmarking" of the service, and using its results to "develop, improve, or validate systems that compete with" it. Free output is a watermarked preview. | **Excluded.** Its exports must not be scored or published here. |
-| [Vectorizer.com](https://www.vectorizer.com/terms) | Allow use "for any purpose, personal or commercial", and forbid integrating the service into an application. | May be imported from manual downloads. The harness must never call the site. Not in the committed results yet. |
-| [Vectorizely](https://vectorizely.com/terms) | Tracing runs in the browser and "you keep all rights" to the files; nothing restricts publishing them. | May be imported. Not in the committed results yet. |
+| [Vectorizer.com](https://www.vectorizer.com/terms) | Allow personal and commercial use, and forbid integrating the service into an application. | Captured through the website controls. The harness must never call the site. Service rejections remain failures in the scores. |
+| [Vectorizely](https://vectorizely.com/terms) | Tracing runs in the browser, and users keep all rights to their images and output. | Captured in default Color mode with Auto colors. The site's default 1,200 px tracing limit is retained; the exported SVG is scored at the original image size. |
 | Others (Adobe Express, Photopea, Recraft, and so on) | Not reviewed. | Leave out of committed results until their terms have been read and recorded here. |
 
-No committed result comes from a hosted tool. Never pay for a tier, and never remove a
-watermark, to get exports for this benchmark.
+The dated additions record the website capture date, settings and terms in each run. Hosted
+exports have no trace timing: browser interaction and network time would not be comparable
+with the local engines. Never pay for a tier, and never remove a watermark, to get exports
+for this benchmark.
 
 ## Add images
 
