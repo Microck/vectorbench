@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 240 240">
+  <g id="l0" fill="#f9c23c" fill-rule="evenodd">
+    <path id="p0_0" d="M39 245 l64 -58 c47 -41 156 -42 135 -131 -9 -38 -69 -79 -107 -49 -16 14 -28 36 -40 53 l-96 140 44 45z"/>
+  </g>
+  <g id="l1" fill="#ffffff" fill-rule="evenodd">
+    <path id="p1_0" d="M0 0 l0 240 240 0 0 -240 -240 0z m16 224 l4 -39 82 -80 17 -80 94 0 11 83 -69 27 -78 47 c-18 36 -20 38 -61 42z"/>
+    <path id="p1_1" d="M178 40 l3 13 c1 6 10 20 18 10 6 -8 0 -22 -10 -22 l-11 -1z"/>
+  </g>
+</svg>

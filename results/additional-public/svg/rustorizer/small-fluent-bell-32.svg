@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="grad_l1" gradientUnits="userSpaceOnUse" x1="22.9" y1="199.0" x2="272.9" y2="159.2">
+      <stop offset="0%" stop-color="#d68346"/>
+      <stop offset="25%" stop-color="#eb9b42"/>
+      <stop offset="50%" stop-color="#f4ad49"/>
+      <stop offset="75%" stop-color="#fdd45b"/>
+      <stop offset="100%" stop-color="#fbd761"/>
+    </linearGradient>
+    <mask id="mask_l1" maskUnits="userSpaceOnUse" x="0.0" y="0.0" width="320.0" height="320.0" style="mask-type:alpha">
+      <path fill="#ffffff" fill-rule="evenodd" d="M25 278 l150 17 115 -17 c0 -37 -7 -51 -27 -83 l-15 -98 -87 -74 -70 37 -66 218z"/>
+    </mask>
+    <filter id="f_broad_l1" x="-54.0" y="-54.0" width="428.0" height="428.0" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="18.0" result="blurred"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" stitchTiles="stitch" result="turb"/>
+      <feColorMatrix type="matrix" in="turb" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.035 0" result="grain"/>
+      <feBlend in="blurred" in2="grain" mode="overlay"/>
+    </filter>
+  </defs>
+  <g id="l1" mask="url(#mask_l1)">
+    <rect x="0.0" y="0.0" width="320.0" height="320.0" fill="url(#grad_l1)"/>
+    <g filter="url(#f_broad_l1)">
+      <path fill="#e69541" d="M150 360 l0 -89 -20 -6 c0 -51 -4 -59 -40 -95 l-130 0 0 190 190 0z"/>
+      <path fill="#fedc60" d="M168 222 l192 -14 0 -101 -185 11 -7 104z"/>
+      <path fill="#fccf58" d="M177 200 l28 85 6 75 149 0 0 -173 -183 13z"/>
+      <path fill="#f5af44" d="M190 232 l0 -105 c-84 -16 -108 44 -81 116 l81 -11z"/>
+      <path fill="#ec9c43" d="M-40 60 l0 128 79 4 c39 1 115 4 111 -60 -5 -64 -69 -72 -116 -72 l-74 0z"/>
+      <path fill="#f6b050" d="M98 360 l132 0 0 -78 -34 -83 -91 26 -7 135z"/>
+      <path fill="#fdd65d" d="M160 153 l101 -23 99 0 0 -170 -173 0 -27 105 0 88z"/>
+      <path fill="#f4b048" d="M205 -40 l-245 0 0 120 126 0 c33 44 36 60 90 59 l29 -179z"/>
+    </g>
+  </g>
+</svg>

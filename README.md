@@ -18,6 +18,28 @@ The 9 December 2026 additions compare Rustorizer, Vectorizer.com and Vectorizely
 [results/additional-public-large/](results/additional-public-large/results.md).
 They do not replace the earlier engine runs or include hidden images.
 
+## Download the SVG outputs
+
+The original SVG exports from the 9 December 2026 runs are committed here:
+
+| Public set | Rustorizer | Vectorizer.com | Vectorizely |
+|---|---|---|---|
+| Standard | [101 SVGs](results/additional-public/svg/rustorizer/) | [101 SVGs](results/additional-public/svg/vectorizer-com/) | [101 SVGs](results/additional-public/svg/vectorizely/) |
+| Large | [36 SVGs](results/additional-public-large/svg/rustorizer/) | [36 SVGs](results/additional-public-large/svg/vectorizer-com/) | [42 SVGs](results/additional-public-large/svg/vectorizely/) |
+
+Each filename matches the image ID in the adjacent `results.csv`. These are the exact
+417 saved outputs, checked against the CSV byte counts and the hosted capture hashes.
+Failed attempts have no SVG; their rows remain in the reports.
+
+The earlier OpenVector, VTracer, ImageTracer.js, Potrace and AutoTrace run caches are
+not included. Their reports and previews remain available above. Hidden-set SVGs are
+not published.
+
+The SVGs are traces of the public source artwork and retain its license and attribution
+requirements. See the [standard set credits](sets/public/NOTICE.md) and
+[large set credits](sets/public-large/NOTICE.md), with per-image sources in their manifests.
+Logos remain trademarks of their owners.
+
 ## Conflict of interest
 
 OpenVector's authors maintain this benchmark, and OpenVector is one of the engines it ranks.
@@ -52,7 +74,8 @@ npm run bench
 `results/public/`: `results.md`, `results.csv`, `viewer.html` with its `tiles/`, and `run.json`.
 The traced SVGs go to `svg/<engine>/` and are reused on the next run while the image, the engine
 version and its settings are unchanged (`--fresh` traces everything again).
-They are a local cache and are not committed: the public set's come to about 375 MB.
+Newly generated SVGs are a local cache. The preserved December 2026 outputs linked
+above are committed; the earlier public-set cache, about 375 MB, is not included.
 
 ```bash
 node bench.mjs --only 'photo-'                 # images whose id matches
