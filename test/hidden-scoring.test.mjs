@@ -268,6 +268,14 @@ test('verifyHiddenBundle catches leaked fields, tampering, path traversal, and r
     assert.equal(existsSync(staleFile), false);
     verifyHiddenBundle(bundleDir, { hashFile });
 
+    // Building with sources inside the destination bundle must fail without erasing existing references.
+    assert.throws(
+      () => buildHiddenBundle(join(bundleDir, 'references'), bundleDir, { scale: 2 }),
+      /overlaps hidden bundle output/,
+    );
+    assert.equal(existsSync(refPath), true);
+    verifyHiddenBundle(bundleDir, { hashFile });
+
     // Path traversal id in a source manifest must fail before writing outside outDir.
     const badSrc = join(work, 'bad-src');
     mkdirSync(join(badSrc, 'images'), { recursive: true });

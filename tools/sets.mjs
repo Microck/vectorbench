@@ -27,7 +27,7 @@
 // pass 4 MB, so a set stays small enough to commit.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve as resolvePath, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -335,67 +335,95 @@ export function buildHiddenBundle(sourceDir, outDir, { scale = 4, jpegQuality = 
 
   const inputsDir = join(outDir, 'inputs');
   const refsDir = join(outDir, 'references');
-  // Replace existing bundle directories cleanly so stale prior inputs/references can never linger.
-  rmSync(inputsDir, { recursive: true, force: true });
-  rmSync(refsDir, { recursive: true, force: true });
-  mkdirSync(join(inputsDir, 'images'), { recursive: true });
-  mkdirSync(join(refsDir, 'images'), { recursive: true });
+  const expandPath = (p) => {
+    const abs = resolvePath(p);
+    try { return [abs, realpathSync(abs)]; } catch { return [abs]; }
+  };
+  const overlaps = (filePath, dirs) => expandPath(filePath).some((f) => dirs.some((d) => f === d || f.startsWith(d + sep)));
+  const outputDirs = [...expandPath(inputsDir), ...expandPath(refsDir)];
 
-  const inputManifest = [];
-  const references = Object.create(null);
-  const commitments = [];
+  // Validate ids and reject sources inside inputs/ or references/ before touching disk.
   const seen = new Set();
-
   for (const src of sources) {
     if (!SAFE_IMAGE_ID.test(String(src.id ?? ''))) throw new Error('invalid image id: ' + src.id);
     if (seen.has(src.id)) throw new Error('duplicate image id: ' + src.id);
     seen.add(src.id);
-    const sourceBytes = readFileSync(src.file);
-    // Keep the raw source file hash in private reference metadata so --disjoint still catches
-    // public sources even after re-encoding (e.g. a public JPEG saved as a PNG reference).
-    const sourceSha256 = sha256(sourceBytes);
-    const decoded = decodeImage(sourceBytes, src.file);
-    // Exact integer multiple dimensions guarantee zero aspect distortion when scoring SVGs at high-res
-    const refImg = cropToMultiple(decoded.rgba, decoded.width, decoded.height, scale);
-    const lowImg = downscaleRgba(refImg.rgba, refImg.width, refImg.height, scale);
-
-    const refRel = 'images/' + src.id + '.png';
-    const refBytes = encodePng(refImg.rgba, refImg.width, refImg.height);
-    const refHash = sha256(refBytes);
-    writeFileSync(safeChild(refsDir, refRel), refBytes);
-
-    const asJpeg = jpegQuality !== null;
-    const inputRel = 'images/' + src.id + (asJpeg ? '.jpg' : '.png');
-    const inputBytes = asJpeg ? encodeJpeg(lowImg.rgba, lowImg.width, lowImg.height, jpegQuality) : encodePng(lowImg.rgba, lowImg.width, lowImg.height);
-    const inputHash = sha256(inputBytes);
-    writeFileSync(safeChild(inputsDir, inputRel), inputBytes);
-
-    inputManifest.push({
-      id: src.id,
-      file: inputRel,
-      category: src.category,
-      sourceKind: src.sourceKind,
-      width: lowImg.width,
-      height: lowImg.height,
-      bytes: inputBytes.length,
-      sha256: inputHash,
-    });
-    references[src.id] = {
-      file: refRel,
-      width: refImg.width,
-      height: refImg.height,
-      bytes: refBytes.length,
-      sha256: refHash,
-      sourceSha256,
-      flatten: asJpeg,
-      scale,
-    };
-    commitments.push('input ' + inputHash, 'ref ' + refHash);
+    if (overlaps(src.file, outputDirs)) {
+      throw new Error('source image overlaps hidden bundle output: ' + src.file);
+    }
+  }
+  if (hashFile && overlaps(hashFile, outputDirs)) {
+    throw new Error('hash file must not be inside hidden bundle output: ' + hashFile);
   }
 
-  commitments.sort();
-  writeJson(join(inputsDir, 'manifest.json'), inputManifest);
-  writeJson(join(refsDir, 'references.json'), references);
+  // Stage in a temporary sibling directory inside outDir so a failed build never erases prior bundles,
+  // and swapping into inputs/ and references/ clears any stale files atomically on the same filesystem.
+  mkdirSync(outDir, { recursive: true });
+  const stageDir = mkdtempSync(join(outDir, '.build-'));
+  const stageInputs = join(stageDir, 'inputs');
+  const stageRefs = join(stageDir, 'references');
+  const inputManifest = [];
+  const references = Object.create(null);
+  const commitments = [];
+  try {
+    mkdirSync(join(stageInputs, 'images'), { recursive: true });
+    mkdirSync(join(stageRefs, 'images'), { recursive: true });
+
+    for (const src of sources) {
+      const sourceBytes = readFileSync(src.file);
+      // Keep the raw source file hash in private reference metadata so --disjoint still catches
+      // public sources even after re-encoding (e.g. a public JPEG saved as a PNG reference).
+      const sourceSha256 = sha256(sourceBytes);
+      const decoded = decodeImage(sourceBytes, src.file);
+      // Exact integer multiple dimensions guarantee zero aspect distortion when scoring SVGs at high-res
+      const refImg = cropToMultiple(decoded.rgba, decoded.width, decoded.height, scale);
+      const lowImg = downscaleRgba(refImg.rgba, refImg.width, refImg.height, scale);
+
+      const refRel = 'images/' + src.id + '.png';
+      const refBytes = encodePng(refImg.rgba, refImg.width, refImg.height);
+      const refHash = sha256(refBytes);
+      writeFileSync(safeChild(stageRefs, refRel), refBytes);
+
+      const asJpeg = jpegQuality !== null;
+      const inputRel = 'images/' + src.id + (asJpeg ? '.jpg' : '.png');
+      const inputBytes = asJpeg ? encodeJpeg(lowImg.rgba, lowImg.width, lowImg.height, jpegQuality) : encodePng(lowImg.rgba, lowImg.width, lowImg.height);
+      const inputHash = sha256(inputBytes);
+      writeFileSync(safeChild(stageInputs, inputRel), inputBytes);
+
+      inputManifest.push({
+        id: src.id,
+        file: inputRel,
+        category: src.category,
+        sourceKind: src.sourceKind,
+        width: lowImg.width,
+        height: lowImg.height,
+        bytes: inputBytes.length,
+        sha256: inputHash,
+      });
+      references[src.id] = {
+        file: refRel,
+        width: refImg.width,
+        height: refImg.height,
+        bytes: refBytes.length,
+        sha256: refHash,
+        sourceSha256,
+        flatten: asJpeg,
+        scale,
+      };
+      commitments.push('input ' + inputHash, 'ref ' + refHash);
+    }
+
+    commitments.sort();
+    writeJson(join(stageInputs, 'manifest.json'), inputManifest);
+    writeJson(join(stageRefs, 'references.json'), references);
+
+    rmSync(inputsDir, { recursive: true, force: true });
+    rmSync(refsDir, { recursive: true, force: true });
+    renameSync(stageInputs, inputsDir);
+    renameSync(stageRefs, refsDir);
+  } finally {
+    rmSync(stageDir, { recursive: true, force: true });
+  }
   const commitmentText = commitments.join('\n') + '\n';
   if (hashFile) {
     mkdirSync(dirname(hashFile), { recursive: true });
