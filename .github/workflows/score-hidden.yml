@@ -181,6 +181,23 @@ jobs:
             "trusted/sets/$HIDDEN_SET.sha256" \
             --disjoint trusted/sets/public,trusted/sets/public-large
 
+      - name: Reserve anti-probing budget slot before mounting hidden inputs
+        id: reserve
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
+          HIDDEN_SET: ${{ steps.pr.outputs.set }}
+          RUN_NUMBER: ${{ steps.pr.outputs.run_number }}
+        run: |
+          node trusted/tools/pr-score.mjs reserve-comment \
+            --sha "$HEAD_SHA" \
+            --set "$HIDDEN_SET" \
+            --run "$RUN_NUMBER" \
+            --max-runs 3 > /tmp/pr-reserve.md
+          COMMENT_ID=$(gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -F "body=@/tmp/pr-reserve.md" --jq .id)
+          echo "comment_id=$COMMENT_ID" >> "$GITHUB_OUTPUT"
+
       - name: Trace hidden low-res inputs inside offline container (references never mounted)
         env:
           HIDDEN_SET: ${{ steps.pr.outputs.set }}
@@ -232,10 +249,10 @@ jobs:
             --timeout 120 \
             "${ENG_ARGS[@]}"
 
-      - name: Format and post aggregate-only PR comment
+      - name: Update reservation comment with aggregate-only PR results
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          COMMENT_ID: ${{ steps.reserve.outputs.comment_id }}
           HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
           HIDDEN_SET: ${{ steps.pr.outputs.set }}
           RUN_NUMBER: ${{ steps.pr.outputs.run_number }}
@@ -246,8 +263,25 @@ jobs:
             --run "$RUN_NUMBER" \
             --max-runs 3 \
             --report out/report/results.md > /tmp/pr-comment.md
-          gh pr comment "$PR_NUMBER" -R "$GITHUB_REPOSITORY" --body-file /tmp/pr-comment.md
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID" -F "body=@/tmp/pr-comment.md" >/dev/null
+
+      - name: Record retained budget slot on failure or cancellation
+        if: (failure() || cancelled()) && steps.reserve.outputs.comment_id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMENT_ID: ${{ steps.reserve.outputs.comment_id }}
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
+          HIDDEN_SET: ${{ steps.pr.outputs.set }}
+          RUN_NUMBER: ${{ steps.pr.outputs.run_number }}
+        run: |
+          node trusted/tools/pr-score.mjs reserve-comment \
+            --sha "$HEAD_SHA" \
+            --set "$HIDDEN_SET" \
+            --run "$RUN_NUMBER" \
+            --max-runs 3 \
+            --failed > /tmp/pr-failed.md
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID" -F "body=@/tmp/pr-failed.md" >/dev/null
 
       - name: Scrub hidden inputs, high-res references, and candidate SVGs
         if: always()
-        run: rm -rf hidden out/svgs out/probe /tmp/pr-comments.json /tmp/pr-comment.md
+        run: rm -rf hidden out/svgs out/probe /tmp/pr-comments.json /tmp/pr-reserve.md /tmp/pr-comment.md /tmp/pr-failed.md

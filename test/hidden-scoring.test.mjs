@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { buildHiddenBundle, encodePng, verifyHiddenBundle } from '../tools/sets.mjs';
-import { checkRunBudget, formatPrComment, selectEngines, validateSubmission } from '../tools/pr-score.mjs';
+import { checkRunBudget, formatPrComment, formatReservationComment, selectEngines, validateSubmission } from '../tools/pr-score.mjs';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const benchBin = join(repoRoot, 'bench.mjs');
@@ -80,13 +80,15 @@ test('downscaled hidden scoring flips the pixel-grid cheat in favor of smooth ve
         id: 'smooth-vec', name: 'SmoothVec', set: 'color', settings: 'clean curves',
         version: () => '1.0',
         trace({ width, height }) {
-          // Include valid XML whitespace around '=' to verify scalable() produces valid XML.
-          return '<svg xmlns="http://www.w3.org/2000/svg" width = "' + width + '" height = "' + height + '" viewBox = "0 0 64 64">'
-            + '<rect width="64" height="64" fill="#ffffff"/>'
-            + '<polygon points="32.2,6.2 58.2,32.1 32.1,58.2 6.2,32.1" fill="#e03e2d"/>'
-            + '<circle cx="32.15" cy="32.15" r="10.9" fill="#ffffff"/>'
-            + '<path d="M20.1,44.1 L44.1,20.1" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"/>'
-            + '</svg>';
+          // Include namespace-prefixed <svg:svg> root, spaced XML attributes, and a long url( whitespace
+          // comment to verify scalable() produces valid XML and validateSvg() runs in linear time.
+          return '<svg:svg xmlns:svg="http://www.w3.org/2000/svg" width = "' + width + '" height = "' + height + '" viewBox = "0 0 64 64">'
+            + '<!-- url(' + ' '.repeat(25000) + 'ok) -->'
+            + '<svg:rect width="64" height="64" fill="#ffffff"/>'
+            + '<svg:polygon points="32.2,6.2 58.2,32.1 32.1,58.2 6.2,32.1" fill="#e03e2d"/>'
+            + '<svg:circle cx="32.15" cy="32.15" r="10.9" fill="#ffffff"/>'
+            + '<svg:path d="M20.1,44.1 L44.1,20.1" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"/>'
+            + '</svg:svg>';
         },
       };
     `);
@@ -165,26 +167,41 @@ test('score-only rejects unsafe SVGs, symlinks, and FIFOs without hanging or lea
       ['bad-import', '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><style>@import "https://evil.example/a.css";</style></svg>', 'references external resource'],
     ];
     mkdirSync(svgDir, { recursive: true });
-    const enginesMeta = [...cases.map(([id]) => ({ id, name: id, set: 'color', settings: 'test', version: '1' })), { id: 'bad-link', name: 'bad-link', set: 'color', settings: 'test', version: '1' }];
+    const enginesMeta = [
+      ...cases.map(([id]) => ({ id, name: id, set: 'color', settings: 'test', version: '1' })),
+      { id: 'bad-link', name: 'bad-link', set: 'color', settings: 'test', version: '1' },
+      { id: 'bad-perm', name: 'bad-perm', set: 'color', settings: 'test', version: '1' },
+    ];
     const probeFile = join(work, 'probe-engines.json');
     writeFileSync(probeFile, JSON.stringify(enginesMeta));
     for (const [id, svg] of cases) {
       mkdirSync(join(svgDir, 'svg', id), { recursive: true });
       writeFileSync(join(svgDir, 'svg', id, 'hidden-one.svg'), svg);
     }
-    // Create a symlink SVG and a real FIFO at traces.json; neither may hang or escape.
+    // Create a symlink SVG, an unreadable mode-000 SVG, and a real FIFO at traces.json.
     mkdirSync(join(svgDir, 'svg', 'bad-link'), { recursive: true });
     symlinkSync(join(bundleDir, 'references/images/hidden-one.png'), join(svgDir, 'svg', 'bad-link', 'hidden-one.svg'));
+    mkdirSync(join(svgDir, 'svg', 'bad-perm'), { recursive: true });
+    const unreadableSvg = join(svgDir, 'svg', 'bad-perm', 'hidden-one.svg');
+    writeFileSync(unreadableSvg, '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>');
+    chmodSync(unreadableSvg, 0o000);
     execFileSync('mkfifo', [join(svgDir, 'traces.json')]);
 
     const outDir = join(work, 'report');
-    execFileSync(process.execPath, [benchBin, '--score-only', '--aggregate-only', '--set', join(bundleDir, 'inputs'), '--references', join(bundleDir, 'references'), '--svg-dir', svgDir, '--engines-file', probeFile, '--out', outDir], { stdio: 'pipe', timeout: 15_000 });
+    try {
+      execFileSync(process.execPath, [benchBin, '--score-only', '--aggregate-only', '--set', join(bundleDir, 'inputs'), '--references', join(bundleDir, 'references'), '--svg-dir', svgDir, '--engines-file', probeFile, '--out', outDir], { stdio: 'pipe', timeout: 15_000 });
+    } finally {
+      chmodSync(unreadableSvg, 0o600);
+    }
     const md = readFileSync(join(outDir, 'results.md'), 'utf8');
     assert.ok(!md.includes('hidden-one'));
     for (const [id, , reason] of cases) {
       assert.ok(md.includes('| ' + id + ' | ' + reason + ' | 1 |'), 'missing rejection row for ' + id);
     }
     assert.ok(md.includes('| bad-link | invalid artifact | 1 |'));
+    if (process.getuid?.() !== 0) {
+      assert.ok(md.includes('| bad-perm | invalid artifact | 1 |'));
+    }
 
     // Hostile engines.json with secret string in id + invalid set must emit ONLY a fixed error code.
     const badMeta = join(work, 'bad-engines.json');
@@ -242,6 +259,14 @@ test('verifyHiddenBundle catches leaked fields, tampering, path traversal, and r
       () => verifyHiddenBundle(pubBundle, { disjointDirs: [join(repoRoot, 'sets/public')] }),
       /overlaps public image/,
     );
+
+    // Unlisted extra files inside inputs/ must fail verification, and rebuilding clears stale files.
+    const staleFile = join(bundleDir, 'inputs/images/stale-highres.png');
+    writeFileSync(staleFile, origRef);
+    assert.throws(() => verifyHiddenBundle(bundleDir, { hashFile }), /unexpected unlisted file/);
+    buildHiddenBundle(rawDir, bundleDir, { scale: 2, hashFile });
+    assert.equal(existsSync(staleFile), false);
+    verifyHiddenBundle(bundleDir, { hashFile });
 
     // Path traversal id in a source manifest must fail before writing outside outDir.
     const badSrc = join(work, 'bad-src');
@@ -311,6 +336,14 @@ test('pr-score helpers validate submissions, skip removed files, authenticate bo
   assert.equal(checkRunBudget([c1, c2, c3], '4444444', 'hidden-downscaled').allowed, false);
   assert.deepEqual(checkRunBudget([c1, c2, c3], '4444444', 'hidden-downscaled', { allowRescore: true }), { allowed: true, runNumber: 4 });
   assert.deepEqual(checkRunBudget([c1, c2, c3], '4444444', 'other-set'), { allowed: true, runNumber: 1 });
+
+  // Failed reservation comments still carry the canonical leading marker and consume the run budget.
+  const failedReserve = {
+    user: { login: 'github-actions[bot]' },
+    body: formatReservationComment({ headSha: '5555555', set: 'hidden-downscaled', runNumber: 1, failed: true }),
+  };
+  assert.equal(checkRunBudget([failedReserve], '5555555', 'hidden-downscaled').allowed, false);
+  assert.deepEqual(checkRunBudget([failedReserve], '6666666', 'hidden-downscaled'), { allowed: true, runNumber: 2 });
 
   assert.throws(() => formatPrComment({ headSha: 'abcdef1', set: 'hidden-downscaled', runNumber: 1, reportMarkdown: '## Where openvector loses\n| a |' }));
   assert.throws(() => formatPrComment({ headSha: 'abcdef1', set: 'hidden-downscaled', runNumber: 1, reportMarkdown: 'See viewer.html' }));

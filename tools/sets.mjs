@@ -27,7 +27,7 @@
 // pass 4 MB, so a set stays small enough to commit.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve as resolvePath, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -113,13 +113,13 @@ async function draw({ base64, mime, long, background, format, quality }) {
 
 /** Gives an SVG explicit pixel dimensions, so Chromium reports its real aspect ratio. */
 function sizedSvg(svg) {
-  const root = svg.match(/<svg\b[^>]*>/i)[0];
+  const root = svg.match(/<(?:[a-z_][\w.-]*:)?svg\b[^>]*>/i)[0];
   const box = root.match(/\bviewBox\s*=\s*(["'])(.+?)\1/i)?.[2].trim().split(/[\s,]+/).map(Number);
   const num = (name) => parseFloat(root.match(new RegExp('\\s' + name + '\\s*=\\s*["\']([\\d.]+)', 'i'))?.[1]);
   const w = box ? box[2] : num('width'), h = box ? box[3] : num('height');
   if (!(w > 0 && h > 0)) throw new Error('SVG without a viewBox or size');
   const bare = root.replace(/\s(?:width|height)\s*=\s*(["']).*?\1/gi, '');
-  return svg.replace(root, bare.replace(/<svg\b/i, '$& width="' + w + '" height="' + h + '"' + (box ? '' : ' viewBox="0 0 ' + w + ' ' + h + '"')));
+  return svg.replace(root, bare.replace(/<(?:[a-z_][\w.-]*:)?svg\b/i, '$& width="' + w + '" height="' + h + '"' + (box ? '' : ' viewBox="0 0 ' + w + ' ' + h + '"')));
 }
 
 async function collect(sourcesFile, setDir) {
@@ -335,6 +335,9 @@ export function buildHiddenBundle(sourceDir, outDir, { scale = 4, jpegQuality = 
 
   const inputsDir = join(outDir, 'inputs');
   const refsDir = join(outDir, 'references');
+  // Replace existing bundle directories cleanly so stale prior inputs/references can never linger.
+  rmSync(inputsDir, { recursive: true, force: true });
+  rmSync(refsDir, { recursive: true, force: true });
   mkdirSync(join(inputsDir, 'images'), { recursive: true });
   mkdirSync(join(refsDir, 'images'), { recursive: true });
 
@@ -438,6 +441,30 @@ export function verifyHiddenBundle(bundleDir, { hashFile = null, disjointDirs = 
   }
   if (Object.keys(references).length !== inputManifest.length) {
     throw new Error('references.json count (' + Object.keys(references).length + ') does not match inputs (' + inputManifest.length + ')');
+  }
+
+  // Reject any unlisted files inside inputs/ or references/ so stale or extra files cannot leak into the container.
+  const listFiles = (dir) => {
+    const found = [];
+    const walk = (cur) => {
+      for (const name of readdirSync(cur).sort()) {
+        const full = join(cur, name);
+        const st = lstatSync(full);
+        if (st.isSymbolicLink()) throw new Error('unexpected symlink in bundle: ' + basename(full));
+        if (st.isDirectory()) walk(full);
+        else found.push(resolvePath(full));
+      }
+    };
+    walk(dir);
+    return found;
+  };
+  const allowedInputs = new Set([resolvePath(join(inputsDir, 'manifest.json')), ...inputManifest.map((m) => safeChild(inputsDir, m.file))]);
+  for (const f of listFiles(inputsDir)) {
+    if (!allowedInputs.has(f)) throw new Error('unexpected unlisted file in inputs/: ' + basename(f));
+  }
+  const allowedRefs = new Set([resolvePath(join(refsDir, 'references.json')), ...Object.values(references).map((r) => safeChild(refsDir, r.file))]);
+  for (const f of listFiles(refsDir)) {
+    if (!allowedRefs.has(f)) throw new Error('unexpected unlisted file in references/: ' + basename(f));
   }
 
   commitments.sort();

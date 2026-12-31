@@ -85,6 +85,27 @@ export function checkRunBudget(comments, headSha, set, { maxRuns = 3, allowResco
   return { allowed: true, runNumber: prior.length + 1 };
 }
 
+function canonicalMarker(headSha, set, runNumber) {
+  return '<!-- vectorbench-hidden-score sha=' + headSha + ' set=' + set + ' run=' + runNumber + ' -->';
+}
+
+/**
+ * Formats a pre-mount budget reservation comment posted BEFORE /inputs is ever mounted so
+ * failed, timed-out, or cancelled runs still consume their anti-probing slot.
+ */
+export function formatReservationComment({ headSha, set, runNumber, maxRuns = 3, failed = false }) {
+  const status = failed
+    ? 'Run ' + runNumber + ' of ' + maxRuns + ' did not finish scoring (failed, timed out, or cancelled). Budget slot is retained to prevent probing.'
+    : 'Run ' + runNumber + ' of ' + maxRuns + ' in progress. Aggregate results will replace this comment when scoring finishes.';
+  return [
+    canonicalMarker(headSha, set, runNumber),
+    '### Hidden benchmark score (`' + set + '`, commit `' + headSha.slice(0, 7) + '`)',
+    '',
+    status,
+    '',
+  ].join('\n');
+}
+
 /**
  * Formats an aggregate-only PR comment and asserts no per-image leak sections slipped in.
  */
@@ -95,7 +116,7 @@ export function formatPrComment({ headSha, set, runNumber, maxRuns = 3, reportMa
   if (/\bviewer\.html\b|\bresults\.csv\b/i.test(reportMarkdown)) {
     throw new Error('refusing to post PR comment referencing non-aggregate artifacts');
   }
-  const marker = '<!-- vectorbench-hidden-score sha=' + headSha + ' set=' + set + ' run=' + runNumber + ' -->';
+  const marker = canonicalMarker(headSha, set, runNumber);
   const header = [
     marker,
     '### Hidden benchmark score (`' + set + '`, commit `' + headSha.slice(0, 7) + '`)',
@@ -140,6 +161,24 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     });
     console.log(JSON.stringify(res));
     if (!res.allowed) process.exitCode = 1;
+  } else if (command === 'reserve-comment') {
+    const { values } = parseArgs({
+      args,
+      options: {
+        sha: { type: 'string' },
+        set: { type: 'string' },
+        run: { type: 'string' },
+        'max-runs': { type: 'string', default: '3' },
+        failed: { type: 'boolean', default: false },
+      },
+    });
+    process.stdout.write(formatReservationComment({
+      headSha: values.sha,
+      set: values.set,
+      runNumber: Number(values.run),
+      maxRuns: Number(values['max-runs']),
+      failed: values.failed,
+    }));
   } else if (command === 'format-comment') {
     const { values } = parseArgs({
       args,

@@ -101,7 +101,8 @@ function readRegularFile(filePath, maxBytes) {
   try { st = lstatSync(filePath); } catch { return { kind: 'missing', size: null, content: null }; }
   if (!st.isFile()) return { kind: 'non_regular', size: null, content: null };
   if (st.size > maxBytes) return { kind: 'too_large', size: st.size, content: null };
-  return { kind: 'ok', size: st.size, content: readFileSync(filePath, 'utf8') };
+  try { return { kind: 'ok', size: st.size, content: readFileSync(filePath, 'utf8') }; }
+  catch { return { kind: 'unreadable', size: st.size, content: null }; }
 }
 
 function sanitizeEngineMeta(raw) {
@@ -150,8 +151,8 @@ async function main() {
     // regular file (preferring pre-mount --engines-file captured before hidden inputs exist).
     const enginesFile = opts['engines-file'] ? resolve(opts['engines-file']) : join(svgDir, 'engines.json');
     const metaFile = readRegularFile(enginesFile, MAX_METADATA_BYTES);
-    if (metaFile.kind === 'non_regular' || metaFile.kind === 'too_large') {
-      throw new BenchError('invalid_engine_metadata', 'engines.json must be a regular file under 1 MB');
+    if (metaFile.kind === 'non_regular' || metaFile.kind === 'too_large' || metaFile.kind === 'unreadable') {
+      throw new BenchError('invalid_engine_metadata', 'engines.json must be a readable regular file under 1 MB');
     }
     if (metaFile.kind === 'ok') {
       let parsed;
@@ -184,8 +185,8 @@ async function main() {
     const importedRoot = join(here, 'imported');
     for (const id of existsSync(importedRoot) ? readdirSync(importedRoot).sort() : []) {
       if (!ENGINE_ID.test(id) || !existsSync(join(importedRoot, id, setName)) || (filterEngines && !filterEngines.has(id))) continue;
-      if (seenEngineIds.has(id)) throw new BenchError('duplicate_engine_id', 'duplicate imported engine id');
-      seenEngineIds.add(id);
+      // Only conflict with engines actually selected for scoring, not skipped uninstalled adapters.
+      if (engines.some((e) => e.id === id)) throw new BenchError('duplicate_engine_id', 'duplicate imported engine id');
       const meta = readJson(join(importedRoot, id, 'engine.json'));
       engines.push({ id, set: 'color', version: 'imported', ...meta, imported: join(importedRoot, id, setName) });
     }
@@ -447,10 +448,11 @@ async function main() {
 
   /** Rejects SVGs that embed bitmaps, scripts, foreignObjects, or external URLs. */
   function validateSvg(svg) {
-    if (/<(?:\w+:)?image\b/i.test(svg)) return 'embeds a bitmap';
-    if (/<(?:\w+:)?foreignObject\b/i.test(svg)) return 'embeds foreignObject';
-    if (/<(?:\w+:)?script\b|\son[a-z]+\s*=/i.test(svg)) return 'contains script';
-    if (/@import\b|\b(?:xlink:)?href\s*=\s*["']\s*(?:https?:|file:|javascript:|data:|\/\/)|\burl\(\s*["']?\s*(?:https?:|file:|javascript:|data:|\/\/)/i.test(svg)) {
+    if (/<(?:[a-z_][\w.-]*:)?image\b/i.test(svg)) return 'embeds a bitmap';
+    if (/<(?:[a-z_][\w.-]*:)?foreignObject\b/i.test(svg)) return 'embeds foreignObject';
+    if (/<(?:[a-z_][\w.-]*:)?script\b|\son[a-z]+\s*=/i.test(svg)) return 'contains script';
+    // Non-overlapping whitespace groups avoid quadratic backtracking on long whitespace runs after url(.
+    if (/@import\b|\b(?:xlink:)?href\s*=\s*["']\s*(?:https?:|file:|javascript:|data:|\/\/)|\burl\(\s*(?:["']\s*)?(?:https?:|file:|javascript:|data:|\/\/)/i.test(svg)) {
       return 'references external resource';
     }
     return null;
@@ -458,20 +460,20 @@ async function main() {
 
   /**
    * Ensures the SVG has a viewBox and sets its root width/height to the reference pixel size so
-   * Chromium rasterizes vectors natively at full reference resolution. Accepts optional XML
-   * whitespace around '=' so spaced attributes never become duplicate XML attributes.
+   * Chromium rasterizes vectors natively at full reference resolution. Supports namespace-prefixed
+   * <svg:svg> roots and optional XML whitespace around '='.
    */
   function scalable(svg, refWidth, refHeight, fallbackWidth, fallbackHeight) {
-    const match = svg.match(/<svg\b[^>]*>/i);
+    const match = svg.match(/<(?:[a-z_][\w.-]*:)?svg\b[^>]*>/i);
     if (!match) return svg;
     let root = match[0];
     if (!/\bviewBox\s*=/i.test(root)) {
       const w = root.match(/\swidth\s*=\s*["']([\d.]+)(?:px|pt)?["']/i)?.[1] ?? String(fallbackWidth);
       const h = root.match(/\sheight\s*=\s*["']([\d.]+)(?:px|pt)?["']/i)?.[1] ?? String(fallbackHeight);
-      root = root.replace(/<svg\b/i, '$& viewBox="0 0 ' + w + ' ' + h + '"');
+      root = root.replace(/<(?:[a-z_][\w.-]*:)?svg\b/i, '$& viewBox="0 0 ' + w + ' ' + h + '"');
     }
     root = root.replace(/\s(?:width|height)\s*=\s*(["'])[^"']*\1/gi, '');
-    root = root.replace(/<svg\b/i, '$& width="' + refWidth + '" height="' + refHeight + '"');
+    root = root.replace(/<(?:[a-z_][\w.-]*:)?svg\b/i, '$& width="' + refWidth + '" height="' + refHeight + '"');
     return svg.slice(0, match.index) + root + svg.slice(match.index + match[0].length);
   }
 
@@ -548,7 +550,7 @@ async function main() {
       let status = 'ok', rendered = null, drawn = false;
       const rejected = svg !== null ? validateSvg(svg) : null;
       if (artifact.kind === 'missing') status = trace.timedOut ? 'timed out' : trace.error ? 'failed' : 'missing';
-      else if (artifact.kind === 'non_regular') status = 'invalid artifact';
+      else if (artifact.kind === 'non_regular' || artifact.kind === 'unreadable') status = 'invalid artifact';
       else if (artifact.kind === 'too_large') status = 'SVG over ' + MAX_SVG_BYTES / 1e6 + ' MB';
       else if (rejected) status = rejected;
       else if (unrenderable.has(key)) status = unrenderable.get(key);
