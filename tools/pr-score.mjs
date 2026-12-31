@@ -2,7 +2,7 @@
 // Helpers for the hidden PR scoring workflow (.github/workflows/score-hidden.yml):
 // validates submission manifests, selects engines from PR diffs, enforces the per-PR
 // anti-probing run budget, and formats aggregate-only PR comments.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -10,7 +10,10 @@ import { parseArgs } from 'node:util';
 const ENGINE_ID = /^[a-z0-9][a-z0-9_-]{0,40}$/;
 // Strict exact semver package spec: blocks git URLs, tags like "latest", and shell metacharacters.
 const PINNED_NPM = /^(?:@[a-z0-9._-]+\/)?[a-z0-9._-]+@\d+\.\d+\.\d+(?:-[0-9a-z.-]+)?$/i;
-const MARKER_RE = /<!--\s*vectorbench-hidden-score\s+sha=([0-9a-f]{7,40})\s+set=([a-z0-9_-]+)\s+run=(\d+)\s*-->/gi;
+// Canonical marker must be the very first line of an authentic workflow bot comment so quoted
+// or repeated markers inside prose are ignored.
+const LEADING_MARKER_RE = /^<!--\s*vectorbench-hidden-score\s+sha=([0-9a-f]{7,40})\s+set=([a-z0-9_-]+)\s+run=(\d+)\s*-->\s*(?:\r?\n|$)/i;
+export const DEFAULT_BOT_AUTHORS = ['github-actions[bot]'];
 
 /** Validates a submissions/<name>.json manifest strictly. */
 export function validateSubmission(raw) {
@@ -27,6 +30,7 @@ export function validateSubmission(raw) {
 /**
  * Selects which engines (and optional pinned npm packages) to trace for a PR.
  * Explicit maintainer input takes precedence over diff auto-detection.
+ * Files deleted by the PR (absent from candidateDir) are skipped cleanly.
  */
 export function selectEngines({ changedFiles = [], explicitEngines = '', candidateDir = '' } = {}) {
   const engines = new Set();
@@ -41,10 +45,13 @@ export function selectEngines({ changedFiles = [], explicitEngines = '', candida
 
   for (const file of changedFiles) {
     if (/^submissions\/[a-z0-9][a-z0-9_-]*\.json$/i.test(file) && candidateDir) {
-      const sub = validateSubmission(JSON.parse(readFileSync(join(candidateDir, file), 'utf8')));
+      const full = join(candidateDir, file);
+      if (!existsSync(full)) continue;
+      const sub = validateSubmission(JSON.parse(readFileSync(full, 'utf8')));
       if (!explicitEngines.trim()) engines.add(sub.engine);
       if (sub.npm) npmPackages.add(sub.npm);
     } else if (!explicitEngines.trim() && /^engines\/[a-z0-9][a-z0-9_-]*\.mjs$/i.test(file)) {
+      if (candidateDir && !existsSync(join(candidateDir, file))) continue;
       const id = basename(file, '.mjs');
       if (ENGINE_ID.test(id)) engines.add(id);
     }
@@ -54,18 +61,22 @@ export function selectEngines({ changedFiles = [], explicitEngines = '', candida
 }
 
 /**
- * Enforces the anti-probing budget on a pull request by reading prior workflow comment markers.
- * Blocks duplicate scoring of the same commit SHA and caps total hidden runs per PR unless a
- * maintainer explicitly overrides via workflow_dispatch (allowRescore).
+ * Enforces the anti-probing budget on a pull request by reading prior authentic workflow comments.
+ * Only comments authored by an allowed bot identity with a single leading canonical marker count,
+ * preventing untrusted users from exhausting or poisoning a PR's scoring budget.
  */
-export function checkRunBudget(commentBodies, headSha, set, { maxRuns = 3, allowRescore = false } = {}) {
+export function checkRunBudget(comments, headSha, set, { maxRuns = 3, allowRescore = false, allowedAuthors = DEFAULT_BOT_AUTHORS } = {}) {
+  const allowed = new Set(allowedAuthors.map((a) => String(a).toLowerCase()));
   const prior = [];
-  for (const body of commentBodies) {
-    for (const match of String(body ?? '').matchAll(MARKER_RE)) {
-      if (match[2] === set) prior.push({ sha: match[1], run: Number(match[3]) });
-    }
+  for (const comment of comments) {
+    if (!comment || typeof comment !== 'object') continue;
+    const author = String(comment.author ?? comment.user?.login ?? '').toLowerCase();
+    if (!allowed.has(author)) continue;
+    const match = String(comment.body ?? '').match(LEADING_MARKER_RE);
+    if (match && match[2] === set) prior.push({ sha: match[1].toLowerCase(), run: Number(match[3]) });
   }
-  if (!allowRescore && prior.some((p) => p.sha === headSha)) {
+  const normalizedSha = String(headSha).toLowerCase();
+  if (!allowRescore && prior.some((p) => p.sha === normalizedSha)) {
     return { allowed: false, runNumber: prior.length, reason: 'commit ' + headSha.slice(0, 7) + ' was already scored on ' + set };
   }
   if (!allowRescore && prior.length >= maxRuns) {
@@ -116,13 +127,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         set: { type: 'string' },
         'max-runs': { type: 'string', default: '3' },
         'allow-rescore': { type: 'boolean', default: false },
+        'bot-author': { type: 'string', multiple: true, default: DEFAULT_BOT_AUTHORS },
       },
     });
     const raw = JSON.parse(readFileSync(values['comments-json'], 'utf8'));
     // Support both plain arrays and paginated "gh api --paginate --slurp" nested arrays.
     const comments = Array.isArray(raw) ? raw.flat() : [];
-    const bodies = comments.map((c) => (typeof c === 'string' ? c : c.body));
-    const res = checkRunBudget(bodies, values.sha, values.set, { maxRuns: Number(values['max-runs']), allowRescore: values['allow-rescore'] });
+    const res = checkRunBudget(comments, values.sha, values.set, {
+      maxRuns: Number(values['max-runs']),
+      allowRescore: values['allow-rescore'],
+      allowedAuthors: values['bot-author'],
+    });
     console.log(JSON.stringify(res));
     if (!res.allowed) process.exitCode = 1;
   } else if (command === 'format-comment') {

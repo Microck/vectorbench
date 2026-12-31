@@ -3,12 +3,16 @@ name: Score hidden benchmark
 # Runs only when a maintainer adds the "score-hidden" label to a PR or triggers manually.
 # Security model:
 #   1. pull_request_target executes THIS workflow from main (never PR code) behind the
-#      "hidden-benchmark" GitHub Environment approval gate.
+#      "hidden-benchmark" GitHub Environment approval gate, serialized per PR and set.
 #   2. The candidate container is built from the verified PR head SHA before secrets or hidden
-#      images touch the runner, then executed with --network=none --read-only mounting ONLY
-#      the downscaled inputs (never the high-res references).
-#   3. Trusted bench.mjs from main scores the resulting SVGs at high-res in Chromium with strict
-#      CSP and --aggregate-only, then deletes all hidden files and SVGs before commenting.
+#      images touch the runner.
+#   3. Engine metadata (engines.json) is probed in an offline container with NO /inputs mount so
+#      candidate code cannot smuggle hidden inputs through name/version/settings fields.
+#   4. Tracing runs with --network=none --read-only mounting ONLY the downscaled inputs (never
+#      the high-res references), with stdout and stderr discarded.
+#   5. Trusted bench.mjs from main scores the resulting regular SVG files at high-res in Chromium
+#      with strict CSP and --aggregate-only using only the pre-mount engines.json, then deletes
+#      all hidden files and SVGs before commenting.
 on:
   pull_request_target:
     types: [labeled]
@@ -37,6 +41,11 @@ on:
 permissions:
   contents: read
   pull-requests: write
+
+# Serialize check-through-comment per PR and set so concurrent runs cannot bypass the run cap.
+concurrency:
+  group: score-hidden-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name == 'workflow_dispatch' && inputs.set || 'hidden-downscaled' }}
+  cancel-in-progress: false
 
 jobs:
   score:
@@ -114,7 +123,7 @@ jobs:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
           EXPLICIT_ENGINES: ${{ github.event_name == 'workflow_dispatch' && inputs.engines || '' }}
         run: |
-          mapfile -t CHANGED < <(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
+          mapfile -t CHANGED < <(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[] | select(.status != "removed") | .filename')
           ARGS=()
           for f in "${CHANGED[@]}"; do ARGS+=(--changed-file "$f"); done
           SELECTED=$(node trusted/tools/pr-score.mjs select "${ARGS[@]}" --engines "$EXPLICIT_ENGINES" --candidate-dir candidate)
@@ -132,6 +141,28 @@ jobs:
             --build-arg "EXTRA_NPM_PACKAGES=$NPM_PKGS" \
             -t vectorbench-sandbox:candidate \
             candidate
+
+      - name: Probe candidate engine metadata before hidden inputs exist on disk
+        env:
+          ENGINES: ${{ steps.select.outputs.engines }}
+        run: |
+          mkdir -p out/probe
+          ENG_ARGS=()
+          if [ -n "$ENGINES" ]; then ENG_ARGS=(--engines "$ENGINES"); fi
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --network=none \
+            --read-only \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            --pids-limit=256 \
+            --memory=2g \
+            --cpus=2 \
+            --tmpfs /tmp:rw,noexec,nosuid,size=128m \
+            -v "$PWD/trusted:/trusted:ro" \
+            -v "$PWD/out/probe:/out:rw" \
+            vectorbench-sandbox:candidate \
+            --probe-only --out /out "${ENG_ARGS[@]}"
 
       - name: Fetch private hidden bundle
         uses: actions/checkout@v4
@@ -174,7 +205,7 @@ jobs:
             -v "$PWD/hidden/$HIDDEN_SET/inputs:/inputs:ro" \
             -v "$PWD/out/svgs:/out:rw" \
             vectorbench-sandbox:candidate \
-            --set /inputs --set-name "$HIDDEN_SET" --out /out --timeout 120 "${ENG_ARGS[@]}" >/dev/null 2>&1
+            --trace-only --set /inputs --set-name "$HIDDEN_SET" --out /out --timeout 120 "${ENG_ARGS[@]}" >/dev/null 2>&1
 
       - name: Install Chromium for trusted scorer
         working-directory: trusted
@@ -188,6 +219,7 @@ jobs:
           mkdir -p out/report
           ENG_ARGS=()
           if [ -n "$ENGINES" ]; then ENG_ARGS=(--engines "$ENGINES"); fi
+          # Use ONLY pre-mount out/probe/engines.json so post-mount container metadata can never reach PR comments.
           node trusted/bench.mjs \
             --score-only \
             --aggregate-only \
@@ -195,6 +227,7 @@ jobs:
             --set-name "$HIDDEN_SET" \
             --references "hidden/$HIDDEN_SET/references" \
             --svg-dir out/svgs \
+            --engines-file out/probe/engines.json \
             --out out/report \
             --timeout 120 \
             "${ENG_ARGS[@]}"
@@ -217,4 +250,4 @@ jobs:
 
       - name: Scrub hidden inputs, high-res references, and candidate SVGs
         if: always()
-        run: rm -rf hidden out/svgs /tmp/pr-comments.json /tmp/pr-comment.md
+        run: rm -rf hidden out/svgs out/probe /tmp/pr-comments.json /tmp/pr-comment.md

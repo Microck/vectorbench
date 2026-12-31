@@ -84,6 +84,7 @@ test('countAnchors counts paths, polygons, polylines, and basic SVG shapes', () 
   assert.equal(countAnchors("<path d='M0,0h5v5H0zm8 8 2 2 1e1-.5'/>"), 7);
   assert.equal(countAnchors('<polygon points="0,0 1,1 2,0"/><polyline points="0 0 4 4"/>'), 5);
   assert.equal(countAnchors('<rect width="4" height="4"/><circle r="2"/><ellipse rx="2" ry="1"/><line x1="0" y1="0" x2="2" y2="2"/>'), 14);
+  assert.equal(countAnchors('<s:rect width="4" height="4"/><svg:circle r="2"/><ns:line x1="0" y1="0" x2="2" y2="2"/>'), 10);
 });
 
 test('cropToMultiple center-crops to exact integer multiples of scale', () => {

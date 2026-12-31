@@ -246,19 +246,28 @@ Contributors submit a pull request modifying an engine adapter in `engines/<id>.
 pinned package manifest in `submissions/<id>.json` (`{ "engine": "openvector", "npm": "openvector@0.2.0" }`).
 Hidden scoring never runs automatically on untrusted PRs:
 
-- **Approval gates.** A maintainer applies the `score-hidden` label (or triggers `workflow_dispatch`)
-  and approves the `hidden-benchmark` GitHub Environment gate. The workflow pins the exact commit SHA
-  from the label event and aborts if the PR head moved.
-- **Offline container tracing.** `Dockerfile.sandbox` builds from the PR checkout before any secrets
-  or hidden images exist on the runner, then runs with `--network=none --read-only --cap-drop=ALL`
-  mounting only `inputs/` read-only. The high-resolution `references/` folder is never mounted into
-  the container, and container stdout/stderr are discarded.
+- **Approval gates and serialization.** A maintainer applies the `score-hidden` label (or triggers
+  `workflow_dispatch`) and approves the `hidden-benchmark` GitHub Environment gate. Jobs serialize per
+  PR and set (`cancel-in-progress: false`), and the workflow pins the exact commit SHA from the label
+  event and aborts if the PR head moved.
+- **Pre-mount metadata probe and offline tracing.** `Dockerfile.sandbox` builds from the PR checkout
+  before any secrets or hidden images exist on the runner, provisioning `vtracer`, `imagetracer`,
+  pinned `potrace=1.16-2`, pinned `openvector@0.3.1`, and any exact-semver npm CLI declared in
+  `submissions/*.json` (`autotrace` and `rustorizer` have no Linux apt/npm binary package and require
+  a local run or custom image). First, `--probe-only` captures `engines.json` in an offline container
+  with no `/inputs` mount so candidate code cannot smuggle hidden inputs through engine name, version,
+  or settings fields. Next, `--trace-only` runs with `--network=none --read-only --cap-drop=ALL`
+  mounting only `inputs/` read-only (never `references/`), with stdout and stderr discarded.
 - **Trusted aggregate-only scoring.** `bench.mjs` checked out from `main` runs `--score-only --aggregate-only`
-  against `references/`, rasterizing every SVG at full high-resolution reference size in Chromium with
-  strict CSP (`default-src 'none'; style-src 'unsafe-inline'`) and non-loopback requests aborted.
+  using only the pre-mount `engines.json`, reading only regular files (rejecting FIFOs and symlinks),
+  rasterizing every SVG at full high-resolution reference size in Chromium with strict CSP
+  (`default-src 'none'; style-src 'unsafe-inline'`) and non-loopback requests aborted, behind a
+  fixed-code error boundary that never prints untrusted identifiers to public logs.
 - **Anti-probing and cleanup.** Only aggregate Markdown tables are posted to the PR (no CSV, viewer,
-  tiles, image IDs, or per-image loss rows), each PR is capped at 3 hidden runs per set (no duplicate
-  SHA rescoring without maintainer override), and all hidden files and SVGs are deleted before exit.
+  tiles, image IDs, or per-image loss rows). The budget counter authenticates comments from
+  `github-actions[bot]` using a single leading canonical marker, capping each PR at 3 hidden runs per
+  set with no duplicate SHA rescoring without maintainer override, and all hidden files and SVGs are
+  deleted before exit.
 
 Maintainer setup for the workflow:
 

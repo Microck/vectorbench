@@ -113,13 +113,13 @@ async function draw({ base64, mime, long, background, format, quality }) {
 
 /** Gives an SVG explicit pixel dimensions, so Chromium reports its real aspect ratio. */
 function sizedSvg(svg) {
-  const root = svg.match(/<svg\b[^>]*>/)[0];
-  const box = root.match(/viewBox=(["'])(.+?)\1/)?.[2].trim().split(/[\s,]+/).map(Number);
-  const num = (name) => parseFloat(root.match(new RegExp('\\s' + name + '=["\']([\\d.]+)'))?.[1]);
+  const root = svg.match(/<svg\b[^>]*>/i)[0];
+  const box = root.match(/\bviewBox\s*=\s*(["'])(.+?)\1/i)?.[2].trim().split(/[\s,]+/).map(Number);
+  const num = (name) => parseFloat(root.match(new RegExp('\\s' + name + '\\s*=\\s*["\']([\\d.]+)', 'i'))?.[1]);
   const w = box ? box[2] : num('width'), h = box ? box[3] : num('height');
   if (!(w > 0 && h > 0)) throw new Error('SVG without a viewBox or size');
-  const bare = root.replace(/\s(width|height)=(["']).*?\2/g, '');
-  return svg.replace(root, bare.replace('<svg', '<svg width="' + w + '" height="' + h + '"' + (box ? '' : ' viewBox="0 0 ' + w + ' ' + h + '"')));
+  const bare = root.replace(/\s(?:width|height)\s*=\s*(["']).*?\1/gi, '');
+  return svg.replace(root, bare.replace(/<svg\b/i, '$& width="' + w + '" height="' + h + '"' + (box ? '' : ' viewBox="0 0 ' + w + ' ' + h + '"')));
 }
 
 async function collect(sourcesFile, setDir) {
@@ -277,7 +277,8 @@ export function encodeJpeg(rgba, width, height, quality = 75) {
   return Buffer.from(jpeg.encode({ data: flat, width, height }, quality).data);
 }
 
-const LEAKED_REF_KEYS = ['reference', 'refWidth', 'refHeight', 'refSha256', 'refFlatten', 'derivedFrom'];
+const LEAKED_REF_KEYS = ['reference', 'refWidth', 'refHeight', 'refSha256', 'refFlatten', 'derivedFrom', 'sourceSha256'];
+const SAFE_IMAGE_ID = /^[a-z0-9][a-z0-9_-]{0,120}$/i;
 
 function safeChild(root, rel) {
   const base = resolvePath(root);
@@ -338,14 +339,19 @@ export function buildHiddenBundle(sourceDir, outDir, { scale = 4, jpegQuality = 
   mkdirSync(join(refsDir, 'images'), { recursive: true });
 
   const inputManifest = [];
-  const references = {};
+  const references = Object.create(null);
   const commitments = [];
   const seen = new Set();
 
   for (const src of sources) {
+    if (!SAFE_IMAGE_ID.test(String(src.id ?? ''))) throw new Error('invalid image id: ' + src.id);
     if (seen.has(src.id)) throw new Error('duplicate image id: ' + src.id);
     seen.add(src.id);
-    const decoded = decodeImage(readFileSync(src.file), src.file);
+    const sourceBytes = readFileSync(src.file);
+    // Keep the raw source file hash in private reference metadata so --disjoint still catches
+    // public sources even after re-encoding (e.g. a public JPEG saved as a PNG reference).
+    const sourceSha256 = sha256(sourceBytes);
+    const decoded = decodeImage(sourceBytes, src.file);
     // Exact integer multiple dimensions guarantee zero aspect distortion when scoring SVGs at high-res
     const refImg = cropToMultiple(decoded.rgba, decoded.width, decoded.height, scale);
     const lowImg = downscaleRgba(refImg.rgba, refImg.width, refImg.height, scale);
@@ -353,13 +359,13 @@ export function buildHiddenBundle(sourceDir, outDir, { scale = 4, jpegQuality = 
     const refRel = 'images/' + src.id + '.png';
     const refBytes = encodePng(refImg.rgba, refImg.width, refImg.height);
     const refHash = sha256(refBytes);
-    writeFileSync(join(refsDir, refRel), refBytes);
+    writeFileSync(safeChild(refsDir, refRel), refBytes);
 
     const asJpeg = jpegQuality !== null;
     const inputRel = 'images/' + src.id + (asJpeg ? '.jpg' : '.png');
     const inputBytes = asJpeg ? encodeJpeg(lowImg.rgba, lowImg.width, lowImg.height, jpegQuality) : encodePng(lowImg.rgba, lowImg.width, lowImg.height);
     const inputHash = sha256(inputBytes);
-    writeFileSync(join(inputsDir, inputRel), inputBytes);
+    writeFileSync(safeChild(inputsDir, inputRel), inputBytes);
 
     inputManifest.push({
       id: src.id,
@@ -377,6 +383,7 @@ export function buildHiddenBundle(sourceDir, outDir, { scale = 4, jpegQuality = 
       height: refImg.height,
       bytes: refBytes.length,
       sha256: refHash,
+      sourceSha256,
       flatten: asJpeg,
       scale,
     };
@@ -418,7 +425,7 @@ export function verifyHiddenBundle(bundleDir, { hashFile = null, disjointDirs = 
     commitments.push('input ' + actual);
     bundleHashes.add(actual);
 
-    const ref = references[m.id];
+    const ref = Object.hasOwn(references, m.id) ? references[m.id] : null;
     if (!ref) throw new Error('missing reference for input ' + m.id);
     const refActual = sha256(readFileSync(safeChild(refsDir, ref.file)));
     if (refActual !== ref.sha256) throw new Error('reference ' + ref.file + ' does not match its hash');
@@ -427,6 +434,7 @@ export function verifyHiddenBundle(bundleDir, { hashFile = null, disjointDirs = 
     }
     commitments.push('ref ' + refActual);
     bundleHashes.add(refActual);
+    if (ref.sourceSha256) bundleHashes.add(ref.sourceSha256);
   }
   if (Object.keys(references).length !== inputManifest.length) {
     throw new Error('references.json count (' + Object.keys(references).length + ') does not match inputs (' + inputManifest.length + ')');
