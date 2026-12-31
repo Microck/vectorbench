@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { showsTiles, sizeBucket, writeReport } from '../lib/report.mjs';
@@ -13,14 +13,19 @@ const row = (engine, de00, image = 'lineart-a') => ({ image, category: 'lineart'
  * results.csv. One 8 px image unless "images" lists others as [id, width, height, download];
  * "rows" replaces the default of one clean row per engine and image.
  */
-function report(engines, set = 'public', { images = [['lineart-a', 8, 8]], rows } = {}) {
+function report(engines, set = 'public', { images = [['lineart-a', 8, 8]], rows, aggregateOnly = false, refDigest = undefined } = {}) {
   const outDir = mkdtempSync(join(tmpdir(), 'ov-report-'));
   try {
-    writeReport({ outDir, tile: 180, columns: Object.fromEntries(images.map(([id]) => [id, ['Source', ...engines.map((e) => e.id)]])),
+    writeReport({ outDir, tile: 180, aggregateOnly, columns: Object.fromEntries(images.map(([id]) => [id, ['Source', ...engines.map((e) => e.id)]])),
       rows: rows ?? images.flatMap(([id]) => engines.map((e, i) => row(e.id, i + 1, id))),
-      manifest: images.map(([id, width, height, download = 'https://example.org/a.png']) => ({ id, category: 'lineart', width, height, title: 'A', author: 'B', license: 'CC0 1.0', source: 'https://example.org/a', download })),
-      run: { date: '2026-01-01T00:00:00.000Z', commit: null, set, images: images.length, setImages: images.length, setDigest: 'x', only: null, baseline: 'openvector', timeoutSeconds: 300, node: 'v24', playwright: '1', chromium: '1', platform: 'linux', cpu: '2 x test', memoryGB: 8, engines, skipped: [] } });
-    return { md: readFileSync(join(outDir, 'results.md'), 'utf8'), csv: readFileSync(join(outDir, 'results.csv'), 'utf8') };
+      manifest: images.map(([id, width, height, download = 'https://example.org/a.png']) => ({ id, category: 'lineart', width, height, title: 'A', author: 'B', license: 'CC0 1.0', source: 'https://example.org/a', ...(download === null ? {} : { download }) })),
+      run: { date: '2026-01-01T00:00:00.000Z', commit: null, set, images: images.length, setImages: images.length, setDigest: 'x', ...(refDigest ? { refDigest } : {}), only: null, baseline: 'openvector', timeoutSeconds: 300, node: 'v24', playwright: '1', chromium: '1', platform: 'linux', cpu: '2 x test', memoryGB: 8, engines, skipped: [] } });
+    return {
+      md: readFileSync(join(outDir, 'results.md'), 'utf8'),
+      csv: existsSync(join(outDir, 'results.csv')) ? readFileSync(join(outDir, 'results.csv'), 'utf8') : null,
+      hasViewer: existsSync(join(outDir, 'viewer.html')),
+      hasRunJson: existsSync(join(outDir, 'run.json')),
+    };
   } finally { rmSync(outDir, { recursive: true, force: true }); }
 }
 
@@ -69,9 +74,9 @@ test('every size bucket gets the full table, and SVG renders are reported apart 
   assert.ok(section(md, '### Up to 256 px').includes('All of them are raster originals.'));
   assert.match(section(md, '#### 1,024 px or more, drawn from SVG originals'), first(2));
   assert.match(section(md, '#### 1,024 px or more, raster originals'), first(1));
-  assert.ok(csv.split('\n')[0].endsWith(',trace_seconds,width,height,size_bucket,source_kind'));
-  assert.ok(csv.includes('\npublic,logo,lineart,openvector,ok,') && /\npublic,logo,[^\n]*,4096,2048,>=1024,svg\n/.test(csv));
-  assert.match(csv, /\npublic,scan,[^\n]*,300,1023,257-1023,raster\n/);
+  assert.ok(csv.split('\n')[0].endsWith(',trace_seconds,width,height,size_bucket,source_kind,ref_width,ref_height,scale'));
+  assert.ok(csv.includes('\npublic,logo,lineart,openvector,ok,') && /\npublic,logo,[^\n]*,4096,2048,>=1024,svg,4096,2048,1\n/.test(csv));
+  assert.match(csv, /\npublic,scan,[^\n]*,300,1023,257-1023,raster,300,1023,1\n/);
 });
 
 test('trace time is given in seconds per size bucket, with p50, p90 and max next to the ratio', () => {
@@ -94,4 +99,31 @@ test('a timed-out trace is a failure: scored, counted, listed, and timed at the 
   // The crash stopped early for its own reasons, so it has no place among the times
   assert.deepEqual(section(md, '## Trace time').split('\n').slice(4, 7), ['| Up to 256 px | openvector | 1 | 0 | 0.100 | 0.100 | 0.100 | 1.0× |', '| Up to 256 px | vtracer | 1 | 1 | 300.000 | 300.000 | 300.000 | 3,000.0× |', '']);
   assert.ok(csv.includes(',vtracer,timed out,40,'));
+});
+
+test('aggregateOnly omits per-image tables, CSV, viewer, and hidden image ids', () => {
+  const engines = [engine('openvector', 'color'), engine('vtracer', 'color')];
+  const rows = [
+    { ...row('openvector', 2, 'secret-logo-01'), refWidth: 256, refHeight: 256, scale: 4 },
+    { ...row('vtracer', 1, 'secret-logo-01'), refWidth: 256, refHeight: 256, scale: 4 },
+    { ...row('openvector', 40, 'secret-logo-02'), status: 'timed out', anchors: 0, bytes: 0, seconds: 300, refWidth: 256, refHeight: 256, scale: 4 },
+    { ...row('vtracer', 1, 'secret-logo-02'), refWidth: 256, refHeight: 256, scale: 4 },
+  ];
+  const res = report(engines, 'hidden-downscaled', {
+    images: [['secret-logo-01', 64, 64, null], ['secret-logo-02', 64, 64, null]],
+    rows,
+    aggregateOnly: true,
+    refDigest: 'abc123',
+  });
+  assert.equal(res.csv, null);
+  assert.equal(res.hasViewer, false);
+  assert.equal(res.hasRunJson, true);
+  assert.ok(res.md.includes('References digest: `abc123`'));
+  assert.ok(res.md.includes('high-res reference'));
+  assert.ok(!res.md.includes('secret-logo-01'));
+  assert.ok(!res.md.includes('secret-logo-02'));
+  assert.ok(!res.md.includes('## Where openvector loses'));
+  assert.ok(!res.md.includes('viewer.html'));
+  assert.ok(!res.md.includes('../../README.md'));
+  assert.match(section(res.md, '## Failures'), /\| openvector \| timed out \| 1 \|/);
 });

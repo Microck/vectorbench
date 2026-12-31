@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bootstrapMean, compare, countAnchors, deltaE00, edgeF1, mean, median, percentile, prepare, random, srgbToLab, ssim, worstSquare } from '../lib/metrics.mjs';
+import { bootstrapMean, compare, countAnchors, cropToMultiple, deltaE00, downscaleRgba, edgeF1, mean, median, percentile, prepare, random, srgbToLab, ssim, worstSquare } from '../lib/metrics.mjs';
 
 // Sharma, Wu and Dalal (2005), "The CIEDE2000 Color-Difference Formula", Table 1: L1 a1 b1 L2 a2 b2 dE00
 const SHARMA = [
@@ -77,13 +77,40 @@ test('compare counts opaque source pixels the SVG leaves see-through as leak', (
   assert.equal(compare(half, out).leakPct, 25);
 });
 
-test('countAnchors counts the points of paths, polygons and polylines', () => {
+test('countAnchors counts paths, polygons, polylines, and basic SVG shapes', () => {
   assert.equal(countAnchors('<path d="M0 0L10 0L10 10Z"/>'), 3);
   assert.equal(countAnchors('<path d="M0 0C1 1 2 2 3 3 4 4 5 5 6 6z"/>'), 3);
   // four anchors in the first subpath, then a moveto with two implicit linetos
   assert.equal(countAnchors("<path d='M0,0h5v5H0zm8 8 2 2 1e1-.5'/>"), 7);
   assert.equal(countAnchors('<polygon points="0,0 1,1 2,0"/><polyline points="0 0 4 4"/>'), 5);
-  assert.equal(countAnchors('<rect width="4" height="4"/>'), 0);
+  assert.equal(countAnchors('<rect width="4" height="4"/><circle r="2"/><ellipse rx="2" ry="1"/><line x1="0" y1="0" x2="2" y2="2"/>'), 14);
+  assert.equal(countAnchors('<s:rect width="4" height="4"/><svg:circle r="2"/><ns:line x1="0" y1="0" x2="2" y2="2"/>'), 10);
+});
+
+test('cropToMultiple center-crops to exact integer multiples of scale', () => {
+  const rgba = new Uint8Array(7 * 5 * 4);
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 7; x++) rgba.set([x, y, 0, 255], (y * 7 + x) * 4);
+  const cropped = cropToMultiple(rgba, 7, 5, 4);
+  assert.equal(cropped.width, 4);
+  assert.equal(cropped.height, 4);
+  // Center crop of 7 -> 4 starts at x=1; 5 -> 4 starts at y=0
+  assert.deepEqual([...cropped.rgba.subarray(0, 4)], [1, 0, 0, 255]);
+  const same = cropToMultiple(cropped.rgba, 4, 4, 4);
+  assert.equal(same.rgba, cropped.rgba);
+  assert.throws(() => cropToMultiple(new Uint8Array(3 * 3 * 4), 3, 3, 4));
+});
+
+test('downscaleRgba box-averages in premultiplied alpha without dark fringes', () => {
+  // 2x2 block: two opaque red pixels and two fully transparent black pixels -> pure red at 50% alpha
+  const rgba = new Uint8Array([
+    255, 0, 0, 255,   255, 0, 0, 255,
+    0, 0, 0, 0,       0, 0, 0, 0,
+  ]);
+  const down = downscaleRgba(rgba, 2, 2, 2);
+  assert.equal(down.width, 1);
+  assert.equal(down.height, 1);
+  assert.deepEqual([...down.rgba], [255, 0, 0, 128]);
+  assert.throws(() => downscaleRgba(new Uint8Array(3 * 2 * 4), 3, 2, 2));
 });
 
 test('bootstrapMean is repeatable, brackets the mean and collapses for constant data', () => {
