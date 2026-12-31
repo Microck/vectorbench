@@ -8,8 +8,7 @@ from the projects below, and their licenses require the following notices.
 
 Graphics copyright Twitter, Inc and other contributors, from
 [jdecked/twemoji v15.1.0](https://github.com/jdecked/twemoji/tree/v15.1.0), licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The images here are rasterized to PNG
-and some are recompressed as JPEG; `manifest.json` records the processing of each.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The images here are rasterized to PNG; `manifest.json` records the processing of each.
 
 ## Devicon (MIT)
 

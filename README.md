@@ -4,9 +4,11 @@ A benchmark for image-to-SVG vectorizers that anyone can rerun. It traces a set 
 licensed images with each engine at its default settings, draws every SVG in a pinned headless
 Chromium, and scores it against the source.
 
-Latest public-set results: [results/public/results.md](results/public/results.md), with every
-row in [results.csv](results/public/results.csv) and side-by-side crops in
-[viewer.html](results/public/viewer.html) (open it from a checkout).
+Latest frozen public-set results: [results/public/results.md](results/public/results.md), with
+every row in [results.csv](results/public/results.csv) and side-by-side crops in
+[viewer.html](results/public/viewer.html) (open it from a checkout). Those December 2026 runs were
+measured on the legacy 101-image public set (commit `64e8858`) before public `lowq` and `small`
+images were retired in favor of the [hidden downscaled benchmark](#hidden-downscaled-benchmark-and-pr-scoring).
 
 Images of 1,024 to 4,096 px are a second tier with its own sets and results:
 [results/public-large/results.md](results/public-large/results.md). See
@@ -101,9 +103,11 @@ linked above are committed; the earlier public-set cache, about 375 MB, is not i
 node bench.mjs --only 'photo-'                 # images whose id matches
 node bench.mjs --engines openvector,vtracer    # some engines
 node bench.mjs --set sets/public-large         # the large tier, into results/public-large/
-node bench.mjs --set /path/to/set --out /path/to/results   # another set, such as the hidden one
+node bench.mjs --set /path/to/inputs --references /path/to/references --aggregate-only --out /path/to/results
+node bench.mjs --trace-only --set /path/to/inputs --out /path/to/svgs
+node bench.mjs --score-only --aggregate-only --set /path/to/inputs --references /path/to/references --svg-dir /path/to/svgs --out /path/to/results
 node bench.mjs --timeout 120                   # seconds one engine may spend on one image (300)
-npm test                                       # the metric math, the report tables and the time limit
+npm test                                       # metric math, downscaling, hidden scoring, reports, and timeouts
 ```
 
 Versions are pinned: Playwright and the Chromium build it downloads, VTracer and ImageTracer.js
@@ -114,26 +118,28 @@ digits, because its rasterizer does the anti-aliasing.
 
 ## Images
 
-145 images in eight categories. Each has its source URL, author, license, processing steps and
-SHA-256 in a `manifest.json`.
+The public standard set holds 78 clean high-quality images in six categories. Public `lowq` copies
+(whose clean parents were visible beside them) and self-scored `small` icons (16 to 48 px, where
+tracing jagged pixel blocks scored artificially well at 1x) were retired from `sets/public/`. Low-quality
+evaluation now runs as downscaled inputs scored against hidden high-resolution references (see
+[Hidden downscaled benchmark and PR scoring](#hidden-downscaled-benchmark-and-pr-scoring)). Each
+public image records its source URL, author, license, processing steps and SHA-256 in `manifest.json`.
 
-| Category | Public | Hidden | What is in it |
+| Category | Public | Legacy hidden | What is in it |
 |---|---:|---:|---|
 | Flat logos and marks | 14 | 6 | Simple Icons, Devicon, national flags |
 | Line art and engravings | 15 | 6 | Engravings, woodcuts and etchings from the Art Institute of Chicago, patent drawings, Lucide and Fluent line icons |
 | Flat illustration | 12 | 5 | Twemoji, Fluent Emoji flat, Openclipart cartoons |
 | Gradients and shaded icons | 13 | 6 | Fluent Emoji color, Tango icons, shaded Openclipart art |
 | Photos | 13 | 6 | CC0 photographs from Wikimedia Commons |
-| Low-quality JPEGs | 11 | 5 | JPEG copies of other set members at quality 10 to 40 |
-| Small icons (48 px or less) | 12 | 5 | The sources above at 16 to 48 px |
 | Transparent-background art | 11 | 5 | Fluent Emoji 3D, molecule renders, emoji on a clear background |
-| **Total** | **101** | **44** | |
+| **Total** | **78** | **34** | Plus 10 legacy hidden `lowq`/`small` entries in `sets/hidden.sha256` |
 
 Licenses are CC0, public domain, CC BY 4.0, MIT and ISC only. Share-alike, non-commercial and
 no-derivatives sources are left out, because the sets hold resized and recompressed copies.
 Logos and flags are free artwork but stay trademarks or insignia of their owners. The public
-set is 5.5 MB. Photographs and scans are scaled down to 512 px on the long side, and SVG sources
-are drawn at 16 to 384 px; the manifest says which.
+set is 5.4 MB. Photographs and scans are scaled down to 512 px on the long side, and SVG sources
+are drawn at 200 to 384 px; the manifest says which.
 
 No image is shared with Vectorizely's benchmark or with the sets OpenVector was tuned on
 before: the SHA-256 of every file was checked against those folders when the set was built.
@@ -206,24 +212,79 @@ it is the committed set.
 The large tier's hidden set works the same way, with
 [`sets/hidden-large.sha256`](sets/hidden-large.sha256) as its list.
 
+### Hidden downscaled benchmark and PR scoring
+
+Scoring a tiny raster against itself at 1x rewards copying pixel staircases: a trivial one-`<rect>`-per-pixel
+trace scores 0.0000 ΔE00 and 1.0000 SSIM and Edge F1. Upscaling a tiny raster before scoring blurs the
+reference instead.
+
+Vectorbench solves this in the opposite direction:
+
+1. Start from crisp high-resolution originals kept strictly outside the public repository (prefer
+   piecewise-smooth artwork such as logos, icons, illustrations, clean line icons, and posters at 2x
+   to 4x scale; avoid heavy downscaling on high-frequency photographs or dense woodcuts where texture
+   is lost past recovery).
+2. Build a split hidden bundle with exact integer-factor premultiplied-alpha box downscaling (zero
+   half-pixel phase shift, zero ringing halos, exact `refW = inputW * scale` aspect alignment):
+
+```bash
+node tools/sets.mjs build-hidden /path/to/private-highres /path/to/hidden-repo/hidden-downscaled \
+  --scale 4 --hash-file sets/hidden-downscaled.sha256
+# Optional JPEG compression on top of downscaling: add --jpeg-quality 60
+node tools/sets.mjs verify-hidden /path/to/hidden-repo/hidden-downscaled \
+  sets/hidden-downscaled.sha256 --disjoint sets/public,sets/public-large
+```
+
+This writes two isolated folders:
+
+- `inputs/`: only the downscaled inputs and a stripped `manifest.json` with zero reference paths or hashes.
+- `references/`: only the crisp high-resolution PNG originals and `references.json`.
+
+#### Automated PR scoring (`.github/workflows/score-hidden.yml`)
+
+Contributors submit a pull request modifying an engine adapter in `engines/<id>.mjs` or adding a
+pinned package manifest in `submissions/<id>.json` (`{ "engine": "openvector", "npm": "openvector@0.2.0" }`).
+Hidden scoring never runs automatically on untrusted PRs:
+
+- **Approval gates.** A maintainer applies the `score-hidden` label (or triggers `workflow_dispatch`)
+  and approves the `hidden-benchmark` GitHub Environment gate. The workflow pins the exact commit SHA
+  from the label event and aborts if the PR head moved.
+- **Offline container tracing.** `Dockerfile.sandbox` builds from the PR checkout before any secrets
+  or hidden images exist on the runner, then runs with `--network=none --read-only --cap-drop=ALL`
+  mounting only `inputs/` read-only. The high-resolution `references/` folder is never mounted into
+  the container, and container stdout/stderr are discarded.
+- **Trusted aggregate-only scoring.** `bench.mjs` checked out from `main` runs `--score-only --aggregate-only`
+  against `references/`, rasterizing every SVG at full high-resolution reference size in Chromium with
+  strict CSP (`default-src 'none'; style-src 'unsafe-inline'`) and non-loopback requests aborted.
+- **Anti-probing and cleanup.** Only aggregate Markdown tables are posted to the PR (no CSV, viewer,
+  tiles, image IDs, or per-image loss rows), each PR is capped at 3 hidden runs per set (no duplicate
+  SHA rescoring without maintainer override), and all hidden files and SVGs are deleted before exit.
+
+Maintainer setup for the workflow:
+
+1. Create a private repository holding the generated `hidden-downscaled/` bundle (`inputs/` + `references/`).
+2. Commit the generated `sets/hidden-downscaled.sha256` hash file to `main`.
+3. Create a GitHub Environment named `hidden-benchmark` with required reviewers, and add repository/environment
+   secrets `HIDDEN_SET_REPO` (`owner/private-repo`) and `HIDDEN_SET_TOKEN` (read-only token for that private repo).
+
 ## Method
 
 1. **Same pixels in.** Each engine gets the image file, or its decoded RGBA pixels for the
    engines that run in-process. AutoTrace and Potrace cannot read transparency, so they get the
    image flattened onto white.
-2. **One renderer.** Every SVG is drawn by the same pinned headless Chromium at the source's own
-   pixel size. Nothing is resampled: scaling a 48 px icon up to a fixed size before comparing
-   blurs the reference, and an engine then scores better by copying the blur.
-3. **Two backgrounds.** Each metric is computed with source and SVG flattened onto white and
+2. **One renderer, reference resolution.** Every SVG is drawn by the same pinned headless Chromium
+   at its reference pixel size: the source's own size on clean high-quality sets, or the crisp
+   high-res original's size on downscaled sets. References are never upscaled from low-res bitmaps.
+3. **Two backgrounds.** Each metric is computed with reference and SVG flattened onto white and
    again onto black. The headline number is the mean of the two. A white rectangle behind
    transparent art costs nothing on white and a lot on black, so it shows up.
-4. **Clean references for degraded inputs.** A low-quality JPEG in the set is a recompressed
-   copy of another member. Its trace is scored against that clean member, not against the JPEG.
-   An engine that reproduces compression blocks and ringing loses points; one that recovers
-   the flat shapes gains them.
-5. **Failures count.** If an engine crashes, times out, embeds a bitmap, or writes an SVG that
-   Chromium cannot parse, cannot draw within 120 s, or that is over 100 MB, the image is scored
-   as an empty SVG.
+4. **Clean high-res references for degraded inputs.** Downscaled and recompressed inputs are scored
+   against their clean full-resolution originals, not against their own pixels or compression blocks.
+   An engine that reproduces pixel staircases or JPEG ringing loses points; one that recovers clean
+   curves and flat shapes gains them.
+5. **Failures count.** If an engine crashes, times out, embeds a bitmap, script, `foreignObject`,
+   or external URL, or writes an SVG that Chromium cannot parse, cannot draw within 120 s, or that
+   is over 100 MB, the image is scored as an empty SVG.
    Dropping the row would reward failing on hard inputs.
 6. **A time limit that holds.** Each trace runs in a worker process. One still running after
    300 s (`--timeout` changes it) is killed, with any command it started, and recorded as
@@ -272,7 +333,7 @@ All of the math is in [`lib/metrics.mjs`](lib/metrics.mjs) and tested in
 | SSIM | Structural similarity of the luma planes, 8 x 8 windows. | Mean color error cannot tell a clean shape from a smeared one with the same average. SSIM compares local structure. |
 | Edge F1 | Edge pixels (Sobel gradient of L* of at least 5 per pixel) of source and SVG, matched within one pixel; the harmonic mean of precision and recall. | It asks whether edges are where the source has them. Bands, halos and extra contours cost precision; lost detail costs recall. |
 | Leak | Share of fully opaque source pixels the SVG leaves less than 98% opaque. | These are the white dots and seams between shapes. Same definition as Vectorizely's scorer. |
-| Anchors | Path and polygon points in the SVG. | The points a person would edit. Shape counts mislead, because engines pack outlines into paths differently. |
+| Anchors | Path, polygon, polyline, and basic shape points in the SVG (`rect`, `circle`, `ellipse`: 4; `line`: 2). | The points a person would edit. Counting basic shapes too stops primitive-heavy or pixel-rect SVGs from getting free zero-anchor geometry. |
 | Bytes | The SVG as written, not minified or compressed. | File size as delivered. |
 
 The results also give:

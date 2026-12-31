@@ -1,0 +1,23 @@
+# Offline tracing sandbox for PR hidden-benchmark scoring.
+# Built from the PR checkout before any secrets or hidden images exist on the runner.
+# At runtime, mount /trusted (:ro from main), /inputs (:ro hidden low-res inputs only),
+# and /out (:rw) with --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges.
+FROM node:24-slim
+
+ARG EXTRA_NPM_PACKAGES=""
+ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+
+WORKDIR /candidate
+
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+
+# Optional validated exact-semver CLI engine packages declared in submissions/*.json.
+RUN if [ -n "$EXTRA_NPM_PACKAGES" ]; then npm install -g --ignore-scripts $EXTRA_NPM_PACKAGES; fi
+
+COPY engines ./engines
+
+# Drop root before any hidden inputs are mounted at runtime.
+USER node
+
+ENTRYPOINT ["node", "/trusted/bench.mjs", "--trace-only", "--quiet", "--engines-dir", "/candidate/engines"]

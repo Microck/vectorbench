@@ -1,0 +1,220 @@
+name: Score hidden benchmark
+
+# Runs only when a maintainer adds the "score-hidden" label to a PR or triggers manually.
+# Security model:
+#   1. pull_request_target executes THIS workflow from main (never PR code) behind the
+#      "hidden-benchmark" GitHub Environment approval gate.
+#   2. The candidate container is built from the verified PR head SHA before secrets or hidden
+#      images touch the runner, then executed with --network=none --read-only mounting ONLY
+#      the downscaled inputs (never the high-res references).
+#   3. Trusted bench.mjs from main scores the resulting SVGs at high-res in Chromium with strict
+#      CSP and --aggregate-only, then deletes all hidden files and SVGs before commenting.
+on:
+  pull_request_target:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number to score
+        required: true
+        type: number
+      set:
+        description: Hidden bundle name inside HIDDEN_SET_REPO (matching sets/<name>.sha256)
+        required: false
+        default: hidden-downscaled
+        type: string
+      engines:
+        description: Comma-separated engine ids (leave blank to auto-select from PR diff)
+        required: false
+        default: ''
+        type: string
+      allow_rescore:
+        description: Override the per-PR anti-probing budget or duplicate SHA guard
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  score:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'score-hidden'
+    runs-on: ubuntu-latest
+    environment: hidden-benchmark
+    timeout-minutes: 60
+    steps:
+      - name: Checkout trusted main harness
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: trusted
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: trusted/package-lock.json
+
+      - name: Install trusted harness dependencies
+        working-directory: trusted
+        run: npm ci
+
+      - name: Resolve PR metadata and check anti-probing budget
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.pr_number || github.event.pull_request.number }}
+          EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HIDDEN_SET: ${{ github.event_name == 'workflow_dispatch' && inputs.set || 'hidden-downscaled' }}
+          ALLOW_RESCORE: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_rescore || 'false' }}
+        run: |
+          if [[ ! "$HIDDEN_SET" =~ ^[a-z0-9][a-z0-9_-]*$ ]]; then
+            echo "Invalid set name: $HIDDEN_SET" >&2
+            exit 1
+          fi
+          # Pin to the exact SHA reviewed when the label was added (blocks push-after-label races).
+          HEAD_SHA="$EVENT_HEAD_SHA"
+          if [ -z "$HEAD_SHA" ]; then
+            HEAD_SHA=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .head.sha)
+          fi
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" > /tmp/pr-comments.json
+          RESCORE_ARGS=()
+          if [ "$ALLOW_RESCORE" = "true" ]; then RESCORE_ARGS=(--allow-rescore); fi
+          BUDGET=$(node trusted/tools/pr-score.mjs budget --comments-json /tmp/pr-comments.json --sha "$HEAD_SHA" --set "$HIDDEN_SET" --max-runs 3 "${RESCORE_ARGS[@]}")
+          RUN_NUMBER=$(node -e 'console.log(JSON.parse(process.argv[1]).runNumber)' "$BUDGET")
+          echo "number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          echo "set=$HIDDEN_SET" >> "$GITHUB_OUTPUT"
+          echo "run_number=$RUN_NUMBER" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout candidate PR and pin exact head SHA
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ steps.pr.outputs.number }}/head
+          path: candidate
+          persist-credentials: false
+
+      - name: Verify checked-out PR commit matches resolved head SHA
+        env:
+          EXPECTED_SHA: ${{ steps.pr.outputs.head_sha }}
+        run: |
+          ACTUAL_SHA=$(git -C candidate rev-parse HEAD)
+          if [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
+            echo "PR head moved during checkout ($ACTUAL_SHA != $EXPECTED_SHA); aborting." >&2
+            exit 1
+          fi
+
+      - name: Select candidate engines from PR diff
+        id: select
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          EXPLICIT_ENGINES: ${{ github.event_name == 'workflow_dispatch' && inputs.engines || '' }}
+        run: |
+          mapfile -t CHANGED < <(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
+          ARGS=()
+          for f in "${CHANGED[@]}"; do ARGS+=(--changed-file "$f"); done
+          SELECTED=$(node trusted/tools/pr-score.mjs select "${ARGS[@]}" --engines "$EXPLICIT_ENGINES" --candidate-dir candidate)
+          ENGINES=$(node -e 'console.log(JSON.parse(process.argv[1]).engines.join(","))' "$SELECTED")
+          NPM_PKGS=$(node -e 'console.log(JSON.parse(process.argv[1]).npmPackages.join(" "))' "$SELECTED")
+          echo "engines=$ENGINES" >> "$GITHUB_OUTPUT"
+          echo "npm_packages=$NPM_PKGS" >> "$GITHUB_OUTPUT"
+
+      - name: Build offline tracing sandbox (no secrets, no hidden files)
+        env:
+          NPM_PKGS: ${{ steps.select.outputs.npm_packages }}
+        run: |
+          docker build \
+            -f trusted/Dockerfile.sandbox \
+            --build-arg "EXTRA_NPM_PACKAGES=$NPM_PKGS" \
+            -t vectorbench-sandbox:candidate \
+            candidate
+
+      - name: Fetch private hidden bundle
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.HIDDEN_SET_REPO }}
+          token: ${{ secrets.HIDDEN_SET_TOKEN }}
+          path: hidden
+          persist-credentials: false
+
+      - name: Verify hidden bundle integrity and disjointness
+        env:
+          HIDDEN_SET: ${{ steps.pr.outputs.set }}
+        run: |
+          node trusted/tools/sets.mjs verify-hidden \
+            "hidden/$HIDDEN_SET" \
+            "trusted/sets/$HIDDEN_SET.sha256" \
+            --disjoint trusted/sets/public,trusted/sets/public-large
+
+      - name: Trace hidden low-res inputs inside offline container (references never mounted)
+        env:
+          HIDDEN_SET: ${{ steps.pr.outputs.set }}
+          ENGINES: ${{ steps.select.outputs.engines }}
+        run: |
+          mkdir -p out/svgs
+          ENG_ARGS=()
+          if [ -n "$ENGINES" ]; then ENG_ARGS=(--engines "$ENGINES"); fi
+          # Run as the runner UID:GID so cleanup deletes out/svgs cleanly without chmod 777.
+          # Suppress both stdout and stderr so untrusted code cannot leak hidden inputs into public Actions logs.
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --network=none \
+            --read-only \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            --pids-limit=256 \
+            --memory=6g \
+            --cpus=2 \
+            --tmpfs /tmp:rw,noexec,nosuid,size=512m \
+            -v "$PWD/trusted:/trusted:ro" \
+            -v "$PWD/hidden/$HIDDEN_SET/inputs:/inputs:ro" \
+            -v "$PWD/out/svgs:/out:rw" \
+            vectorbench-sandbox:candidate \
+            --set /inputs --set-name "$HIDDEN_SET" --out /out --timeout 120 "${ENG_ARGS[@]}" >/dev/null 2>&1
+
+      - name: Install Chromium for trusted scorer
+        working-directory: trusted
+        run: npx playwright install --with-deps chromium
+
+      - name: Score candidate SVGs against hidden high-res references (trusted main code)
+        env:
+          HIDDEN_SET: ${{ steps.pr.outputs.set }}
+          ENGINES: ${{ steps.select.outputs.engines }}
+        run: |
+          mkdir -p out/report
+          ENG_ARGS=()
+          if [ -n "$ENGINES" ]; then ENG_ARGS=(--engines "$ENGINES"); fi
+          node trusted/bench.mjs \
+            --score-only \
+            --aggregate-only \
+            --set "hidden/$HIDDEN_SET/inputs" \
+            --set-name "$HIDDEN_SET" \
+            --references "hidden/$HIDDEN_SET/references" \
+            --svg-dir out/svgs \
+            --out out/report \
+            --timeout 120 \
+            "${ENG_ARGS[@]}"
+
+      - name: Format and post aggregate-only PR comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
+          HIDDEN_SET: ${{ steps.pr.outputs.set }}
+          RUN_NUMBER: ${{ steps.pr.outputs.run_number }}
+        run: |
+          node trusted/tools/pr-score.mjs format-comment \
+            --sha "$HEAD_SHA" \
+            --set "$HIDDEN_SET" \
+            --run "$RUN_NUMBER" \
+            --max-runs 3 \
+            --report out/report/results.md > /tmp/pr-comment.md
+          gh pr comment "$PR_NUMBER" -R "$GITHUB_REPOSITORY" --body-file /tmp/pr-comment.md
+
+      - name: Scrub hidden inputs, high-res references, and candidate SVGs
+        if: always()
+        run: rm -rf hidden out/svgs /tmp/pr-comments.json /tmp/pr-comment.md
