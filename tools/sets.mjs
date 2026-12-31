@@ -352,8 +352,15 @@ export function buildHiddenBundle(sourceDir, outDir, { scale = 4, jpegQuality = 
       throw new Error('source image overlaps hidden bundle output: ' + src.file);
     }
   }
-  if (hashFile && overlaps(hashFile, outputDirs)) {
-    throw new Error('hash file must not be inside hidden bundle output: ' + hashFile);
+  if (hashFile) {
+    const hashPaths = expandPath(hashFile);
+    const protectedSources = [sourceDir, join(sourceDir, 'manifest.json'), ...sources.map((s) => s.file)];
+    if (
+      overlaps(hashFile, outputDirs) ||
+      protectedSources.some((p) => expandPath(p).some((sp) => hashPaths.includes(sp)))
+    ) {
+      throw new Error('hash file must not overwrite bundle outputs or source files: ' + hashFile);
+    }
   }
 
   // Stage in a temporary sibling directory inside outDir so a failed build never erases prior bundles,
@@ -413,14 +420,32 @@ export function buildHiddenBundle(sourceDir, outDir, { scale = 4, jpegQuality = 
       commitments.push('input ' + inputHash, 'ref ' + refHash);
     }
 
-    commitments.sort();
     writeJson(join(stageInputs, 'manifest.json'), inputManifest);
     writeJson(join(stageRefs, 'references.json'), references);
+    // Commit to manifest.json and references.json digests too so swapping entries or changing
+    // scale/flatten fails verify-hidden without exposing hidden image IDs in the public hash file.
+    commitments.push(
+      'manifest ' + sha256(readFileSync(join(stageInputs, 'manifest.json'))),
+      'references ' + sha256(readFileSync(join(stageRefs, 'references.json'))),
+    );
+    commitments.sort();
 
-    rmSync(inputsDir, { recursive: true, force: true });
-    rmSync(refsDir, { recursive: true, force: true });
-    renameSync(stageInputs, inputsDir);
-    renameSync(stageRefs, refsDir);
+    // Move existing trees aside before installing replacements so any failure rolls back cleanly.
+    const prevInputs = join(stageDir, 'prev-inputs');
+    const prevRefs = join(stageDir, 'prev-refs');
+    let movedInputs = false, movedRefs = false, installedInputs = false, installedRefs = false;
+    try {
+      if (existsSync(inputsDir)) { renameSync(inputsDir, prevInputs); movedInputs = true; }
+      if (existsSync(refsDir)) { renameSync(refsDir, prevRefs); movedRefs = true; }
+      renameSync(stageInputs, inputsDir); installedInputs = true;
+      renameSync(stageRefs, refsDir); installedRefs = true;
+    } catch (err) {
+      if (installedRefs) try { renameSync(refsDir, stageRefs); } catch {}
+      if (installedInputs) try { renameSync(inputsDir, stageInputs); } catch {}
+      if (movedRefs) try { renameSync(prevRefs, refsDir); } catch {}
+      if (movedInputs) try { renameSync(prevInputs, inputsDir); } catch {}
+      throw err;
+    }
   } finally {
     rmSync(stageDir, { recursive: true, force: true });
   }
@@ -495,6 +520,10 @@ export function verifyHiddenBundle(bundleDir, { hashFile = null, disjointDirs = 
     if (!allowedRefs.has(f)) throw new Error('unexpected unlisted file in references/: ' + basename(f));
   }
 
+  commitments.push(
+    'manifest ' + sha256(readFileSync(join(inputsDir, 'manifest.json'))),
+    'references ' + sha256(readFileSync(join(refsDir, 'references.json'))),
+  );
   commitments.sort();
   if (hashFile) {
     const expected = readFileSync(hashFile, 'utf8').trim();

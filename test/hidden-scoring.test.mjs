@@ -276,6 +276,25 @@ test('verifyHiddenBundle catches leaked fields, tampering, path traversal, and r
     assert.equal(existsSync(refPath), true);
     verifyHiddenBundle(bundleDir, { hashFile });
 
+    // Pointing --hash-file at a source image must fail without overwriting the source image.
+    const rawSample = join(rawDir, 'sample.png');
+    const origSourceBytes = readFileSync(rawSample);
+    assert.throws(
+      () => buildHiddenBundle(rawDir, bundleDir, { scale: 2, hashFile: rawSample }),
+      /must not overwrite/,
+    );
+    assert.deepEqual(readFileSync(rawSample), origSourceBytes);
+
+    // Tampering reference scoring metadata (e.g. flipping flatten) must fail the pinned hash commitment.
+    const refsJsonPath = join(bundleDir, 'references/references.json');
+    const origRefsJson = readFileSync(refsJsonPath, 'utf8');
+    const mutatedRefs = JSON.parse(origRefsJson);
+    mutatedRefs.sample.flatten = !mutatedRefs.sample.flatten;
+    writeFileSync(refsJsonPath, JSON.stringify(mutatedRefs, null, 2) + '\n');
+    assert.throws(() => verifyHiddenBundle(bundleDir, { hashFile }), /does not match/);
+    writeFileSync(refsJsonPath, origRefsJson);
+    verifyHiddenBundle(bundleDir, { hashFile });
+
     // Path traversal id in a source manifest must fail before writing outside outDir.
     const badSrc = join(work, 'bad-src');
     mkdirSync(join(badSrc, 'images'), { recursive: true });
